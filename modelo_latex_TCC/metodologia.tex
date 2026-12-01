@@ -1,0 +1,1153 @@
+% ---------------------------------------------------------------------------
+\chapter{Metodologia}
+\label{sec:metodologia}
+% ---------------------------------------------------------------------------
+
+Este capítulo apresenta o delineamento metodológico adotado para conceber, implementar e avaliar a arquitetura híbrida de geração automática de \textit{layouts} de fases tridimensionais assistida por Modelos de Linguagem de Grande Porte (LLMs) na Godot Engine. Em continuidade direta aos fundamentos estabelecidos no Capítulo~\ref{sec:fundamentacao} e às lacunas identificadas no Capítulo~\ref{sec:trabalhos_relacionados}, a exposição organiza-se em seis seções: a caracterização da pesquisa e a visão geral da arquitetura (Seção~\ref{sec:met_visao_geral}); a geração semântica do grafo de progressão via LLM (Seção~\ref{sec:met_etapa_a}); a validação determinística em camadas com \textit{loop} de retroalimentação (Seção~\ref{sec:met_etapa_b}); a construção espacial modular 3D e a verificação de navegabilidade na \textit{NavMesh} (Seção~\ref{sec:met_etapa_c}); o protocolo experimental comparativo e as métricas de avaliação (Seção~\ref{sec:met_experimental}); e a fundamentação das decisões metodológicas adotadas (Seção~\ref{sec:met_fundamentacao_decisoes}).
+
+% ---------------------------------------------------------------------------
+\section{Caracterização da Pesquisa e Visão Geral da Arquitetura}
+\label{sec:met_visao_geral}
+% ---------------------------------------------------------------------------
+
+Quanto à sua natureza, esta investigação caracteriza-se como uma \textbf{pesquisa aplicada}, voltada ao desenvolvimento de um artefato computacional concreto --- um \textit{addon} nativo integrado ao editor da Godot Engine --- destinado a solucionar um problema prático de engenharia de \textit{software} e \textit{Level Design}: a síntese automatizada de fases 3D que atendam a critérios formais de consistência lógica, integridade geométrica e navegabilidade física. Do ponto de vista de seus objetivos, o estudo possui caráter \textbf{exploratório-descritivo e experimental}, abrangendo a especificação formal dos algoritmos de validação e instanciação modular bem como sua avaliação empírica controlada frente a uma linha de base de geração direta. Quanto à abordagem, adota-se um delineamento \textbf{quali-quantitativo (método misto)}, em conformidade com práticas recomendadas para avaliação de ferramentas de autoria assistida de fases --- combinando o emprego de grupo controle e abordagem mista defendido por \textcite{walton2020evaluating} em estudos com usuários à avaliação automatizada em lote de geradores procedurais discutida por \textcite{pcgbook}: medições quantitativas automatizadas aferem taxas de validade, aderência estrutural, iterações de correção e tempos de execução sobre múltiplas repetições estocásticas, enquanto uma inspeção qualitativa estruturada analisa a coerência espacial, o ritmo de progressão e a editabilidade dos cenários produzidos.
+
+O recorte de aplicação consiste em um protótipo de \textbf{masmorra modular tridimensional de um pavimento} no espaço contínuo $\mathbb{R}^3$, composto por módulos pré-fabricados (\textit{prefabs}) de salas e corredores cujas dimensões nominais e conectores de passagem são conhecidos previamente pelo motor de jogos. Sob a perspectiva conceitual, a arquitetura operacionaliza a dissociação entre a organização lógica da \textit{missão} e a organização física do \textit{espaço} \cite{dormans2010, linden2013designing, linden2014dungeons} no interior de um fluxo neuro-simbólico \cite{garcez2023neurosymbolic}: a inferência conexionista do LLM é confinada ao planejamento semântico e topológico de alto nível, enquanto algoritmos simbólicos determinísticos na Godot Engine assumem integralmente a verificação de invariantes lógicas, o cálculo de transformações espaciais, a detecção de interseções volumétricas e o teste de navegabilidade física.
+
+O \textit{pipeline} integrado do \textit{addon} expande o fluxo arquitetural em três macroetapas sequenciais acopladas a critérios explícitos de validação, retroalimentação e encerramento formal:
+
+\begin{enumerate}
+    \item \textbf{Etapa A --- Geração Semântica via LLM:} recebe a requisição estrutural do usuário em linguagem natural, monta um \textit{prompt} estruturado em camadas que instrui explicitamente o modelo a omitir coordenadas métricas e cálculos geométricos, e obtém como saída um grafo lógico de progressão serializado em JSON descrevendo salas, papéis funcionais, conexões topológicas, condições satisfeitas e dependências de progressão;
+    \item \textbf{Etapa B --- Validação Determinística e \textit{Loop} de Retroalimentação:} submete o JSON produzido a duas camadas determinísticas na Godot Engine --- validação sintática/referencial (Camada B1) e validação topológica/causal sobre o grafo de dependências $G_{\text{dep}}$, o espaço de estados projetado $S$, a planaridade topológica e os limites de grau por papel (Camada B2). Detectada qualquer violação, o grafo é recusado e um diagnóstico estruturado de erros é reenviado ao LLM para autocorreção até o limite máximo de tentativas lógicas $N_{\max}$; excedido esse teto sem aprovação, a execução encerra-se com sinalização formal de rejeição lógica;
+    \item \textbf{Etapa C --- Construção Espacial Modular 3D e Validação de Navegabilidade:} transforma o grafo logicamente aprovado em geometria 3D editável no plano do pavimento ($y = 0$) por meio de alocação modular orientada a restrições sobre uma grade modular quantizada com ordenação por busca em largura (BFS --- \textit{Breadth-First Search}) (Camada C1), alinhando conectores de passagem, inserindo corredores modulares, detectando colisões via caixas delimitadoras alinhadas aos eixos (AABBs) e executando retrocesso posicional (\textit{backtracking}). Esgotado o espaço de \textit{backtracking} sem encaixe válido, a tentativa encerra-se com sinalização formal de falha geométrica, sem remoção destrutiva de ativos. Uma vez concluído o encaixe geométrico sem sobreposições, a Camada C2 constrói programaticamente a malha de navegação (\textit{NavMesh}) em um nó \texttt{NavigationRegion3D} e executa buscas de caminho $A^*$ via \texttt{NavigationServer3D} entre as âncoras geométricas nominais da sala inicial, das salas intermediárias, das passagens e do objetivo. Apenas fases aprovadas nas três classes de restrições são entregues com \textit{status} de sucesso como cenas 3D editáveis no editor Godot.
+\end{enumerate}
+
+A Figura~\ref{fig:pipeline_metodologia} representa o fluxo completo da arquitetura híbrida, detalhando cada subcamada, o laço de retroalimentação determinística e as saídas formais de sucesso e rejeição.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Arquitetura híbrida proposta e fluxo integrado de geração semântica, validação determinística com \textit{loop} de retroalimentação, construção espacial modular 3D e validação de navegabilidade na Godot Engine.}
+  \label{fig:pipeline_metodologia}
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    procA/.style={rectangle, rounded corners=5pt, draw=blue!70!black, fill=white, thick, text width=4.55cm, minimum height=1.75cm, align=center, inner sep=5pt},
+    procB/.style={rectangle, rounded corners=5pt, draw=orange!75!black, fill=white, thick, text width=4.65cm, minimum height=1.85cm, align=center, inner sep=5pt},
+    procC/.style={rectangle, rounded corners=5pt, draw=teal!75!black, fill=white, thick, text width=4.65cm, minimum height=1.85cm, align=center, inner sep=5pt},
+    outOk/.style={rectangle, rounded corners=5pt, draw=ifnmgverde, fill=ifnmgverde!12, very thick, text width=4.55cm, minimum height=1.85cm, align=center, inner sep=5pt},
+    outFail/.style={rectangle, rounded corners=4pt, draw=red!75!black, fill=red!6, thick, dashed, text width=4.65cm, minimum height=1.40cm, align=center, inner sep=4pt, font=\footnotesize},
+    decNode/.style={diamond, aspect=2.1, draw=red!75!black, fill=red!8, thick, align=center, inner sep=2pt, font=\scriptsize\bfseries},
+    arrMain/.style={->, very thick, black!80},
+    arrOk/.style={->, very thick, ifnmgverde},
+    arrErr/.style={->, very thick, red!78!black},
+    lbl/.style={font=\scriptsize\bfseries, fill=white, inner sep=1.8pt, align=center}
+  ]
+
+    % --- TIER 1: ETAPA A (LLM) ---
+    \node[procA] (A1) at (2.6, 12.1) {\textbf{1. \textit{Prompt} em Camadas}\\[3pt]\scriptsize Sistema, regras de domínio,\\esquema JSON e requisição};
+    \node[procA] (A2) at (10.0, 12.1) {\textbf{2. Inferência via LLM}\\[3pt]\scriptsize Planejamento lógico-semântico\\(\textit{sem cálculos espaciais 3D})};
+    \node[procA] (A3) at (18.4, 12.1) {\textbf{3. Grafo de Progressão}\\[3pt]\scriptsize Serializado em JSON:\\$G = (V, E, \mathcal{C}, \lambda_V, \lambda_E)$};
+    \coordinate (TopA) at (2.6, 13.50);
+
+    % --- FEEDBACK DECISION RAIL ---
+    \node[decNode] (LimB) at (5.6, 9.35) {$k < N_{\max}$?};
+
+    % --- TIER 2: ETAPA B (VALIDAÇÃO DETERMINÍSTICA) ---
+    \node[outFail] (FailB) at (2.6, 6.85) {\textbf{Rejeição Lógica Formal}\\[2pt]{\scriptsize\texttt{STATUS\_LOGICAL\_FAILURE}}\\limite $N_{\max}$ atingido};
+    \node[procB] (B2) at (10.0, 6.85) {\textbf{5. Camada B2}\\\textbf{(Topologia e Lógica)}\\[2pt]\scriptsize Âncoras, conexões, DAG $G_{\text{dep}}$,\\$S(\mathcal{C}_{\text{active}})$, grau por papel e planaridade};
+    \node[procB] (B1) at (18.4, 6.85) {\textbf{4. Camada B1}\\\textbf{(Sintaxe e Esquema)}\\[2pt]\scriptsize \textit{Parser} JSON, tipos, domínios,\\$|\mathcal{C}_{\text{active}}| \le C_{\max}$ e referências};
+    \coordinate (BotB) at (18.4, 5.15);
+
+    % --- TIER 3: ETAPA C (CONSTRUÇÃO 3D E NAVEGABILIDADE) + SAÍDA ---
+    \node[procC] (C1) at (2.6, 1.85) {\textbf{6. Camada C1}\\\textbf{(Construção 3D)}\\[2pt]\scriptsize CSP/BFS em grade $u_{\text{grid}}$, \texttt{Marker3D},\\AABBs e \mbox{\textit{backtracking}} posicional};
+    \node[procC] (C2) at (10.0, 1.85) {\textbf{7. Camada C2}\\\textbf{(Navegabilidade)}\\[2pt]\scriptsize \texttt{NavigationRegion3D} (\textit{NavMesh})\\e consultas $A^*$ (\texttt{NavigationServer3D})};
+    \node[outOk] (OUT) at (18.4, 1.85) {\textbf{8. Cena 3D Editável}\\\textbf{(Status: Sucesso)}\\[2pt]\scriptsize Masmorra modular na Godot\\(Lógica $\land$ Geométrica\\$\land$ \textit{NavMesh})};
+    \coordinate (TopC) at (10.0, 3.60);
+
+    % --- FORMAL FAILURES FOR STAGE C ---
+    \node[outFail] (FailC1) at (2.6, -1.65) {\textbf{Falha Geométrica Formal}\\[2pt]{\scriptsize\texttt{STATUS\_GEOMETRIC\_FAILURE}}\\esgotamento de \textit{backtracking}};
+    \node[outFail] (FailC2) at (10.0, -1.65) {\textbf{Falha Navegacional}\\\textbf{Formal}\\[2pt]{\scriptsize\texttt{STATUS\_NAV\_FAILURE}}\\rota obstruída ou inexistente};
+
+    % --- MACROBLOCK BACKGROUNDS ---
+    \begin{scope}[on background layer]
+      \node[draw=blue!55!black, fill=blue!6, rounded corners=8pt, thick,
+            fit=(A1)(A2)(A3)(TopA), inner xsep=10pt, inner ysep=10pt] (BoxA) {};
+      \node[anchor=north west, font=\scriptsize\bfseries, text=blue!70!black]
+            at ([xshift=8pt, yshift=-4pt]BoxA.north west)
+            {ETAPA A --- GERAÇÃO SEMÂNTICA VIA LLM};
+
+      \node[draw=orange!70!black, fill=orange!7, rounded corners=8pt, thick,
+            fit=(B2)(B1)(BotB), inner xsep=10pt, inner ysep=10pt] (BoxB) {};
+      \node[anchor=south east, font=\scriptsize\bfseries, text=orange!70!black]
+            at ([xshift=-8pt, yshift=5pt]BoxB.south east)
+            {ETAPA B --- VALIDAÇÃO DETERMINÍSTICA};
+
+      \node[draw=teal!70!black, fill=teal!6, rounded corners=8pt, thick,
+            fit=(C1)(C2)(TopC), inner xsep=10pt, inner ysep=10pt] (BoxC) {};
+      \node[anchor=north east, font=\scriptsize\bfseries, text=teal!70!black]
+            at ([xshift=-8pt, yshift=-5pt]BoxC.north east)
+            {ETAPA C --- CONSTRUÇÃO 3D E \textit{NAVMESH}};
+    \end{scope}
+
+    % --- ARROWS: TIER 1 ---
+    \draw[arrMain] (A1.east) -- (A2.west);
+    \draw[arrMain] (A2.east) -- (A3.west);
+
+    % --- ARROW: A3 -> B1 ---
+    \draw[arrMain] (A3.south) -- node[lbl, right=4pt] {JSON} (B1.north);
+
+    % --- ARROW: B1 -> B2 ---
+    \draw[arrOk] (B1.west) -- node[lbl, above=3pt] {B1 OK} (B2.east);
+
+    % --- FEEDBACK LOOP ARROWS (ZERO CROSSINGS) ---
+    \draw[arrErr] ([xshift=-1.35cm]B1.north) -- (17.05, 9.35) -- (LimB.east);
+    \node[lbl, text=red!75!black] at (13.6, 9.35) {Inválido ($\mathcal{E}^{(k)} \neq \emptyset$)};
+    \draw[very thick, red!78!black] (B2.north) -- (10.0, 9.35);
+    \draw[arrErr] (LimB.north) -- (5.6, 10.40) -| (A2.south);
+    \node[lbl, text=red!75!black] at (7.80, 10.40) {Sim: diagnóstico + \textit{state-replacement}};
+    \draw[arrErr] (LimB.west) -| (FailB.north);
+    \node[lbl, text=red!75!black] at (3.55, 9.35) {Não};
+
+    % --- ARROW: B2 -> C1 ---
+    \draw[arrOk] (B2.south) -- (10.0, 4.40) -| (C1.north);
+    \node[lbl, text=ifnmgverde] at (6.30, 4.40) {Grafo Aprovado ($\mathcal{E}^{(k)} = \emptyset$)};
+
+    % --- ARROWS: TIER 3 ---
+    \draw[arrOk] (C1.east) -- node[lbl, above=3pt, text=ifnmgverde] {C1 OK\\($V_{\text{overlap}}=0$)} (C2.west);
+    \draw[arrOk] (C2.east) -- (OUT.west);
+    \node[lbl, text=ifnmgverde] at (14.45, 2.38) {Rotas $A^*$ OK};
+
+    % --- FAILURE ARROWS FOR STAGE C ---
+    \draw[arrErr] (C1.south) -- (FailC1.north);
+    \node[lbl, right=4pt, text=red!75!black] at (2.6, -0.35) {Sem encaixe};
+    \draw[arrErr] (C2.south) -- (FailC2.north);
+    \node[lbl, right=4pt, text=red!75!black] at (10.0, -0.35) {Desconexão};
+
+  \end{tikzpicture}%
+  }
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\section{Etapa A: Geração Semântica do Grafo de Progressão via LLM}
+\label{sec:met_etapa_a}
+% ---------------------------------------------------------------------------
+
+A Etapa A converte especificações abertas em linguagem natural em uma abstração topológica e causal estruturada, explorando o aprendizado em contexto (\textit{in-context learning}) dos LLMs \cite{brown2020language, Gallotta_2024} sem expô-los ao cálculo direto de geometria contínua em $\mathbb{R}^3$.
+
+\subsection{Estrutura em Camadas do \textit{Prompt}}
+\label{sec:met_prompt}
+
+Para maximizar a previsibilidade sintática e reduzir ambiguidades interpretativas, o \textit{addon} constrói programaticamente cada requisição enviada ao LLM segundo uma arquitetura de \textit{prompt} organizada em quatro camadas complementares:
+
+\begin{enumerate}
+    \item \textbf{Instrução de sistema e delimitação de escopo:} define o papel do modelo exclusivamente como planejador lógico-topológico de fases modulares de um pavimento. Essa camada impõe duas proibições explícitas: (i) omitir quaisquer coordenadas cartesianas $(x, y, z)$, dimensões métricas, rotações ou disposições geométricas; e (ii) restringir a resposta estritamente a um único objeto JSON válido, sem texto introdutório, comentários ou blocos explicativos externos;
+    \item \textbf{Regras de domínio e invariantes estruturais:} enumera declarativamente as restrições lógicas que o grafo deve satisfazer --- unicidade da sala de início e da sala de objetivo, conectividade global de todos os ambientes, limite máximo de conexões físicas por papel funcional ($d(v) \le k_{\max}(\text{role}(v))$, compatível com o catálogo de módulos 3D), planaridade topológica do grafo não direcionado para realização em pavimento único, limite máximo de condições ativas ($|\mathcal{C}_{\text{active}}| \le C_{\max}$), aciclicidade estrita das dependências de progressão ($G_{\text{dep}}$ livre de ciclos), preservação de uma rota obrigatória livre de \textit{softlocks} independente de salas opcionais e ausência de estados sem saída no grafo completo;
+    \item \textbf{Contrato estrutural (\textit{JSON Schema}) e demonstração controlada:} especifica o esquema formal esperado (nomes exatos dos atributos, tipos de dados, campos obrigatórios e vocabulário fechado de valores enumerados), podendo incluir um exemplo mínimo ilustrativo em regime \textit{few-shot} \cite{brown2020language} quando fixado no protocolo experimental, mantendo-se a mesma estrutura de contrato em todas as execuções;
+    \item \textbf{Requisição estrutural do usuário:} incorpora a descrição em linguagem natural do cenário desejado (tema da fase, faixa-alvo de salas, padrão de ramificação, presença de áreas opcionais e intenção geral de progressão).
+\end{enumerate}
+
+\subsection{Especificação Formal do Esquema JSON do Grafo de Progressão}
+\label{sec:met_schema_json}
+
+Em observância à distinção conceitual apresentada na Seção~\ref{sec:representacoes_estruturadas}, separa-se o \textit{modelo conceitual} da fase de seu \textit{formato de serialização}. O modelo conceitual adotado é um grafo de progressão rotulado $G = (V, E, \mathcal{C}, \lambda_V, \lambda_E)$, no qual:
+\begin{itemize}
+    \item $V$ é o conjunto finito e não vazio de vértices, em que cada vértice $v \in V$ representa uma sala ou câmara funcional da fase;
+    \item $E \subseteq V \times V$ é o conjunto de arestas, em que cada aresta $e = (u, v) \in E$ codifica uma conexão lógica de passagem entre duas salas distintas ($u \neq v$);
+    \item $\mathcal{C}$ é o conjunto finito de identificadores abstratos de condições lógicas de progressão (por exemplo, a conclusão de um desafio intermediário, o acionamento de um mecanismo ou o cumprimento de um objetivo parcial), sem vinculação rígida a mecânicas específicas de jogo; define-se ainda o subconjunto de \textbf{condições ativas} $\mathcal{C}_{\text{active}} = \bigcup_{e \in E} \text{required}(e) \subseteq \mathcal{C}$, isto é, aquelas efetivamente exigidas por ao menos uma transição;
+    \item $\lambda_V$ atribui a cada vértice $v \in V$ seu papel funcional (\texttt{role}), o indicador booleano de opcionalidade (\texttt{is\_optional}), o subconjunto de condições satisfeitas ao completar ou visitar a sala ($\text{provides}(v) \subseteq \mathcal{C}$) e descritores semânticos (\texttt{tags});
+    \item $\lambda_E$ atribui a cada aresta $e \in E$ o modo de travessia (\texttt{traversal}, bidirecional ou unidirecional) e o subconjunto de pré-requisitos lógicos exigidos para habilitá-la ($\text{required}(e) \subseteq \mathcal{C}$).
+\end{itemize}
+
+Para intercâmbio determinístico entre o LLM e a Godot Engine, o modelo $G$ é serializado em JSON \cite{tang2025unrealllm, xu2025databasedrivenframework3dlevel} segundo três blocos de nível superior:
+\begin{itemize}
+    \item \textbf{\texttt{metadata}:} armazena os atributos globais da fase (\texttt{level\_id}, \texttt{theme}, \texttt{description}, \texttt{target\_room\_count} e \texttt{max\_branch\_degree}), usados para rastreabilidade experimental e conferência de aderência ao pedido. Esclarece-se que \texttt{max\_branch\_degree} é estritamente um metadado informativo de eco da especificação: na Camada B2 prevalecem sempre os tetos fixos $k_{\max}(\text{role}(v))$ derivados do catálogo 3D, impedindo que o modelo altere seus próprios limites estruturais;
+    \item \textbf{\texttt{nodes}:} arranjo de objetos que descreve $V$, contendo para cada sala os campos obrigatórios \texttt{id} (identificador textual único), \texttt{role} (domínio fechado: \texttt{"start"}, \texttt{"pro\-gression"}, \texttt{"op\-tional"}, \texttt{"junction"} ou \texttt{"goal"}), \texttt{is\_\-optional} (booleano), \texttt{provides\_\-conditions} (lista de identificadores em $\mathcal{C}$) e \texttt{tags} (lista textual aberta de marcadores semânticos que atua exclusivamente como critério preferencial de ranqueamento na Etapa C1, jamais como filtro rígido capaz de esvaziar o domínio de \textit{prefabs});
+    \item \textbf{\texttt{edges}:} arranjo de objetos que descreve $E$, contendo para cada ligação os campos obrigatórios \texttt{source}, \texttt{target}, \texttt{traversal} (domínio fechado: \texttt{"bi\-directional"} ou \texttt{"uni\-directional"}) e \texttt{required\_\-conditions} (lista de pré-requisitos pertencentes a $\mathcal{C}_{\text{active}}$).
+\end{itemize}
+
+Por construção do contrato de dados, nenhum campo espacial ou métrico é admitido no esquema, impedindo que o modelo emita coordenadas numéricas nessa etapa. A Listagem~\ref{lst:grafo_json_exemplo} exemplifica uma instância válida serializada conforme o esquema especificado.
+
+\begin{figure}[htbp]
+\begin{SingleSpace}
+\begin{lstlisting}[language=JSON, basicstyle=\ttfamily\scriptsize\linespread{1.05}\selectfont, caption={Exemplo ilustrativo de grafo de progressão serializado em JSON conforme o esquema da Etapa A (sem coordenadas espaciais).}, label={lst:grafo_json_exemplo}]
+{
+  "metadata": {
+    "level_id": "dungeon_sample_01",
+    "theme": "ancient_ruins",
+    "target_room_count": 5,
+    "max_branch_degree": 4,
+    "description": "Masmorra com hub central, ala opcional e dependência."
+  },
+  "nodes": [
+    {"id": "r_start", "role": "start", "is_optional": false,
+     "provides_conditions": [], "tags": ["entrance"]},
+    {"id": "r_hub", "role": "junction", "is_optional": false,
+     "provides_conditions": [], "tags": ["hall", "junction"]},
+    {"id": "r_trial", "role": "progression", "is_optional": false,
+     "provides_conditions": ["cond_mechanism_a"], "tags": ["arena"]},
+    {"id": "r_alcove", "role": "optional", "is_optional": true,
+     "provides_conditions": [], "tags": ["side_chamber"]},
+    {"id": "r_goal", "role": "goal", "is_optional": false,
+     "provides_conditions": [], "tags": ["sanctum", "goal"]}
+  ],
+  "edges": [
+    {"source": "r_start", "target": "r_hub",
+     "traversal": "bidirectional", "required_conditions": []},
+    {"source": "r_hub", "target": "r_trial",
+     "traversal": "bidirectional", "required_conditions": []},
+    {"source": "r_hub", "target": "r_alcove",
+     "traversal": "bidirectional", "required_conditions": []},
+    {"source": "r_hub", "target": "r_goal", "traversal": "bidirectional",
+     "required_conditions": ["cond_mechanism_a"]}
+  ]
+}
+\end{lstlisting}
+\vspace{-4pt}
+\begin{flushleft}
+  \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+\end{flushleft}
+\end{SingleSpace}
+\end{figure}
+
+\subsection{Configuração dos Parâmetros de Inferência e Política de Transporte da API}
+\label{sec:met_parametros_llm}
+
+A invocação do LLM realiza-se via requisição HTTP (\textit{Hypertext Transfer Protocol}) assíncrona executada diretamente pelo \textit{addon}, com controle explícito dos hiperparâmetros de decodificação autorregressiva: identificador imutável do modelo e versão (\textit{snapshot}), temperatura de amostragem (\texttt{temperature}) calibrada em faixa baixa para favorecer fidelidade ao esquema estrutural sem suprimir a variedade topológica, amostragem por núcleo (\texttt{top\_p}), teto de saída (\texttt{max\_tokens}) dimensionado para acomodar integralmente grafos do nível máximo de complexidade sem truncamento, restrição de formato JSON quando disponibilizada pelo provedor e tempo limite por chamada ($T_{\text{api}}$).
+
+Para preservar a validade interna dos experimentos, falhas transitórias da camada de transporte --- expiração do tempo limite $T_{\text{api}}$, erros de rede, respostas HTTP 429/5xx ou corpo vazio --- são tratadas separadamente das falhas lógicas do modelo: o cliente HTTP executa até $R_{\text{api}}$ retentativas automáticas com recuo exponencial (\textit{exponential backoff}) \textbf{sem consumir} o orçamento de tentativas lógicas $k \in \{1, \dots, N_{\max}\}$. Apenas se todas as $R_{\text{api}}$ retentativas de transporte falharem a execução é abortada com diagnóstico próprio (\texttt{STATUS\_API\_ERROR}, detalhando \texttt{ERR\_API\_TIMEOUT} ou \texttt{ERR\_API\_ERROR}), registrado em métrica separada ($T_{\text{api-err}}$) sem contaminar as taxas de validade sintática ($T_{\text{sint}}$) e lógica ($T_{\text{log}}$).
+
+% ---------------------------------------------------------------------------
+\section{Etapa B: Validação Determinística e \textit{Loop} de Retroalimentação}
+\label{sec:met_etapa_b}
+% ---------------------------------------------------------------------------
+
+Considerando que modelos generativos autorregressivos operam por amostragem probabilística e não oferecem garantias intrínsecas de preservação de invariantes funcionais \cite{summerville2018procedural, Gallotta_2024}, toda saída produzida na Etapa A é obrigatoriamente auditada por rotinas simbólicas determinísticas antes de qualquer tentativa de instanciação tridimensional, operacionalizando uma variante guiada do paradigma gerar-e-testar (\textit{generate-and-test}) \cite{togelius2011search}. Ressalta-se que o determinismo algorítmico garante a repetibilidade e o rigor da verificação de regras explicitamente codificadas, não equivalendo automaticamente à solvabilidade sem a formulação formal das propriedades verificadas \cite{shaker2016constructive, linden2014dungeons}.
+
+\subsection{Camada B1: Validação Sintática e de Integridade Referencial}
+\label{sec:met_b1}
+
+A Camada B1 verifica a boa formação estrutural do artefato textual recebido do LLM em três subetapas sequenciais:
+\begin{enumerate}
+    \item \textbf{Análise léxica e sintática (\textit{parsing} JSON):} sanitiza eventuais delimitadores espúrios externos e valida a conformidade sintática estrita com a especificação JSON (\texttt{ERR\_\-JSON\_\-SYNTAX});
+    \item \textbf{Conformidade com o esquema formal:} verifica a presença dos blocos obrigatórios (\texttt{metadata}, \texttt{nodes}, \texttt{edges}), a tipagem exata de cada campo, o pertencimento dos atributos \texttt{role} e \texttt{traversal} aos seus domínios enumerados fechados e a não vacuidade de $V$ e $E$ (\texttt{ERR\_SCHEMA\_VIOLATION});
+    \item \textbf{Integridade referencial e limites de condições:} comprova a unicidade dos identificadores \texttt{id} em $V$, a inexistência de autolaços ($u = v$) e de múltiplas arestas (duplicadas ou antiparalelas) sobre o mesmo par não ordenado $\{u, v\}$ --- assegurando correspondência biunívoca entre $E$ e ligações físicas distintas ---, a existência de todos os extremos \texttt{source} e \texttt{target} em $V$, e a coerência estrita entre \texttt{role} e \texttt{is\_optional}: vértices \texttt{"start"}, \texttt{"goal"} e \texttt{"progression"} devem ter \texttt{is\_optional = false}, vértices \texttt{"optional"} devem ter \texttt{is\_optional = true}, enquanto vértices \texttt{"junction"} admitem \texttt{is\_optional = false} (junção obrigatória) ou \texttt{is\_optional = true} (junção interna de ala opcional ramificada) (\texttt{ERR\_REF\_INTEGRITY}). Comprova-se ainda que toda condição ativa $c \in \mathcal{C}_{\text{active}} = \bigcup_{e \in E} \text{required}(e)$ consta em \texttt{provides\_conditions} de ao menos um vértice $v \in V$ (\texttt{ERR\_UNPROVIDED\_COND}) e respeita o limite formal de complexidade $|\mathcal{C}_{\text{active}}| \le C_{\max}$ (\texttt{ERR\_TOO\_MANY\_CONDITIONS}). Rótulos ociosos em \texttt{provides\_conditions} que não pertençam a $\mathcal{C}_{\text{active}}$ são desconsiderados por projeção nas buscas da Camada B2 (e apenas contabilizados em telemetria), evitando qualquer explosão combinatória artificial.
+\end{enumerate}
+
+Apenas artefatos integralmente aprovados na Camada B1 avançam à Camada B2; caso contrário, todas as infrações detectadas são agregadas no conjunto de erros $\mathcal{E}^{(k)}$ e encaminhadas imediatamente ao mecanismo de retroalimentação.
+
+\subsection{Camada B2: Validação Semântica, Topológica e de Progressão Lógica}
+\label{sec:met_b2}
+
+Sobre o grafo sintaticamente íntegro $G = (V, E, \mathcal{C}, \lambda_V, \lambda_E)$, a Camada B2 executa sete verificações determinísticas acumulativas --- registrando todas as violações encontradas em uma mesma passagem para maximizar o poder corretivo da iteração seguinte (as verificações dependentes de origem e destino executam-se apenas quando as âncoras são válidas, enquanto grau máximo por papel e planaridade são avaliados incondicionalmente):
+
+\begin{enumerate}
+    \item \textbf{Unicidade e existência de âncoras ($v_{\text{start}}$ e $v_{\text{target}}$):} verifica se existe exatamente um vértice com \texttt{role = "start"} e exatamente um vértice com \texttt{role = "goal"}, distintos entre si ($v_{\text{start}} \neq v_{\text{target}}$) (\texttt{ERR\_INVALID\_ANCHORS});
+    \item \textbf{Conectividade fraca do grafo subjacente:} constrói o grafo não direcionado subjacente $G_{\text{und}} = (V, E_{\text{und}})$ e executa busca em largura (BFS) a partir de $v_{\text{start}}$ \cite{cormen2009introduction}. Exige-se que o conjunto visitado coincida integralmente com $V$, descartando salas isoladas ou componentes desconexas \cite{linden2014dungeons} (\texttt{ERR\_DISCONNECTED\_GRAPH});
+    \item \textbf{Preservação da rota principal e ausência de \textit{softlocks} em $G_{\text{req}}$:} define-se o subgrafo obrigatório induzido $G_{\text{req}} = G[V_{\text{req}}]$ sobre $V_{\text{req}} = \{v \in V : \neg\,\text{is\_optional}(v)\}$, projetando as condições sobre o conjunto ativo local $\mathcal{C}_{\text{req}} = \bigcup_{e \in E(G_{\text{req}})} \text{required}(e) \subseteq \mathcal{C}_{\text{active}}$, isto é, $\text{provides}_{\text{req}}(v) = \text{provides}(v) \cap \mathcal{C}_{\text{req}}$. Aplicando o mesmo motor de exploração de estados da verificação 5 (atalho polinomial quando todas as arestas de $G_{\text{req}}$ forem bidirecionais; busca em $V_{\text{req}} \times 2^{\mathcal{C}_{\text{req}}}$ limitada por $C_{\max}$ e $S_{\max}$ quando houver arestas unidirecionais), exige-se que, não sendo excedido o teto $S_{\max}$ (\texttt{ERR\_STATE\_SPACE\_LIMIT}): (i) $v_{\text{target}}$ seja alcançável a partir de $v_{\text{start}}$ em $G_{\text{req}}$ ($S_{\text{goal,req}} \neq \emptyset$); (ii) condicionalmente a $S_{\text{goal,req}} \neq \emptyset$, todo estado alcançável em $G_{\text{req}}$ conserve trajetória até $S_{\text{goal,req}}$ dentro do próprio subgrafo obrigatório; e (iii) todo vértice obrigatório seja alcançável sem depender de salas opcionais ($\forall v \in V_{\text{req}},\, \exists C' : (v, C') \in S_{\text{reach,req}}$). Isso garante que nenhuma sala opcional atue como ponte obrigatória, provedora exclusiva de condição indispensável ou única rota de fuga de um \textit{softlock}, preservando a separação rigorosa entre conteúdo obrigatório e opcional \cite{pcgbook} (\texttt{ERR\_OPTIONAL\_BLOCKS\_MAIN});
+    \item \textbf{Aciclicidade do subgrafo de dependências ($G_{\text{dep}}$):} seja $G_{\text{base}}$ o grafo direcionado estrutural obtido de $G$ respeitando \texttt{traversal}, porém ignorando \texttt{required\_\-conditions}, e seja $\text{Reach}(G_{\text{base}}, v_{\text{start}})$ o conjunto de vértices estruturalmente alcançáveis a partir de $v_{\text{start}}$. Define-se o dígrafo causal sobre as condições ativas $G_{\text{dep}} = (\mathcal{C}_{\text{active}}, E_{\text{dep}})$. Uma condição $c_a \in \mathcal{C}_{\text{active}}$ é pré-requisito estrutural necessário para alcançar uma sala $v \in V$ ($c_a \in \text{ReqAll}(v)$) se, e somente se,
+    \begin{equation}
+    \begin{aligned}
+        c_a \in \text{ReqAll}(v) \;\iff\;{} & v \in \text{Reach}(G_{\text{base}}, v_{\text{start}}) \\
+        & \land\; v \notin \text{Reach}\!\left(G_{\text{base}} \setminus \{e \in E : c_a \in \text{required}(e)\},\; v_{\text{start}}\right),
+    \end{aligned}
+    \end{equation}
+    propriedade computável em $O(|V| + |E|)$ por BFS para cada $c_a \in \mathcal{C}_{\text{active}}$ \cite{cormen2009introduction}. Para cada $c_b \in \mathcal{C}_{\text{active}}$, define-se o conjunto de produtores estruturalmente alcançáveis $P_{\text{reach}}(c_b) = \{v \in V : c_b \in \text{provides}(v)\} \cap \text{Reach}(G_{\text{base}}, v_{\text{start}})$. Introduz-se a aresta orientada $(c_a, c_b) \in E_{\text{dep}}$ \textbf{somente quando $P_{\text{reach}}(c_b) \neq \emptyset$} e $c_a \in \bigcap_{v \in P_{\text{reach}}(c_b)} \text{ReqAll}(v)$. A restrição a $v \in \text{Reach}(G_{\text{base}}, v_{\text{start}})$ e à não vacuidade de $P_{\text{reach}}(c_b)$ evita falsos positivos de autolaços ou ciclos artificiais em $G_{\text{dep}}$ caso uma sala produtora esteja topologicamente inalcançável (falha diagnosticada especificamente por \texttt{ERR\_UNREACHABLE\_ROOM}). Aplica-se então o algoritmo de ordenação topológica de Kahn (ou detecção de arestas de retorno por DFS) \cite{cormen2009introduction} para comprovar que $G_{\text{dep}}$ é um DAG ($\tau(c_a) < \tau(c_b)$) \cite{dormans2010} (\texttt{ERR\_DEPENDENCY\_CYCLE}). Ciclos espaciais de circulação em $G$ permanecem permitidos, e impasses disjuntivos são capturados na verificação seguinte;
+    \item \textbf{Busca no espaço de estados projetado ($S$), alcançabilidade plena e prevenção de \textit{softlocks}:} formula-se a progressão lógica exclusivamente sobre o conjunto de condições ativas $\mathcal{C}_{\text{active}}$, definindo o espaço de estados finito $S = V \times 2^{\mathcal{C}_{\text{active}}}$ \cite{russell2021artificial, dormans2010}, onde cada estado $s = (v, C_{\text{sat}})$ associa a sala atual $v \in V$ ao subconjunto monotonicamente não decrescente $C_{\text{sat}} \subseteq \mathcal{C}_{\text{active}}$, com estado inicial $s_0 = (v_{\text{start}}, \text{provides}_{\text{act}}(v_{\text{start}}))$. Para assegurar eficiência determinística sem explosão combinatória, aplicam-se dois regimes exatos:
+    \begin{itemize}
+        \item \textit{Regime polinomial (grafos puramente bidirecionais):} quando toda aresta $e \in E$ possui \texttt{traversal = "bidirectional"}, como $C_{\text{sat}}$ cresce monotonicamente e toda transição percorrida permanece reversível sob um superconjunto de condições satisfeitas, é matematicamente impossível ocorrer \textit{softlock} por ordem de visitação. Assim, o conjunto máximo de salas e condições alcançáveis é computado exatamente em tempo polinomial $O((|V| + |E|)\cdot(|\mathcal{C}_{\text{active}}| + 1))$ por BFS iterativa de ponto fixo (acumulando condições até estabilizar);
+        \item \textit{Regime geral (presença de arestas unidirecionais):} executa-se BFS completa em $S = V \times 2^{\mathcal{C}_{\text{active}}}$, expandindo $(v, C_{\text{sat}}) \to (w, C_{\text{sat}} \cup \text{provides}_{\text{act}}(w))$ sempre que existir aresta habilitada ligando $v$ a $w$ (respeitando \texttt{traversal}) com $\text{required}(e) \subseteq C_{\text{sat}}$, gerando $G_S = (S_{\text{reach}}, T_S)$ sob o teto formal $|\mathcal{C}_{\text{active}}| \le C_{\max}$ e um limite defensivo de estados explorados $S_{\max}$ (\texttt{ERR\_STATE\_SPACE\_LIMIT}).
+    \end{itemize}
+    Comprovam-se, desde que o limite defensivo $S_{\max}$ não seja excedido (evitando diagnósticos espúrios sobre um grafo de estados truncado), três invariantes complementares: (a) \textit{alcançabilidade do objetivo}, exigindo $S_{\text{goal}} = \{(v_{\text{target}}, C') \in S_{\text{reach}}\} \neq \emptyset$ (\texttt{ERR\_\-UNREACHABLE\_\-GOAL}); (b) \textit{alcançabilidade lógica de todas as salas}, exigindo existir para todo $v \in V$ algum estado $(v, C') \in S_{\text{reach}}$ (\texttt{ERR\_\-UNREACHABLE\_\-ROOM}); e (c) \textit{ausência de softlocks}, executada \textbf{condicionalmente à pré-condição $S_{\text{goal}} \neq \emptyset$} (evitando falsos positivos em cascata quando a meta é inalcançável): no regime com arestas unidirecionais, realiza-se busca reversa em $G_S$ a partir de $S_{\text{goal}}$ para garantir que todo estado $s \in S_{\text{reach}}$ possua sequência válida de transições rumo a $S_{\text{goal}}$ (\texttt{ERR\_\-SOFTLOCK\_\-DETECTED});
+    \item \textbf{Restrição de grau máximo por papel funcional:} computa-se o grau topológico $d(v)$ de cada vértice em $G_{\text{und}}$ e verifica-se a compatibilidade com o catálogo modular específico de seu papel,
+    \begin{equation}
+        d(v) \le k_{\max}(\text{role}(v)) = \max_{m \in \mathcal{M}_{\text{room}}(\text{role}(v))} |\mathcal{K}_m|, \qquad \forall v \in V,
+    \end{equation}
+    prevalecendo sempre os limites reais do catálogo (usualmente até $4$ conectores em módulos ortogonais de junção, conforme \textcite{linden2013designing}, podendo ser menores em salas terminais de início ou objetivo), evitando domínios vazios na Etapa C1 (\texttt{ERR\_MAX\_DEGREE\_EXCEEDED});
+    \item \textbf{Planaridade topológica para pavimento único:} como a masmorra é construída em um único plano horizontal ($y = 0$) sem viadutos nem transposições verticais, a restrição $d(v) \le 4$ não impede topologias não planares como o grafo bipartido completo $K_{3,3}$ (cujos vértices têm grau 3). Em alinhamento direto com as Seções~\ref{sec:conceitos_grafos} e~\ref{sec:logica_vs_espacial}, a Camada B2 verifica a planaridade de $G_{\text{und}}$ aplicando a condição necessária de Euler ($|E_{\text{und}}| \le 3|V| - 6$ para $|V| \ge 3$) seguida por teste linear exato em $O(|V|)$ (algoritmo de Boyer--Myrvold). Grafos não planares são rejeitados imediatamente com \texttt{ERR\_NON\_PLANAR\_GRAPH} no \textit{feedback loop}, evitando desperdício de $B_{\max}$ retrocessos na Etapa C1.
+\end{enumerate}
+
+A Figura~\ref{fig:taxonomia_falhas_b2} ilustra visualmente as quatro classes críticas de falhas lógicas e topológicas diagnosticadas pela Camada B2.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Taxonomia visual das falhas lógicas e topológicas detectadas pela Camada B2: (a) ciclo causal em $G_{\text{dep}}$ versus ciclo espacial permitido em $G$; (b) dependência de sala opcional quebrando $G_{\text{req}}$; (c) \textit{softlock} irreversível no espaço $S$; e (d) grafo não planar $K_{3,3}$ de grau 3 em pavimento único ($y = 0$).}
+  \label{fig:taxonomia_falhas_b2}
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    panelBox/.style={rectangle, draw=ifnmgcinza!60, fill=gray!3, rounded corners=4pt, thick},
+    vnode/.style={circle, draw=blue!75!black, fill=blue!8, thick, minimum size=0.70cm, inner sep=1pt, font=\scriptsize},
+    snode/.style={rectangle, rounded corners=3pt, draw=blue!75!black, fill=blue!8, thick, minimum height=0.56cm, inner xsep=4pt, font=\scriptsize},
+    errNode/.style={circle, draw=red!75!black, fill=red!10, thick, minimum size=0.70cm, inner sep=1pt, font=\scriptsize},
+    okNode/.style={circle, draw=ifnmgverde, fill=ifnmgverde!12, thick, minimum size=0.70cm, inner sep=1pt, font=\scriptsize},
+    optNode/.style={circle, draw=orange!80!black, fill=orange!12, thick, dashed, minimum size=0.70cm, inner sep=1pt, font=\scriptsize},
+    ptitle/.style={font=\scriptsize\bfseries, anchor=north west, align=left}
+  ]
+    % --- PANEL (a) ---
+    \draw[panelBox] (0, 0) rectangle (8.4, 5.4);
+    \node[ptitle] at (0.15, 5.25) {(a) Ciclo causal em $G_{\text{dep}}$ vs.\ ciclo espacial em $G$\\[-1pt]{\tiny\texttt{ERR\_DEPENDENCY\_CYCLE}}};
+    % Left: G_dep cycle
+    \node[font=\scriptsize\bfseries, text=red!75!black] at (2.0, 4.05) {Inválido em $G_{\text{dep}}$};
+    \node[errNode] (C1) at (1.05, 2.55) {$c_1$};
+    \node[errNode] (C2) at (2.95, 2.55) {$c_2$};
+    \draw[->, very thick, red!75!black] (C1) to[bend left=38] (C2);
+    \draw[->, very thick, red!75!black] (C2) to[bend left=38] (C1);
+    \node[font=\tiny, text=red!75!black, align=center] at (2.0, 0.72) {Ciclo causal:\\$\tau(c_1) < \tau(c_2) < \tau(c_1)$};
+    % Divider
+    \draw[dashed, gray!65] (4.15, 0.30) -- (4.15, 4.25);
+    % Right: G spatial cycle
+    \node[font=\scriptsize\bfseries, text=ifnmgverde] at (6.25, 4.05) {Permitido em $G$};
+    \node[okNode] (G1) at (6.25, 3.30) {$v_1$};
+    \node[okNode] (G2) at (5.15, 1.80) {$v_2$};
+    \node[okNode] (G3) at (7.35, 1.80) {$v_3$};
+    \draw[<->, very thick, ifnmgverde] (G1) -- (G2);
+    \draw[<->, very thick, ifnmgverde] (G2) -- (G3);
+    \draw[<->, very thick, ifnmgverde] (G3) -- (G1);
+    \node[font=\tiny, text=ifnmgverde, align=center] at (6.25, 0.72) {Anel espacial\\válido em $G$};
+
+    % --- PANEL (b) ---
+    \draw[panelBox] (8.8, 0) rectangle (17.2, 5.4);
+    \node[ptitle] at (8.95, 5.25) {(b) Sala opcional bloqueando $G_{\text{req}}$\\[-1pt]{\tiny\texttt{ERR\_OPTIONAL\_BLOCKS\_MAIN}}};
+    \node[okNode] (BS) at (9.8, 2.95) {$v_{\text{ini}}$};
+    \node[vnode] (BH) at (12.15, 2.95) {$v_{\text{hub}}$};
+    \node[vnode, fill=red!12, draw=red!75!black] (BG) at (15.85, 2.95) {$v_{\text{obj}}$};
+    \node[optNode] (BO) at (12.15, 1.32) {$v_{\text{opt}}$};
+    \node[font=\tiny, text=orange!80!black, right=2pt of BO, align=left] {\texttt{optional}\\provê $c_1$};
+    \draw[<->, thick, blue!75!black] (BS) -- (BH);
+    \draw[<->, thick, dashed, orange!80!black] (BH) -- (BO);
+    \draw[->, very thick, red!75!black] (BH) -- node[above=2pt, font=\tiny\bfseries, text=red!75!black] {req: $c_1$ ($\times$)} (BG);
+    \begin{scope}[on background layer]
+      \node[draw=blue!60!black, dashed, rounded corners=4pt, fill=blue!4, fit=(BS)(BH)(BG), inner sep=5pt] (GreqBox) {};
+    \end{scope}
+    \node[font=\tiny\bfseries, text=blue!70!black, anchor=south west] at ([yshift=1pt]GreqBox.north west) {$G_{\text{req}} = G[V_{\text{req}}]$};
+    \node[font=\tiny, text=red!75!black, align=center] at (13.0, 0.50) {Sem $v_{\text{opt}}$, $c_1$ inexiste e $v_{\text{obj}}$ (ou $V_{\text{req}}$) falha em $G_{\text{req}}$};
+
+    % --- PANEL (c) ---
+    \draw[panelBox] (0, -6.2) rectangle (8.4, -0.4);
+    \node[ptitle] at (0.15, -0.55) {(c) \textit{Softlock} irreversível em $S$\\[-1pt]{\tiny\texttt{ERR\_SOFTLOCK\_DETECTED}}};
+    \node[font=\scriptsize\bfseries, text=black!80] at (1.9, -1.60) {Grafo $G$};
+    \node[okNode] (CS) at (0.95, -2.65) {$v_{\text{ini}}$};
+    \node[errNode] (C1x) at (0.95, -4.55) {$v_1$};
+    \node[vnode] (CP) at (2.95, -2.65) {$v_p$};
+    \node[vnode, fill=ifnmgverde!15, draw=ifnmgverde] (CG) at (2.95, -4.55) {$v_{\text{obj}}$};
+    \node[font=\tiny, text=blue!75!black, above=1pt of CP] {provê $c_1$};
+    \draw[->, very thick, red!75!black] (CS) -- node[left=1pt, font=\tiny, align=right] {unidir.} (C1x);
+    \draw[<->, thick, blue!75!black] (CS) -- (CP);
+    \draw[->, thick, blue!75!black] (CP) -- node[right=1pt, font=\tiny] {req: $c_1$} (CG);
+    \draw[dashed, gray!65] (4.05, -5.80) -- (4.05, -1.50);
+    \node[font=\scriptsize\bfseries, text=black!80] at (6.15, -1.60) {Espaço de Estados $S$};
+    \node[snode, fill=ifnmgverde!12, draw=ifnmgverde] (S0) at (5.15, -2.65) {$(v_{\text{ini}}, \emptyset)$};
+    \node[snode, fill=red!12, draw=red!75!black] (S1) at (5.15, -4.55) {$(v_1, \emptyset)$};
+    \node[snode] (S2) at (7.15, -2.65) {$(v_p, \{c_1\})$};
+    \node[snode, fill=ifnmgverde!18, draw=ifnmgverde] (S3) at (7.15, -4.55) {$(v_{\text{obj}}, \{c_1\})$};
+    \draw[->, very thick, red!75!black] (S0) -- (S1);
+    \draw[->, thick, ifnmgverde] (S0) -- (S2);
+    \draw[->, thick, ifnmgverde] (S2) -- (S3);
+    \node[font=\tiny, text=red!75!black, align=center] at (6.15, -5.60) {$S_{\text{goal}} \neq \emptyset$, mas $(v_1, \emptyset) \not\rightsquigarrow S_{\text{goal}}$};
+
+    % --- PANEL (d) ---
+    \draw[panelBox] (8.8, -6.2) rectangle (17.2, -0.4);
+    \node[ptitle] at (8.95, -0.55) {(d) Grafo não planar $K_{3,3}$ em $y = 0$\\[-1pt]{\tiny\texttt{ERR\_NON\_PLANAR\_GRAPH}}};
+    \node[vnode] (U1) at (10.6, -2.20) {$u_1$};
+    \node[vnode] (U2) at (13.0, -2.20) {$u_2$};
+    \node[vnode] (U3) at (15.4, -2.20) {$u_3$};
+    \node[vnode] (W1) at (10.6, -4.45) {$w_1$};
+    \node[vnode] (W2) at (13.0, -4.45) {$w_2$};
+    \node[vnode] (W3) at (15.4, -4.45) {$w_3$};
+    \foreach \u in {U1,U2,U3} {
+      \foreach \w in {W1,W2,W3} {
+        \draw[thick, black!45] (\u) -- (\w);
+      }
+    }
+    \draw[very thick, red!75!black] (U1) -- (W3);
+    \draw[very thick, red!75!black] (U3) -- (W1);
+    \draw[very thick, red!75!black, dashed] (13.0, -3.325) circle (0.34cm);
+    \node[font=\tiny\bfseries, text=red!75!black, fill=white, inner sep=1pt] at (13.0, -3.325) {$\times$};
+    \node[font=\tiny, text=red!75!black, align=center] at (13.0, -5.58) {Todos com $d(v) = 3 \le k_{\max}=4$,\\porém cruzamento inevitável em $y = 0$};
+  \end{tikzpicture}%
+  }
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{figure}
+
+\subsection{Mecanismo de Retroalimentação (\textit{Feedback Loop}) e Critério de Parada}
+\label{sec:met_feedback_loop}
+
+Sempre que o conjunto de diagnósticos $\mathcal{E}^{(k)}$ da tentativa $k$ for não vazio, o validador serializa cada violação em um registro estruturado contendo quatro campos: código padronizado do erro (\texttt{error\_code}), camada de origem (\texttt{B1} ou \texttt{B2}), entidades implicadas (\texttt{entities}) e descrição determinística acionável (\texttt{message}), estratégia inspirada em protocolos de refinamento iterativo com diagnósticos bloqueantes explícitos \cite{her2025zeroshot3dmapgeneration, nasir2024word2worldgeneratingstoriesworlds}.
+
+Para mitigar a perda de contexto em diálogos extensos \cite{Gallotta_2024} e o crescimento linear do custo de \textit{tokens}, adota-se a estratégia de \textbf{substituição de estado (\textit{state-replacement})} \cite{her2025zeroshot3dmapgeneration}: na tentativa $k + 1$, o \textit{addon} recompõe a chamada ao LLM fornecendo exclusivamente: (i) a instrução de sistema e o contrato JSON fixos, (ii) a requisição estrutural original do usuário, (iii) a última resposta rejeitada $R^{(k)}$ e (iv) a lista consolidada de diagnósticos $\mathcal{E}^{(k)}$, solicitando a emissão integral do grafo corrigido.
+
+O critério de parada do \textit{loop} é estritamente binário:
+\begin{itemize}
+    \item Se $\mathcal{E}^{(k)} = \emptyset$, o grafo $G^{(k)}$ obtém aprovação lógica (\texttt{STATUS\_LOGICAL\_OK}) e é encaminhado à Etapa C, registrando-se o número de iterações $k$ utilizadas;
+    \item Se $k = N_{\max}$ e ainda persistir $\mathcal{E}^{(k)} \neq \emptyset$, o \textit{pipeline} encerra imediatamente a tentativa com \textbf{rejeição lógica formal} (\texttt{STATUS\_LOGICAL\_FAILURE}) --- em contraste com abordagens que retornam a melhor tentativa disponível (\textit{best effort}) ao atingir o limite de iterações \cite{her2025zeroshot3dmapgeneration} ---, armazenando os códigos de erro da última iteração. Nenhum grafo reprovado na Etapa B avança à Etapa C.
+\end{itemize}
+
+O Algoritmo~\ref{alg:validacao_etapa_b} formaliza o fluxo determinístico de transporte, validação em duas camadas e retroalimentação da Etapa B.
+
+\begin{algbox}{Validação Determinística de Grafos de Progressão e \textit{Loop} de Retroalimentação}{alg:validacao_etapa_b}
+\footnotesize\raggedright
+\textbf{Entrada:} Requisição $P_{\text{user}}$; contrato $P_{\text{sys}}$; graus por papel $k_{\max}(\cdot)$; limites $C_{\max}$, $S_{\max}$, $N_{\max}$; transporte $T_{\text{api}}$, $R_{\text{api}}$.\par
+\textbf{Saída:} Grafo $G^*$ com \texttt{STATUS\_LOGICAL\_OK}, rejeição \texttt{STATUS\_LOGICAL\_FAILURE} ou falha de transporte \texttt{STATUS\_API\_ERROR}.\par
+\vspace{3pt}\hrule\vspace{4pt}
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt, parsep=0pt]
+    \item $k \leftarrow 1$; \quad $R_{\text{prev}} \leftarrow \emptyset$; \quad $\mathcal{E}_{\text{prev}} \leftarrow \emptyset$
+    \item \textbf{enquanto} $k \le N_{\max}$ \textbf{faça}
+    \item \quad \textbf{se} $k = 1$ \textbf{então} $(\text{ok}_{\text{api}}, R^{(k)}) \leftarrow \textsc{InvocarLLM}(P_{\text{sys}}, P_{\text{user}}, T_{\text{api}}, R_{\text{api}})$ \hfill \textit{// backoff HTTP}
+    \item \quad \textbf{senão} $(\text{ok}_{\text{api}}, R^{(k)}) \leftarrow \textsc{InvocarLLM}(P_{\text{sys}}, P_{\text{user}}, R_{\text{prev}}, \mathcal{E}_{\text{prev}}, T_{\text{api}}, R_{\text{api}})$ \hfill \textit{// state-replacement}
+    \item \quad \textbf{se} $\neg\,\text{ok}_{\text{api}}$ \textbf{então retorne} $(\texttt{STATUS\_API\_ERROR}, k)$ \hfill \textit{// erro de transporte/timeout}
+    \item \quad $\mathcal{E}^{(k)}, G^{(k)}, \mathcal{C}_{\text{active}} \leftarrow \textsc{ValidarCamadaB1}(R^{(k)}, C_{\max})$ \hfill \textit{// JSON, schema, $|\mathcal{C}_{\mathrm{active}}| \le C_{\max}$}
+    \item \quad \textbf{se} $\mathcal{E}^{(k)} = \emptyset$ \textbf{então}
+    \item \quad \quad $\mathcal{E}_{\text{anc}} \leftarrow \textsc{VerificarAncoras}(G^{(k)})$; \quad $\mathcal{E}^{(k)} \leftarrow \mathcal{E}^{(k)} \cup \mathcal{E}_{\text{anc}}$
+    \item \quad \quad \textbf{se} $\mathcal{E}_{\text{anc}} = \emptyset$ \textbf{então}
+    \item \quad \quad \quad $\mathcal{E}^{(k)} \leftarrow \mathcal{E}^{(k)} \cup \textsc{VerificarConectividadeFraca}(G_{\text{und}}(G^{(k)}), v_{\text{start}})$ \hfill \textit{// BFS em $G_{\mathrm{und}}$}
+    \item \quad \quad \quad $\mathcal{E}^{(k)} \leftarrow \mathcal{E}^{(k)} \cup \textsc{VerificarRotaObrigatoria}(G^{(k)}[V_{\text{req}}], S_{\max})$ \hfill \textit{// meta, $V_{\mathrm{req}}$, sem softlock}
+    \item \quad \quad \quad $\mathcal{E}^{(k)} \leftarrow \mathcal{E}^{(k)} \cup \textsc{VerificarAciclicidadeDAG}(G^{(k)}, G_{\text{base}}(G^{(k)}), \mathcal{C}_{\text{active}})$ \hfill \textit{// $P_{\mathrm{reach}}(c_b) \neq \emptyset$}
+    \item \quad \quad \quad $(G_S, S_{\text{goal}}, \mathcal{E}_{\text{lim}}) \leftarrow \textsc{ExplorarEspacoEstados}(G^{(k)}, \mathcal{C}_{\text{active}}, S_{\max})$ \hfill \textit{// polin.\ se bidir.}
+    \item \quad \quad \quad $\mathcal{E}^{(k)} \leftarrow \mathcal{E}^{(k)} \cup \mathcal{E}_{\text{lim}}$
+    \item \quad \quad \quad \textbf{se} $\mathcal{E}_{\text{lim}} = \emptyset$ \textbf{então} \hfill \textit{// só se $G_S$ completo}
+    \item \quad \quad \quad \quad $\mathcal{E}^{(k)} \leftarrow \mathcal{E}^{(k)} \cup \textsc{VerificarAlcanceESoftlocks}(G_S, S_{\text{goal}}, V)$ \hfill \textit{// rev.\ se $S_{\mathrm{goal}} \neq \emptyset$}
+    \item \quad \quad \quad \textbf{fim se}
+    \item \quad \quad \textbf{fim se}
+    \item \quad \quad $\mathcal{E}^{(k)} \leftarrow \mathcal{E}^{(k)} \cup \textsc{VerificarGrauPorPapel}(G_{\text{und}}(G^{(k)}), k_{\max}(\cdot))$ \hfill \textit{// $d(v) \le k_{\max}(\mathrm{role}(v))$}
+    \item \quad \quad $\mathcal{E}^{(k)} \leftarrow \mathcal{E}^{(k)} \cup \textsc{VerificarPlanaridade}(G_{\text{und}}(G^{(k)}))$ \hfill \textit{// Euler + Boyer--Myrvold}
+    \item \quad \textbf{fim se}
+    \item \quad \textbf{se} $\mathcal{E}^{(k)} = \emptyset$ \textbf{então retorne} $(\texttt{STATUS\_LOGICAL\_OK}, G^{(k)}, k)$
+    \item \quad $R_{\text{prev}} \leftarrow R^{(k)}$; \quad $\mathcal{E}_{\text{prev}} \leftarrow \mathcal{E}^{(k)}$; \quad $k \leftarrow k + 1$
+    \item \textbf{fim enquanto}
+    \item \textbf{retorne} $(\texttt{STATUS\_LOGICAL\_FAILURE}, \mathcal{E}_{\text{prev}}, N_{\max})$
+\end{enumerate}
+\vspace{3pt}\hrule\vspace{3pt}
+{\scriptsize\textbf{Fonte:} Elaborado pelo autor (2026).}
+\end{algbox}
+
+% ---------------------------------------------------------------------------
+\section{Etapa C: Construção Espacial Modular 3D e Validação de Navegabilidade}
+\label{sec:met_etapa_c}
+% ---------------------------------------------------------------------------
+
+Aprovado o grafo lógico $G^* = (V, E, \mathcal{C}, \lambda_V, \lambda_E)$, a Etapa C realiza a ancoragem espacial (\textit{spatial grounding}) da abstração topológica no espaço euclidiano tridimensional da Godot Engine, dividida em construção modular livre de colisões (Camada C1) e verificação física de travessia em malha de navegação (Camada C2).
+
+\subsection{Catálogo de Módulos 3D (\textit{Prefabs}), Grade Quantizada e Escopo de Transições}
+\label{sec:met_catalogo_prefabs}
+
+A realização física da masmorra de um pavimento (plano horizontal $y = 0$, com eixo vertical $Y$ segundo o sistema cartesiano destro da Godot Engine) apoia-se em um catálogo predefinido de módulos pré-fabricados (\textit{prefabs}) armazenados como cenas empacotadas (\texttt{PackedScene}). Para garantir comensurabilidade geométrica no fechamento de ciclos e exatidão nas consultas de colisão, o catálogo satisfaz quatro invariantes de modelagem:
+\begin{enumerate}
+    \item \textbf{Comensurabilidade em grade modular quantizada ($u_{\text{grid}} = 4\text{ m}$):} cada módulo $m$ ocupa um número inteiro exato de células de grade $n_w \times n_l$ de passo fixo $u_{\text{grid}} = 4\text{ m}$, isto é, dimensões horizontais $(w_m, l_m) = (n_w u_{\text{grid}},\, n_l u_{\text{grid}})$ com $n_w, n_l \in \mathbb{Z}_{>0}$, pivôs alinhados sobre a rede $u_{\text{grid}}\mathbb{Z}^2$ ou $(u_{\text{grid}}/2)\mathbb{Z}^2$ (conforme ancoragem de canto ou de centro do módulo) e comprimentos de segmentos retos múltiplos de $u_{\text{grid}}$. Todo conector $\mathbf{q}_c^{\text{loc}}$ reside estritamente no \textbf{ponto médio de uma face externa de célula} --- a uma distância semi-inteira $u_{\text{grid}}/2 = 2\text{ m}$ dos vértices da face ---, garantindo a invariante de paridade da grade e permitindo que vetores diferença entre conectores livres de salas ancoradas sejam fechados exatamente por segmentos retos ($u_{\text{grid}}$) e curvas em L ($u_{\text{grid}} \times u_{\text{grid}}$);
+    \item \textbf{Planta retangular cheia (prisma envoltório convexo):} todos os módulos de $\mathcal{M}_{\text{room}}$ e $\mathcal{M}_{\text{corr}}$ --- inclusive curvas em L inscritas em célula quadrada $u_{\text{grid}} \times u_{\text{grid}}$ --- ocupam planta retangular cheia, assegurando que, sob rotações ortogonais de $90^\circ$, uma única AABB coincida exatamente com o prisma sólido sem falsos positivos por recortes côncavos (módulos futuros de planta não convexa exigiriam decomposição em união de sub-AABBs);
+    \item \textbf{Dimensionamento compatível com a discretização \textit{Recast}:} adotam-se passagem livre mínima $w_{\text{pass}} \ge 2{,}0\text{ m}$, altura livre mínima $h_{\text{pass}} \ge 2{,}4\text{ m}$, espessura de parede $t_{\text{wall}} \ge 0{,}40\text{ m}$ e resolução de \textit{voxels} $\text{cell\_size} \le 0{,}15\text{ m}$ e $\text{cell\_height} \le 0{,}10\text{ m}$. A seção livre satisfaz $2 \cdot \text{cell\_size} \le r_a$, $w_{\text{pass}} > 2 r_a + 2 \cdot \text{cell\_size}$ (garantindo faixa útil caminhável mínima de $2{,}0 - 2(0{,}40 + 0{,}15) = 0{,}90\text{ m}$ na soleira), $h_{\text{pass}} > h_a + \text{cell\_height}$ e $\text{cell\_size} < \sqrt{2}\cdot\text{cell\_size} < \delta_{\text{nav}}^{xz} < \min(t_{\text{wall}}, w_{\text{pass}}/4)$, impedindo estrangulamento da \textit{NavMesh} nas passagens e \textit{snap} através de paredes;
+    \item \textbf{Peças de vedação (\textit{wall caps}) sem protusão externa:} todas as peças de vedação aplicadas aos conectores não utilizados possuem espessura integralmente embutida \textbf{no interior} da AABB nominal do respectivo módulo, garantindo que vedar aberturas livres jamais introduza colisões ou \textit{z-fighting} com módulos vizinhos tangentes.
+\end{enumerate}
+
+O catálogo subdivide-se em: (i) \textbf{módulos de salas ($\mathcal{M}_{\text{room}}$)}, dotados de malha visual (\texttt{Mesh\-Instance3D}), colisores estáticos (\texttt{StaticBody3D}/\allowbreak\texttt{Collision\-Shape3D}), dimensões $(w_m, l_m, h_m)$, metadados (\texttt{supported\_\-roles}, \texttt{tags}), nó âncora de piso (\texttt{Marker3D} nominal $\mathbf{a}_v^{\text{geom}}$ em $y = 0$) e conectores \texttt{Marker3D} $\mathcal{K}_m = \{c_1, \dots, c_q\}$ sobre a fronteira com normal ortogonal $\vec{n}_c^{\text{loc}} \in \{(\pm 1,0,0), (0,0,\pm 1)\}$; e (ii) \textbf{módulos de corredores e vedação ($\mathcal{M}_{\text{corr}}$)}, reunindo segmentos retos, curvas ortogonais em L (cada qual com âncora geométrica de piso $\mathbf{a}_e^{\text{geom}}$) e \textit{wall caps} embutidos, conforme esquematizado na Figura~\ref{fig:anatomia_prefab_grade}.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Anatomia esquemática de módulos 3D (\textit{prefabs}) e invariante de grade modular $u_{\text{grid}} = 4\text{ m}$: (a) vista isométrica tridimensional de sala ($2u_{\text{grid}}\times 1u_{\text{grid}}$) e curva em L ($u_{\text{grid}}\times u_{\text{grid}}$) com componentes estruturais e conectores; e (b) planta ortogonal $XZ$ ilustrando células inteiras e conectores nos pontos médios das faces ($u_{\text{grid}}/2 = 2\text{ m}$).}
+  \label{fig:anatomia_prefab_grade}
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    panelBox/.style={rectangle, draw=ifnmgcinza!60, fill=gray!3, rounded corners=4pt, thick},
+    ptitle/.style={font=\scriptsize\bfseries, anchor=north west}
+  ]
+    % === PANEL (a): ISOMETRIC 3D PREFAB ANATOMY ===
+    \draw[panelBox] (0, 0) rectangle (9.2, 6.4);
+    \node[ptitle] at (0.15, 6.25) {(a) Anatomia 3D isométrica de \textit{prefabs} (sala e curva em L)};
+
+    \begin{scope}[shift={(1.95, 2.95)}, x={(0.84cm,-0.22cm)}, y={(0cm,0.90cm)}, z={(-0.54cm,-0.33cm)}]
+      % Floor slab of room 3.2 x 1.8
+      \fill[gray!18] (0,0,0) -- (3.2,0,0) -- (3.2,0,1.8) -- (0,0,1.8) -- cycle;
+      \draw[black!55, thin] (0,0,0) -- (3.2,0,0) -- (3.2,0,1.8) -- (0,0,1.8) -- cycle;
+      % Back wall (z=0)
+      \fill[gray!28] (0,0,0) -- (3.2,0,0) -- (3.2,1.35,0) -- (0,1.35,0) -- cycle;
+      \draw[black!65] (0,0,0) -- (3.2,0,0) -- (3.2,1.35,0) -- (0,1.35,0) -- cycle;
+      % Left wall (x=0)
+      \fill[gray!22] (0,0,0) -- (0,0,1.8) -- (0,1.35,1.8) -- (0,1.35,0) -- cycle;
+      \draw[black!65] (0,0,0) -- (0,0,1.8) -- (0,1.35,1.8) -- (0,1.35,0) -- cycle;
+      % Recessed wall cap on East face (x=2.98..3.20 inside AABB!)
+      \fill[blue!22] (2.98,0.12,0.55) -- (2.98,0.12,1.25) -- (2.98,1.12,1.25) -- (2.98,1.12,0.55) -- cycle;
+      \fill[blue!32] (2.98,0.12,0.55) -- (3.20,0.12,0.55) -- (3.20,1.12,0.55) -- (2.98,1.12,0.55) -- cycle;
+      \draw[blue!75!black, thick] (2.98,0.12,0.55) rectangle (2.98,1.12,1.25);
+      \draw[blue!75!black, thick] (3.20,0.12,0.55) -- (3.20,1.12,0.55) -- (3.20,1.12,1.25) -- (3.20,0.12,1.25) -- cycle;
+      % Front wall with doorway cutout
+      \fill[gray!34, fill opacity=0.78] (0,0,1.8) -- (1.1,0,1.8) -- (1.1,1.02,1.8) -- (2.1,1.02,1.8) -- (2.1,0,1.8) -- (3.2,0,1.8) -- (3.2,1.35,1.8) -- (0,1.35,1.8) -- cycle;
+      \draw[black!75, thick] (0,0,1.8) -- (1.1,0,1.8) -- (1.1,1.02,1.8) -- (2.1,1.02,1.8) -- (2.1,0,1.8) -- (3.2,0,1.8) -- (3.2,1.35,1.8) -- (0,1.35,1.8) -- cycle;
+      % AABB wireframe (dashed red)
+      \draw[red!75!black, dashed, thick] (0,0,0) -- (3.2,0,0) -- (3.2,1.35,0) -- (0,1.35,0) -- cycle;
+      \draw[red!75!black, dashed, thick] (0,0,1.8) -- (3.2,0,1.8) -- (3.2,1.35,1.8) -- (0,1.35,1.8) -- cycle;
+      \draw[red!75!black, dashed, thick] (0,0,0) -- (0,0,1.8) (3.2,0,0) -- (3.2,0,1.8) (3.2,1.35,0) -- (3.2,1.35,1.8) (0,1.35,0) -- (0,1.35,1.8);
+      % Floor anchor Marker3D
+      \fill[ifnmgverde] (1.6,0,0.9) circle (2.6pt);
+      \draw[ifnmgverde, thick] (1.6,0,0.9) -- (1.6,0.52,0.9);
+      % Front face-midpoint connector + normal
+      \fill[orange!85!black] (1.6,0,1.8) circle (2.8pt);
+      \draw[->, very thick, orange!85!black] (1.6,0,1.8) -- (1.6,0,2.75);
+      % Coordinates for callouts
+      \coordinate (Pwall) at (0.8, 1.35, 0);
+      \coordinate (Paabb) at (2.8, 1.35, 0);
+      \coordinate (Pcap) at (3.1, 0.72, 0.9);
+      \coordinate (Panch) at (1.6, 0.0, 0.9);
+      \coordinate (Pconn) at (1.6, 0, 2.35);
+    \end{scope}
+
+    % Callouts for Room (strictly separated!)
+    \draw[<-, thin, black!70] (Pwall) -- ++(-0.65, 0.72) node[above, font=\tiny, align=center] {\texttt{MeshInstance3D}\\+ \texttt{StaticBody3D}};
+    \draw[<-, thin, red!75!black] (Paabb) -- ++(0.25, 0.85) node[above, font=\tiny\bfseries, text=red!75!black, align=center] {AABB envoltória};
+    \draw[<-, thin, blue!75!black] (Pcap) -- ++(1.15, 1.05) node[above right=-2pt, font=\tiny, text=blue!75!black, align=left] {\textit{Wall cap}\\(interno à AABB)};
+    \draw[<-, thin, orange!85!black] (Pconn) -- ++(-0.55, -0.58) node[below, font=\tiny\bfseries, text=orange!85!black, align=center] {Conector $\mathcal{K}_m$\\$(\mathbf{q}_c^{\text{loc}}, \vec{n}_c^{\text{loc}})$};
+    \draw[<-, thin, ifnmgverde] (Panch) -- ++(0.70, -0.88) node[below, font=\tiny\bfseries, text=ifnmgverde, align=center] {Âncora \texttt{Marker3D}\\$\mathbf{a}_v^{\text{geom}}$ ($y=0$)};
+    \node[draw=black!25, fill=white, rounded corners=2pt, inner sep=3pt, font=\tiny, text=black!85, align=left, anchor=north east] at (9.02, 5.65) {$w_{\text{pass}} \ge 2{,}0\text{ m}$\\$h_{\text{pass}} \ge 2{,}4\text{ m}$\\$t_{\text{wall}} \ge 0{,}40\text{ m}$};
+
+    % Isometric L-turn module
+    \begin{scope}[shift={(6.82, 1.85)}, x={(0.84cm,-0.22cm)}, y={(0cm,0.90cm)}, z={(-0.54cm,-0.33cm)}]
+      \fill[gray!12] (0,0,0) -- (1.45,0,0) -- (1.45,0,1.45) -- (0,0,1.45) -- cycle;
+      \fill[teal!18] (0,0,0.4) -- (1.05,0,0.4) -- (1.05,0,1.45) -- (0.4,0,1.45) -- (0.4,0,1.05) -- (0,0,1.05) -- cycle;
+      \draw[teal!75!black, thick] (0,0,0.4) -- (1.05,0,0.4) -- (1.05,0,1.45) -- (0.4,0,1.45) -- (0.4,0,1.05) -- (0,0,1.05) -- cycle;
+      \fill[gray!30, fill opacity=0.75] (0,0,0.4) -- (1.05,0,0.4) -- (1.05,0.95,0.4) -- (0,0.95,0.4) -- cycle;
+      \fill[gray!36, fill opacity=0.75] (1.05,0,0.4) -- (1.05,0,1.45) -- (1.05,0.95,1.45) -- (1.05,0.95,0.4) -- cycle;
+      \draw[red!75!black, dashed, thick] (0,0,0) -- (1.45,0,0) -- (1.45,0.95,0) -- (0,0.95,0) -- cycle;
+      \draw[red!75!black, dashed, thick] (0,0,1.45) -- (1.45,0,1.45) -- (1.45,0.95,1.45) -- (0,0.95,1.45) -- cycle;
+      \draw[red!75!black, dashed, thick] (0,0,0) -- (0,0,1.45) (1.45,0,0) -- (1.45,0,1.45) (1.45,0.95,0) -- (1.45,0.95,1.45) (0,0.95,0) -- (0,0.95,1.45);
+      \fill[orange!85!black] (0,0,0.725) circle (2.3pt);
+      \draw[->, thick, orange!85!black] (0,0,0.725) -- (-0.52,0,0.725);
+      \fill[orange!85!black] (0.725,0,1.45) circle (2.3pt);
+      \draw[->, thick, orange!85!black] (0.725,0,1.45) -- (0.725,0,1.98);
+      \fill[ifnmgverde] (0.725,0,0.725) circle (2.1pt);
+    \end{scope}
+    \node[font=\tiny\bfseries, text=teal!75!black, align=center] at (7.10, 0.56) {Curva em L ($u_{\text{grid}}\times u_{\text{grid}}$)\\AABB retangular cheia + $\mathbf{a}_e^{\text{geom}}$};
+
+    % === PANEL (b): ORTHOGONAL XZ GRID PLAN ===
+    \draw[panelBox] (9.5, 0) rectangle (18.3, 6.4);
+    \node[ptitle] at (9.65, 6.25) {(b) Planta $XZ$ na grade $u_{\text{grid}} = 4\text{ m}$ (conectores em $u_{\text{grid}}/2$)};
+
+    % 4 x 3 grid: cell size = 1.32cm -> x in [10.7, 15.98], z in [1.15, 5.11] (leaves 5.11..6.25 completely clear!)
+    \begin{scope}[shift={(10.7, 1.15)}]
+      \foreach \gx in {0, 1.32, 2.64, 3.96, 5.28} {
+        \draw[gray!40, thin] (\gx, 0) -- (\gx, 3.96);
+      }
+      \foreach \gz in {0, 1.32, 2.64, 3.96} {
+        \draw[gray!40, thin] (0, \gz) -- (5.28, \gz);
+      }
+      % Axes labels
+      \node[font=\tiny, text=black!70] at (0, -0.20) {0};
+      \node[font=\tiny, text=black!70] at (1.32, -0.20) {4\,m};
+      \node[font=\tiny, text=black!70] at (2.64, -0.20) {8\,m};
+      \node[font=\tiny, text=black!70] at (3.96, -0.20) {12\,m};
+      \node[font=\tiny, text=black!70] at (5.28, -0.20) {16\,m};
+      \node[font=\tiny, text=black!70] at (-0.34, 0) {0};
+      \node[font=\tiny, text=black!70] at (-0.34, 1.32) {4\,m};
+      \node[font=\tiny, text=black!70] at (-0.34, 2.64) {8\,m};
+      \node[font=\tiny, text=black!70] at (-0.34, 3.96) {12\,m};
+
+      % Room 2x1 ([0,2.64] x [0,1.32])
+      \fill[blue!10] (0,0) rectangle (2.64,1.32);
+      \draw[blue!80!black, very thick] (0,0) rectangle (2.64,1.32);
+      \node[font=\tiny\bfseries, text=blue!80!black, align=center] at (1.32, 0.66) {Sala $A$\\($2\times 1$ células)};
+      \fill[ifnmgcinza!70] (0.04, 0.38) rectangle (0.16, 0.94);
+
+      % Straight Corridor 1x1 ([2.64,3.96] x [0,1.32])
+      \fill[teal!12] (2.64,0) rectangle (3.96,1.32);
+      \draw[teal!80!black, thick, dashed] (2.64,0) rectangle (3.96,1.32);
+      \fill[teal!22] (2.64,0.36) rectangle (3.96,0.96);
+      \node[font=\tiny, text=teal!80!black, align=center] at (3.30, 0.66) {Reto\\$1\times 1$};
+
+      % L-turn Corridor 1x1 ([3.96,5.28] x [0,1.32])
+      \fill[teal!12] (3.96,0) rectangle (5.28,1.32);
+      \draw[teal!80!black, thick, dashed] (3.96,0) rectangle (5.28,1.32);
+      \fill[teal!22] (3.96,0.36) -- (4.92,0.36) -- (4.92,1.32) -- (4.32,1.32) -- (4.32,0.96) -- (3.96,0.96) -- cycle;
+      \node[font=\tiny, text=teal!80!black] at (4.62, 0.18) {Curva L};
+
+      % Room 1x1 ([3.96,5.28] x [1.32,2.64])
+      \fill[blue!10] (3.96,1.32) rectangle (5.28,2.64);
+      \draw[blue!80!black, very thick] (3.96,1.32) rectangle (5.28,2.64);
+      \node[font=\tiny\bfseries, text=blue!80!black, align=center] at (4.62, 1.98) {Sala $B$\\($1\times 1$)};
+
+      % Face-midpoint connectors
+      \fill[orange!85!black] (2.64, 0.66) circle (2.5pt);
+      \fill[orange!85!black] (3.96, 0.66) circle (2.5pt);
+      \fill[orange!85!black] (4.62, 1.32) circle (2.5pt);
+      % Pivots
+      \fill[ifnmgverde] (1.32, 0.66) circle (2.1pt);
+      \fill[ifnmgverde] (4.62, 1.98) circle (2.1pt);
+
+      % Braces for u_grid and u_grid/2
+      \draw[decorate, decoration={brace, amplitude=4pt, mirror}, thick, black!80] (0, -0.42) -- (1.32, -0.42)
+        node[midway, below=4pt, font=\tiny\bfseries] {$u_{\text{grid}} = 4\text{ m}$};
+      \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, thick, orange!85!black] (5.42, 0) -- (5.42, 0.66)
+        node[midway, right=4pt, font=\tiny\bfseries, text=orange!85!black, align=left] {$u_{\text{grid}}/2$\\$= 2\text{ m}$};
+      \node[font=\tiny, text=black!80, align=left, anchor=north west] at (0.05, 3.85)
+        {\textcolor{orange!85!black}{$\bullet$} Conectores em pontos médios\\
+         \textcolor{ifnmgverde}{$\bullet$} Pivôs em $u_{\text{grid}}\mathbb{Z}^2$ ou $(u_{\text{grid}}/2)\mathbb{Z}^2$};
+    \end{scope}
+  \end{tikzpicture}%
+  }
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{figure}
+
+\subsection{Camada C1: Instanciação Espacial Modular, AABBs e \textit{Backtracking} Posicional}
+\label{sec:met_c1}
+
+O posicionamento tridimensional das salas e corredores é formulado como um Problema de Satisfação de Restrições (CSP) $(X, D, C)$ \cite{russell2021artificial}:
+\begin{itemize}
+    \item \textbf{Variáveis de decisão ($X$):} para cada vértice $v_i \in V$, selecionam-se um módulo $m_i \in \mathcal{M}_{\text{room}}$, sua posição global de pivô $\mathbf{p}_i = (x_i, 0, z_i)$ alinhada à rede modular ($u_{\text{grid}}\mathbb{Z}^2$ ou $(u_{\text{grid}}/2)\mathbb{Z}^2$ conforme o tipo de ancoragem) de modo que suas células ocupem exatamente a partição global $u_{\text{grid}}\mathbb{Z}^2$ no plano $y = 0$, e sua rotação ortogonal de guinada $\theta_i \in \{0^\circ, 90^\circ, 180^\circ, 270^\circ\}$ \cite{ericson2004realtime}; para cada aresta $e \in E$ sem encaixe direto face a face, seleciona-se uma cadeia finita de segmentos de $\mathcal{M}_{\text{corr}}$;
+    \item \textbf{Domínios ($D$):} o filtro \textbf{rígido} de \textit{prefabs} candidatos exige compatibilidade com \texttt{role} e conectores suficientes ($|\mathcal{K}_{m_i}| \ge d(v_i)$), enquanto \texttt{tags} atua exclusivamente como critério \textbf{preferencial} de ordenação/desempate com \textit{fallback} para qualquer módulo compatível com o papel. Para arestas da árvore de alocação, o conjunto candidato de cadeias de corredor $\mathcal{C}_{\text{corr}}(L_{\text{corr}}^{\max})$ é estritamente finito --- abrangendo encaixe direto (0 segmentos), segmentos retos e curvas em L em \textbf{ambas as quiralidades no plano $XZ$} ($\pm 90^\circ$ em relação a $\vec{n}_{c_u}^{\text{w}}$, curva à esquerda e curva à direita) de até $L_{\text{corr}}^{\max}$ passos de grade $u_{\text{grid}}$, testados em ordem crescente de comprimento e livres de autointerseção por construção;
+    \item \textbf{Restrições geométricas rígidas ($C$):}
+    \begin{enumerate}[label=(\alph*)]
+        \item \textit{Encaixe rígido em forma fechada (\textit{rigid-body snapping}):} em toda interface entre a extremidade de saída já ancorada (posição global $\mathbf{q}_{\text{exit}}^{\text{w}}$ e normal $\vec{n}_{\text{exit}}^{\text{w}}$ do conector livre $c_u$ ou da ponta da cadeia \texttt{corr}) e o conector $c_v$ do módulo candidato $m_v$ (com posição local $\mathbf{q}_{c_v}^{\text{loc}}$ e normal $\vec{n}_{c_v}^{\text{loc}}$), no plano $y = 0$ existe uma \textbf{única} rotação ortogonal $\theta_v \in \{0^\circ, 90^\circ, 180^\circ, 270^\circ\}$ tal que
+        \begin{equation}
+            \mathbf{R}_Y(\theta_v)\,\vec{n}_{c_v}^{\text{loc}} = -\vec{n}_{\text{exit}}^{\text{w}},
+        \end{equation}
+        determinando diretamente a posição global do pivô pela equação afim fechada
+        \begin{equation}
+            \mathbf{p}_v = \mathbf{q}_{\text{exit}}^{\text{w}} - \mathbf{R}_Y(\theta_v)\,\mathbf{q}_{c_v}^{\text{loc}}.
+        \end{equation}
+        Essa formulação preserva colinearidade oposta ($\vec{n}_A^{\text{w}} \cdot \vec{n}_B^{\text{w}} = -1$) e coincidência métrica ($\mathbf{q}_A^{\text{w}} = \mathbf{q}_B^{\text{w}}$) em todas as juntas e elimina qualquer busca redundante de fator $4\times$ sobre $\theta_v$;
+        \item \textit{Não sobreposição volumétrica via AABBs:} sob planta retangular cheia e rotações múltiplas de $90^\circ$, a AABB de cada módulo coincide com seu prisma envoltório \cite{ericson2004realtime}. Exige-se disjunção de interiores tanto entre todos os volumes candidatos e os já alocados quanto internamente dentro do conjunto candidato $\mathcal{B}_{\text{cand}}$:
+        \begin{equation}
+            \operatorname{int}(\text{AABB}_i^{\varepsilon}) \cap \operatorname{int}(\text{AABB}_j^{\varepsilon}) = \emptyset, \qquad \forall i \neq j,
+        \end{equation}
+        em que $\text{AABB}^{\varepsilon}$ aplica uma pequena contração numérica $\varepsilon > 0$ apenas para evitar falsos positivos de ponto flutuante nas faces contíguas de acoplamento, garantindo ausência de sobreposição sólida além da tolerância numérica $\varepsilon$ \cite{ericson2004realtime};
+        \item \textit{Verificação antecipada de folga e fechamento imediato de ciclos (\textit{forward \mbox{checking}} e \textit{eager cycle closing}):} aplicando heurísticas clássicas de CSP (\textit{fail-first}) \cite{russell2021artificial}, toda alocação candidata exige: (i) que toda aresta de ciclo $(u_2, v) \in E$ cujo extremo $u_2$ já conste em $\Pi$ seja fechada imediatamente --- admitindo \textbf{fechamento direto com 0 segmentos} quando conectores livres de $u_2$ e $v$ já coincidem no mesmo ponto médio de face com normais opostas ($\mathbf{q}_{c_{u_2}}^{\text{w}} = \mathbf{q}_{c_v}^{\text{w}}$ e $\vec{n}_{c_{u_2}}^{\text{w}} = -\vec{n}_{c_v}^{\text{w}}$), ou, caso contrário, por busca ortogonal determinística ($A^*$ / BFS sobre a grade modular de passo $u_{\text{grid}}$, desviando das células ocupadas em $\mathcal{B}$, casando as normais livres de $u_2$ e $v$ e respeitando $L_{\text{ciclo}}^{\max}$), selecionando-se uma única rota mínima por aresta de ciclo e acumulando sequencialmente $(\mathcal{B}_{\text{cic}}, \mathcal{U}_{\text{cic}})$ caso $v$ feche duas ou mais arestas de ciclo simultaneamente; e (ii) que, para todo vértice já alocado $w \in \Pi$, o número $f_{\text{livre}}(w)$ de conectores ainda desocupados de $w$ cuja célula adjacente $u_{\text{grid}} \times u_{\text{grid}}$ à frente de sua normal $\vec{n}_c^{\text{w}}$ permaneça livre satisfaça $f_{\text{livre}}(w) \ge d_{\text{pend}}(w)$ (número de vizinhos de $w$ em $G^*$ ainda não alocados), eliminando ramos mortos sem podar indevidamente encaixes compactos nos quais conectores excedentes serão vedados por \textit{wall caps}.
+    \end{enumerate}
+\end{itemize}
+
+A resolução construtiva ancora um módulo compatível de $v_{\text{start}}$ em $\mathbf{p}_{\text{start}} = (0, 0, 0)$, $\theta_{\text{start}} = 0^\circ$ e ordena os demais vértices por busca em largura (BFS) a partir de $v_{\text{start}}$ \cite{cormen2009introduction}. Enquanto a AABB atua como detector determinístico de colisões, a prevenção de sobreposições na cena final decorre da rejeição imediata de poses colidentes combinada ao \textbf{retrocesso posicional (\textit{backtracking})} \cite{russell2021artificial, tanagra} até o teto global de retrocessos $B_{\max}$.
+
+Esgotadas as configurações admissíveis (ou atingido $B_{\max}$) sem encaixe válido, \textbf{o \textit{pipeline} encerra formalmente a tentativa com \texttt{STATUS\_GEOMETRIC\_FAILURE}}, registrando o diagnóstico do ponto de maior profundidade alcançada antes do impasse. Em contraste com abordagens que removem destrutivamente elementos após a instanciação --- seja pela eliminação de instalações obstruintes por agentes simulados após Têmpera Simulada com penalidades flexíveis \cite{xu2025databasedrivenframework3dlevel}, seja pelo descarte de objetos colidentes ou inalcançáveis após o limite de iterações \cite{sun2024roomplanner} ---, esta arquitetura \textbf{não executa remoção destrutiva de ativos} para forçar aceitação. A Figura~\ref{fig:passo_a_passo_c1} ilustra os três mecanismos centrais da Camada C1, formalizados no Algoritmo~\ref{alg:construcao_etapa_c}.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Passo a passo geométrico da Camada C1 no plano $XZ$: (1) poda antecipada por falta de folga (\textit{forward checking}) ou colisão AABB acionando \textit{backtracking}; (2) encaixe rígido em forma fechada com corredor em L; e (3) fechamento imediato de ciclo via $A^*$ na grade e vedação de conectores ociosos por \textit{wall caps}.}
+  \label{fig:passo_a_passo_c1}
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    panelBox/.style={rectangle, draw=ifnmgcinza!60, fill=gray!3, rounded corners=4pt, thick},
+    ptitle/.style={font=\scriptsize\bfseries, anchor=north west}
+  ]
+    % === FRAME 1: FORWARD CHECKING / COLLISION -> BACKTRACK ===
+    \draw[panelBox] (0, 0) rectangle (5.6, 5.7);
+    \node[ptitle] at (0.12, 5.55) {1. Poda / Colisão $\to$ \textit{Backtrack}};
+    \begin{scope}[shift={(0.65, 1.15)}]
+      % 3x3 grid (step 1.25) -> y up to 3.75 (total 4.90 < 5.55!)
+      \foreach \x in {0, 1.25, 2.50, 3.75} { \draw[gray!35, thin] (\x, 0) -- (\x, 3.75); }
+      \foreach \y in {0, 1.25, 2.50, 3.75} { \draw[gray!35, thin] (0, \y) -- (3.75, \y); }
+      % Placed v_0 at (0,1)
+      \fill[blue!12] (0, 1.25) rectangle (1.25, 2.50);
+      \draw[blue!80!black, thick] (0, 1.25) rectangle (1.25, 2.50);
+      \node[font=\scriptsize\bfseries] at (0.625, 1.875) {$v_0$};
+      % Placed v_1 at (1,1)
+      \fill[blue!12] (1.25, 1.25) rectangle (2.50, 2.50);
+      \draw[blue!80!black, thick] (1.25, 1.25) rectangle (2.50, 2.50);
+      \node[font=\scriptsize\bfseries] at (1.875, 1.875) {$v_1$};
+      % Pending connector on North of v_1
+      \fill[orange!85!black] (1.875, 2.50) circle (2.3pt);
+      \draw[->, thick, orange!85!black] (1.875, 2.50) -- (1.875, 2.86);
+      % Candidate v_2 blocking cell (1,2)
+      \fill[red!18, fill opacity=0.8] (1.25, 2.50) rectangle (3.75, 3.75);
+      \draw[red!75!black, dashed, very thick] (1.25, 2.50) rectangle (3.75, 3.75);
+      \node[font=\scriptsize\bfseries, text=red!75!black, align=center] at (2.82, 3.16) {Cand.\ $v_2$};
+      % X mark on blocked frontal cell (well above arrow tip)
+      \node[font=\small\bfseries, text=red!75!black] at (1.875, 3.16) {$\times$};
+      \node[font=\tiny, text=red!75!black, align=center] at (1.875, -0.52) {Bloqueia célula frontal de $v_1$\\$f_{\text{livre}}(v_1)=0 < d_{\text{pend}}(v_1)=1$\\ou $\operatorname{int}(\text{AABB}^\varepsilon) \neq \emptyset$};
+    \end{scope}
+
+    % === FRAME 2: RIGID SNAPPING WITH L-TURN ===
+    \draw[panelBox] (6.0, 0) rectangle (11.6, 5.7);
+    \node[ptitle] at (6.12, 5.55) {2. Encaixe Rígido (Corredor em L)};
+    \begin{scope}[shift={(6.65, 1.15)}]
+      \foreach \x in {0, 1.25, 2.50, 3.75} { \draw[gray!35, thin] (\x, 0) -- (\x, 3.75); }
+      \foreach \y in {0, 1.25, 2.50, 3.75} { \draw[gray!35, thin] (0, \y) -- (3.75, \y); }
+      % Placed room u at (0,0)
+      \fill[blue!12] (0, 0) rectangle (1.25, 1.25);
+      \draw[blue!80!black, thick] (0, 0) rectangle (1.25, 1.25);
+      \node[font=\scriptsize\bfseries] at (0.625, 0.625) {$u$};
+      % L-turn corr at (1,0)
+      \fill[teal!14] (1.25, 0) rectangle (2.50, 1.25);
+      \draw[teal!80!black, dashed, thick] (1.25, 0) rectangle (2.50, 1.25);
+      \fill[teal!26] (1.25, 0.38) -- (2.12, 0.38) -- (2.12, 1.25) -- (1.63, 1.25) -- (1.63, 0.87) -- (1.25, 0.87) -- cycle;
+      \node[font=\tiny\bfseries, text=teal!80!black] at (1.875, 0.18) {\texttt{corr}};
+      % Placed room v at (1,1)..(2,2) (2x1)
+      \fill[ifnmgverde!14] (1.25, 1.25) rectangle (3.75, 2.50);
+      \draw[ifnmgverde, very thick] (1.25, 1.25) rectangle (3.75, 2.50);
+      \node[font=\scriptsize\bfseries, text=ifnmgverde] at (3.24, 2.26) {$v$ ($\theta_v$)};
+      % Exit connector q_exit^w and normal n_exit^w
+      \fill[orange!85!black] (1.875, 1.25) circle (2.5pt);
+      \draw[->, very thick, orange!85!black] (1.875, 1.25) -- (1.875, 1.80);
+      \node[font=\tiny\bfseries, text=orange!85!black, anchor=south] at (1.82, 1.82) {$\vec{n}_{\text{exit}}^{\text{w}}$};
+      \node[font=\tiny\bfseries, text=orange!85!black, below=2pt] at (1.875, 1.22) {$\mathbf{q}_{\text{exit}}^{\text{w}}$};
+      % Offset vector R_Y(theta_v) q_{c_v}^{loc} from p_v to q_exit^w
+      \fill[ifnmgverde!80!black] (2.50, 1.875) circle (2.4pt);
+      \node[font=\tiny\bfseries, text=blue!80!black, anchor=south] at (2.48, 1.93) {$\mathbf{p}_v$};
+      \draw[->, thick, blue!75!black] (2.50, 1.875) -- (1.91, 1.285);
+      \node[font=\tiny\bfseries, text=blue!80!black, anchor=west, inner sep=1pt] at (2.19, 1.48) {\scalebox{0.82}{$\mathbf{R}_Y(\theta_v)\mathbf{q}_{c_v}^{\text{loc}}$}};
+      \node[font=\tiny, text=black!85, align=center] at (1.875, 3.16)
+        {$\mathbf{R}_Y(\theta_v)\vec{n}_{c_v}^{\text{loc}} = -\vec{n}_{\text{exit}}^{\text{w}}$\\
+         $\mathbf{p}_v = \mathbf{q}_{\text{exit}}^{\text{w}} - \mathbf{R}_Y(\theta_v)\mathbf{q}_{c_v}^{\text{loc}}$};
+    \end{scope}
+
+    % === FRAME 3: EAGER CYCLE CLOSING + WALL CAPS ===
+    \draw[panelBox] (12.0, 0) rectangle (17.6, 5.7);
+    \node[ptitle] at (12.12, 5.55) {3. Ciclo ($A^*$) e \textit{Wall Caps}};
+    \begin{scope}[shift={(12.65, 1.15)}]
+      \foreach \x in {0, 1.25, 2.50, 3.75} { \draw[gray!35, thin] (\x, 0) -- (\x, 3.75); }
+      \foreach \y in {0, 1.25, 2.50, 3.75} { \draw[gray!35, thin] (0, \y) -- (3.75, \y); }
+      \fill[blue!12] (0, 2.50) rectangle (1.25, 3.75);
+      \draw[blue!80!black, thick] (0, 2.50) rectangle (1.25, 3.75);
+      \node[font=\scriptsize\bfseries] at (0.625, 3.125) {$v_0$};
+      \fill[blue!12] (0, 1.25) rectangle (1.25, 2.50);
+      \draw[blue!80!black, thick] (0, 1.25) rectangle (1.25, 2.50);
+      \node[font=\scriptsize\bfseries] at (0.625, 1.875) {$v_1$};
+      \fill[blue!12] (1.25, 0) rectangle (2.50, 1.25);
+      \draw[blue!80!black, thick] (1.25, 0) rectangle (2.50, 1.25);
+      \node[font=\scriptsize\bfseries] at (1.875, 0.625) {$v_2$};
+      \fill[blue!12] (2.50, 1.25) rectangle (3.75, 2.50);
+      \draw[blue!80!black, thick] (2.50, 1.25) rectangle (3.75, 2.50);
+      \node[font=\scriptsize\bfseries] at (3.125, 1.875) {$v_3$};
+      \fill[teal!10] (0, 0) rectangle (1.25, 1.25);
+      \draw[teal!80!black, dashed, thick] (0, 0) rectangle (1.25, 1.25);
+      \draw[thick, black!65] (0.625, 1.25) -- (0.625, 0.625) -- (1.25, 0.625);
+      \fill[teal!10] (2.50, 0) rectangle (3.75, 1.25);
+      \draw[teal!80!black, dashed, thick] (2.50, 0) rectangle (3.75, 1.25);
+      \draw[thick, black!65] (2.50, 0.625) -- (3.125, 0.625) -- (3.125, 1.25);
+      % Eager cycle path via A* closing (v_1, v_3)
+      \fill[ifnmgverde!14] (1.25, 1.25) rectangle (2.50, 2.50);
+      \draw[ifnmgverde, dashed, thick] (1.25, 1.25) rectangle (2.50, 2.50);
+      \draw[<->, very thick, ifnmgverde] (1.25, 1.875) -- (2.50, 1.875);
+      \node[font=\tiny\bfseries, text=ifnmgverde, align=center] at (1.875, 2.22) {$A^*$ ciclo};
+      % Wall caps internal to AABBs
+      \fill[ifnmgcinza!85] (0.04, 2.88) rectangle (0.16, 3.37);
+      \fill[ifnmgcinza!85] (1.63, 0.04) rectangle (2.12, 0.16);
+      \fill[ifnmgcinza!85] (3.59, 1.63) rectangle (3.71, 2.12);
+      \node[font=\tiny, text=black!85, align=left, anchor=west] at (1.42, 3.12)
+        {\textcolor{ifnmgcinza!85!black}{\rule{6pt}{4pt}} \textit{Wall caps} internos\\(sem protusão na AABB)};
+    \end{scope}
+  \end{tikzpicture}%
+  }
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{figure}
+
+\begin{algbox}{Construção Espacial Modular 3D com Grade Quantizada, AABBs e \textit{Backtracking}}{alg:construcao_etapa_c}
+\footnotesize\raggedright
+\textbf{Entrada:} Grafo válido $G^*=(V,E)$; catálogos $\mathcal{M}_{\text{room}}$, $\mathcal{M}_{\text{corr}}$; grade $u_{\text{grid}}$; tetos $B_{\max}$, $L_{\text{corr}}^{\max}$, $L_{\text{ciclo}}^{\max}$; tolerância $\varepsilon$.\par
+\textbf{Saída:} Alocação válida $\Pi$ com \texttt{STATUS\_GEOM\_OK}, ou falha formal \texttt{STATUS\_GEOMETRIC\_FAILURE} com diagnóstico.\par
+\vspace{3pt}\hrule\vspace{4pt}
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt, parsep=0pt]
+    \item $O \leftarrow \textsc{OrdenacaoBFS}(G^*, v_{\text{start}})$ \hfill \textit{// sequência $(v_0, v_1, \dots, v_{|V|-1})$}
+    \item $\text{bt\_count} \leftarrow 0$; \quad $\text{diagnostico\_colisao} \leftarrow (\text{max\_idx}: 0,\, \text{entidade}: \text{nulo})$
+    \item \textbf{função} $\textsc{AlocarRecursivo}(idx, \Pi, \mathcal{B}, \mathcal{U})$: \hfill \textit{// $\mathcal{U}$: pares $(w, c)$ ocupados}
+    \item \quad \textbf{se} $\text{bt\_count} \ge B_{\max}$ \textbf{então retorne} \textbf{falso}
+    \item \quad \textbf{se} $idx = |O|$ \textbf{então retorne} \textbf{verdadeiro}
+    \item \quad $v \leftarrow O[idx]$; \quad $u \leftarrow \textsc{PredecessorAlocado}(v, G^*, \Pi)$
+    \item \quad \textbf{para cada} $((u, c_u) \notin \mathcal{U},\, \text{corr} \in \mathcal{C}_{\text{corr}}(L_{\text{corr}}^{\max}),\, m_v \in \textsc{PrefabsCompativeis}(v, \mathcal{M}_{\text{room}}),\, c_v)$ com $|\mathcal{K}_{m_v}| \ge d(v)$ ordenado por \texttt{tags} e comprimento (incluindo ambas as quiralidades em L) \textbf{faça}
+    \item \quad \quad Determinar $(\mathbf{q}_{\text{exit}}^{\text{w}}, \vec{n}_{\text{exit}}^{\text{w}})$ da saída de $(c_u, \text{corr})$, rotação única $\theta_v$ e $\mathbf{p}_v \leftarrow \mathbf{q}_{\text{exit}}^{\text{w}} - \mathbf{R}_Y(\theta_v)\mathbf{q}_{c_v}^{\text{loc}}$
+    \item \quad \quad $\mathcal{B}_{\text{cand}} \leftarrow \{\text{AABB}(m_v, \mathbf{p}_v, \theta_v)\} \cup \textsc{AABBsCorredor}(\text{corr}, \mathbf{q}_{c_u}^{\text{w}}, \vec{n}_{c_u}^{\text{w}})$
+    \item \quad \quad \textbf{se} $\textsc{Disjuntas}(\mathcal{B}_{\text{cand}}, \mathcal{B}, \varepsilon)$ \textbf{então} \hfill \textit{// disjunção interna em $\mathcal{B}_{\mathrm{cand}}$ e contra $\mathcal{B}$}
+    \item \quad \quad \quad Registrar $(v, m_v, \mathbf{p}_v, \theta_v, \text{corr})$ em $\Pi$; unir $\mathcal{B}_{\text{cand}}$ em $\mathcal{B}$; marcar $\{(u, c_u), (v, c_v)\}$ em $\mathcal{U}$
+    \item \quad \quad \quad $(\text{ok}_{\text{cic}}, \Pi_{\text{cic}}, \mathcal{B}_{\text{cic}}, \mathcal{U}_{\text{cic}}) \leftarrow \textsc{FecharCiclosIncidentes}(v, G^*, \Pi, \mathcal{B}, \mathcal{U}, u_{\text{grid}}, L_{\text{ciclo}}^{\max}, \varepsilon)$ \hfill \textit{// 0-seg.\ ou $A^*$, acum.\ seq.}
+    \item \quad \quad \quad $\text{ok}_{\text{folga}} \leftarrow \text{ok}_{\text{cic}} \land \textsc{VerificarFolgaPendente}(G^*, \Pi, \mathcal{B} \cup \mathcal{B}_{\text{cic}}, \mathcal{U} \cup \mathcal{U}_{\text{cic}}, u_{\text{grid}})$
+    \item \quad \quad \quad \textbf{se} $\text{ok}_{\text{folga}}$ \textbf{então} \hfill \textit{// $f_{\mathrm{livre}}(w) \ge d_{\mathrm{pend}}(w)$}
+    \item \quad \quad \quad \quad Unir $(\Pi_{\text{cic}}, \mathcal{B}_{\text{cic}}, \mathcal{U}_{\text{cic}})$ em $(\Pi, \mathcal{B}, \mathcal{U})$
+    \item \quad \quad \quad \quad \textbf{se} $\textsc{AlocarRecursivo}(idx + 1, \Pi, \mathcal{B}, \mathcal{U})$ \textbf{então retorne} \textbf{verdadeiro}
+    \item \quad \quad \quad \quad Remover $(\Pi_{\text{cic}}, \mathcal{B}_{\text{cic}}, \mathcal{U}_{\text{cic}})$ de $(\Pi, \mathcal{B}, \mathcal{U})$
+    \item \quad \quad \quad \textbf{fim se}
+    \item \quad \quad \quad Desfazer $(v, \text{corr})$ em $\Pi$, $\mathcal{B}$ e liberar $\{(u, c_u), (v, c_v)\}$ de $\mathcal{U}$
+    \item \quad \quad \quad \textbf{se} $\text{bt\_count} \ge B_{\max}$ \textbf{então retorne} \textbf{falso}
+    \item \quad \quad \quad $\text{bt\_count} \leftarrow \text{bt\_count} + 1$
+    \item \quad \quad \quad \textbf{se} $\text{bt\_count} \ge B_{\max}$ \textbf{então}
+    \item \quad \quad \quad \quad \textbf{se} $idx \ge \text{diagnostico\_colisao.max\_idx}$ \textbf{então} $\text{diagnostico\_colisao} \leftarrow (idx, v)$
+    \item \quad \quad \quad \quad \textbf{retorne} \textbf{falso}
+    \item \quad \quad \quad \textbf{fim se}
+    \item \quad \quad \textbf{fim se}
+    \item \quad \textbf{fim para}
+    \item \quad \textbf{se} $idx \ge \text{diagnostico\_colisao.max\_idx}$ \textbf{então} $\text{diagnostico\_colisao} \leftarrow (idx, v)$
+    \item \quad \textbf{retorne} \textbf{falso}
+    \item \textbf{para cada} $m_0 \in \textsc{PrefabsCompativeis}(v_0, \mathcal{M}_{\text{room}})$ com $|\mathcal{K}_{m_0}| \ge d(v_0)$ \textbf{faça}
+    \item \quad \textbf{se} $\text{bt\_count} \ge B_{\max}$ \textbf{então interrompa}
+    \item \quad $\Pi \leftarrow \{(v_0, m_0, (0,0,0), 0^\circ)\}$; \quad $\mathcal{B} \leftarrow \{\text{AABB}(m_0, (0,0,0), 0^\circ)\}$; \quad $\mathcal{U} \leftarrow \emptyset$
+    \item \quad \textbf{se} $\textsc{AlocarRecursivo}(1, \Pi, \mathcal{B}, \mathcal{U})$ \textbf{então}
+    \item \quad \quad $\textsc{InstanciarVedarEAnotar}(\Pi, G^*, \mathcal{U}, \mathcal{M}_{\text{corr}})$ \hfill \textit{// wall caps + marcadores lógicos}
+    \item \quad \quad \textbf{retorne} $(\texttt{STATUS\_GEOM\_OK}, \Pi)$
+    \item \quad \textbf{fim se}
+    \item \textbf{fim para}
+    \item \textbf{retorne} $(\texttt{STATUS\_GEOMETRIC\_FAILURE}, \text{diagnostico\_colisao})$ \hfill \textit{// sem remoção destrutiva}
+\end{enumerate}
+\vspace{3pt}\hrule\vspace{3pt}
+{\scriptsize\textbf{Fonte:} Elaborado pelo autor (2026).}
+\end{algbox}
+
+\subsection{Camada C2: Geração da Malha de Navegação (\textit{NavMesh}) e Validação por Busca \texorpdfstring{$A^*$}{A*}}
+\label{sec:met_c2}
+
+A ausência de interseções de AABBs assegura validade geométrica, porém não garante por si só a navegabilidade física do agente \cite{snook2000simplified, xu2025databasedrivenframework3dlevel}. Após a aprovação na Camada C1, todas as instâncias de salas e corredores são agrupadas sob um nó \texttt{NavigationRegion3D}. O \textit{addon} instancia um recurso \texttt{NavigationMesh} configurado com fonte geométrica explícita sobre colisores físicos (\texttt{geometry\_\-parsed\_\-geometry\_\-type} ajustado para \texttt{NavigationMesh.\-PARSED\_\-GEOMETRY\_\-STATIC\_\-COLLIDERS} e \texttt{geometry\_\-source\_\-geometry\_\-mode} ajustado para \texttt{NavigationMesh.\-SOURCE\_\-GEOMETRY\_\-ROOT\_\-NODE\_\-CHILDREN}), parametrizado pelos atributos cinemáticos do agente de referência --- raio cilíndrico ($r_a$), altura ($h_a$), altura máxima de degrau (\texttt{agent\_\-max\_\-climb}, $s_{\max}$), inclinação máxima caminhável (\texttt{agent\_\-max\_\-slope}, $\alpha_{\max}$) e resolução de discretização \textit{Recast} (\texttt{cell\_\-size}, \texttt{cell\_\-height}) respeitando as invariantes da Seção~\ref{sec:met_catalogo_prefabs}.
+
+Para eliminar condições de corrida em execuções automatizadas de editor ou em lote na Godot 4, a construção (\textit{bake}) da \textit{NavMesh} é disparada em \textbf{modo síncrono} por \texttt{bake\_\-navigation\_\-mesh(false)} (ou aguardando explicitamente o sinal \texttt{bake\_\-finished}), seguida imediatamente por \texttt{Navigation\-Server3D.\allowbreak map\_\-force\_\-update(map\_\-rid)} para sincronizar os polígonos navegáveis no servidor antes da medição de $\bar{t}_{\text{bake}}$ e de qualquer consulta de rota.
+
+Concluída a sincronização, o auditor consulta \texttt{NavigationServer3D.map\_get\_path}, que executa busca de caminho mínimo via $A^*$ sobre o grafo dual da \textit{NavMesh} \cite{hart1968formal, snook2000simplified}. A cada sala instanciada $v \in V$ associa-se sua \textbf{âncora geométrica nominal não projetada} $\mathbf{a}_v^{\text{geom}} \in \mathbb{R}^3$ (nó \texttt{Marker3D} no piso $y = 0$ no interior do \textit{prefab}) e, a cada corredor instanciado em uma ligação $e = (u, v) \in E$, as âncoras geométricas nominais não projetadas $\mathbf{a}_{e,1}^{\text{geom}}, \dots, \mathbf{a}_{e,m}^{\text{geom}} \in \mathbb{R}^3$ de seus segmentos (nos encaixes diretos face a face sem corredor, valida-se diretamente a travessia local $\mathbf{a}_u^{\text{geom}} \to \mathbf{a}_v^{\text{geom}}$). \textbf{Nenhuma âncora é pré-projetada sobre a \textit{NavMesh}}, pois a pré-projeção deslocaria silenciosamente pontos de salas obstruídas para polígonos de salas vizinhas, invalidando o teste de tolerância. Ademais, como o motor \textit{Recast/Detour} da Godot 4 realiza ajuste automático (\textit{snap}) tanto no destino quanto na \textbf{origem} ao chamar \texttt{map\_get\_path} --- e como a voxelização vertical do \textit{Recast} eleva os polígonos gerados em até $\approx 1 \cdot \text{cell\_height}$ acima do colisor de piso ---, desacoplam-se as tolerâncias horizontal e vertical para que uma consulta $\mathcal{P} = \langle \mathbf{q}_0, \dots, \mathbf{q}_L \rangle$ entre $\mathbf{a}_{\text{orig}}^{\text{geom}}$ e $\mathbf{a}_{\text{dest}}^{\text{geom}}$ seja considerada válida se, e somente se, satisfizer simultaneamente:
+\begin{equation}
+\begin{aligned}
+    |\mathcal{P}| \ge 2 &\;\land\; \|\text{proj}_{xz}(\mathbf{q}_0) - \text{proj}_{xz}(\mathbf{a}_{\text{orig}}^{\text{geom}})\|_2 \le \delta_{\text{nav}}^{xz} \;\land\; |q_{0,y} - a_{\text{orig},y}^{\text{geom}}| \le \text{cell\_height} + \varepsilon_y \\
+    &\;\land\; \|\text{proj}_{xz}(\mathbf{q}_L) - \text{proj}_{xz}(\mathbf{a}_{\text{dest}}^{\text{geom}})\|_2 \le \delta_{\text{nav}}^{xz} \;\land\; |q_{L,y} - a_{\text{dest},y}^{\text{geom}}| \le \text{cell\_height} + \varepsilon_y \\
+    &\;\land\; \text{proj}_{xz}(\mathbf{q}_0) \in \text{proj}_{xz}(\text{AABB}_{\text{orig}}) \;\land\; \text{proj}_{xz}(\mathbf{q}_L) \in \text{proj}_{xz}(\text{AABB}_{\text{dest}}),
+\end{aligned}
+\end{equation}
+com $\text{cell\_size} < \sqrt{2}\cdot\text{cell\_size} < \delta_{\text{nav}}^{xz} < \min(t_{\text{wall}}, w_{\text{pass}}/4)$ --- adotando-se $\delta_{\text{nav}}^{xz} = 0{,}25\text{ m}$ e $\varepsilon_y = 0{,}05\text{ m}$ frente a $\text{cell\_size} \le 0{,}15\text{ m}$, $\text{cell\_height} \le 0{,}10\text{ m}$, $t_{\text{wall}} \ge 0{,}40\text{ m}$ e $w_{\text{pass}} \ge 2{,}0\text{ m}$ ($\sqrt{2}\cdot 0{,}15 \approx 0{,}212 < 0{,}25 < \min(0{,}40,\, 0{,}50)$) ---, impedindo falsos negativos por deslocamento vertical de \textit{bake} e falsos positivos por \textit{snap} através de paredes finas ou em malhas vazias. Um \textit{layout} é aprovado na Camada C2 se, e somente se, validar sob esse critério:
+\begin{enumerate}
+    \item \textbf{Rota principal início--objetivo:} trajetória válida entre $\mathbf{a}_{v_{\text{start}}}^{\text{geom}}$ e $\mathbf{a}_{v_{\text{target}}}^{\text{geom}}$;
+    \item \textbf{Alcance físico de todas as salas:} trajetória válida de $\mathbf{a}_{v_{\text{start}}}^{\text{geom}}$ até $\mathbf{a}_v^{\text{geom}}$ para todo $v \in V \setminus \{v_{\text{start}}, v_{\text{target}}\}$;
+    \item \textbf{Transitabilidade local por aresta e contenção contínua de polilinha:} para cada ligação física $e = (u, v) \in E$, definem-se a sequência de pares âncora--volume
+    \[
+        \mathcal{S}_e = \bigl\langle (\mathbf{a}_u^{\text{geom}}, \text{AABB}_u),\, (\mathbf{a}_{e,1}^{\text{geom}}, \text{AABB}_{e,1}),\, \dots,\, (\mathbf{a}_{e,m}^{\text{geom}}, \text{AABB}_{e,m}),\, (\mathbf{a}_v^{\text{geom}}, \text{AABB}_v) \bigr\rangle
+    \]
+    e a região limitante $\mathcal{R}_e = \text{AABB}_u \cup \text{AABB}_{\text{corr}}(e) \cup \text{AABB}_v$, confirmando rotas locais encadeadas entre pares consecutivos de $\mathcal{S}_e$ nas quais \textbf{toda a polilinha contínua} permaneça contida na projeção horizontal expandida por tolerância numérica $+\varepsilon$:
+    \begin{equation}
+        \bigcup_{i=0}^{|\mathcal{P}|-2} \overline{\mathbf{q}_i\,\mathbf{q}_{i+1}} \subseteq \text{proj}_{xz}\!\left(\mathcal{R}_e^{+\varepsilon}\right).
+    \end{equation}
+    Como a otimização por algoritmo de funil (\textit{string pulling}) de \texttt{map\_get\_path} retorna apenas vértices de inflexão e $\mathcal{R}_e$ é não convexo mesmo em salas mais largas que o corredor adjacente, testa-se cada segmento $\overline{\mathbf{q}_i\,\mathbf{q}_{i+1}}$ analiticamente contra os retângulos de $\text{proj}_{xz}(\mathcal{R}_e^{+\varepsilon})$ via recorte por planos (\textit{slab clipping} 2D) \cite{ericson2004realtime}, verificando que a união dos intervalos paramétricos $[t_{k,\min}, t_{k,\max}] \subseteq [0, 1]$ cobre integralmente $[0, 1]$ e impedindo que atalhos por outros cômodos ou ciclos globais mascarem bloqueios locais.
+\end{enumerate}
+
+A Figura~\ref{fig:auditoria_c2} ilustra os critérios críticos de erosão na soleira, bloqueio de \textit{snap} e contenção contínua da Camada C2. Conforme a tríplice dissociação estabelecida na Seção~\ref{sec:solvabilidade} (Figura~\ref{fig:triplice_dissociacao}), a \textit{solvabilidade funcional plena} decorre da conjunção verificada entre validade lógica da Etapa B ($G_{\text{dep}}$ acíclico e espaço $S$ livre de \textit{softlocks}), integridade geométrica da Camada C1 e conectividade contínua na \textit{NavMesh} atestada na Camada C2 \cite{dormans2010, linden2014dungeons, xu2025constraint}. Caso qualquer consulta falhe, o \textit{pipeline} encerra-se formalmente com \texttt{STATUS\_NAV\_FAILURE}. O Algoritmo~\ref{alg:auditoria_navmesh_c2} formaliza, em pseudocódigo genérico independente de linguagem ou motor, o procedimento de auditoria síncrona da Camada C2.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Auditoria física da Camada C2: (a) detalhamento da soleira evidenciando a largura livre $w_{\text{pass}}$, a erosão lateral $r_a + \text{cell\_size}$ do \textit{Recast} e o contraste entre passagem válida e estrangulada; e (b) bloqueio de \textit{snap} indevido através de parede fina ($t_{\text{wall}} \ge 0{,}40\text{ m}$) e verificação contínua de segmentos via \textit{slab clipping} em $\text{proj}_{xz}(\mathcal{R}_e^{+\varepsilon})$.}
+  \label{fig:auditoria_c2}
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    panelBox/.style={rectangle, draw=ifnmgcinza!60, fill=gray!3, rounded corners=4pt, thick},
+    ptitle/.style={font=\scriptsize\bfseries, anchor=north west}
+  ]
+    % === PANEL (a): RECAST THRESHOLD EROSION ===
+    \draw[panelBox] (0, 0) rectangle (8.3, 6.45);
+    \node[ptitle] at (0.15, 6.30) {(a) Erosão \textit{Recast} na soleira};
+    \node[font=\tiny, text=black!75, anchor=north west] at (0.15, 5.95) {($r_a = 0{,}40\text{ m},\; \text{cell\_size} \le 0{,}15\text{ m}$)};
+
+    % Top half: Valid threshold
+    \node[font=\scriptsize\bfseries, text=ifnmgverde, anchor=west] at (0.35, 5.22) {Passagem válida ($w_{\text{pass}} \ge 2{,}0\text{ m} \implies \ge 0{,}90\text{ m}$ livre)};
+    % Walls at y in [3.75, 4.20]
+    \fill[ifnmgcinza!75] (0.72, 3.75) rectangle (2.15, 4.20);
+    \fill[ifnmgcinza!75] (5.75, 3.75) rectangle (7.55, 4.20);
+    % NavMesh continuous across threshold
+    \fill[blue!15] (0.72, 3.18) rectangle (7.55, 3.75);
+    \fill[blue!15] (0.72, 4.20) rectangle (7.55, 4.58);
+    % Erosion margins inside gap [2.15 .. 5.75]
+    \fill[pattern=north east lines, pattern color=orange!85!black] (2.15, 3.75) rectangle (3.15, 4.20);
+    \fill[pattern=north east lines, pattern color=orange!85!black] (4.75, 3.75) rectangle (5.75, 4.20);
+    \fill[blue!38] (3.15, 3.75) rectangle (4.75, 4.20);
+    \draw[blue!80!black, very thick] (3.15, 3.75) -- (3.15, 4.20) (4.75, 3.75) -- (4.75, 4.20);
+    % Braces
+    \draw[decorate, decoration={brace, amplitude=3.5pt, mirror}, thick] (2.15, 3.60) -- (5.75, 3.60)
+      node[midway, below=3pt, font=\tiny\bfseries] {$w_{\text{pass}} \ge 2{,}0\text{ m}$};
+    \draw[decorate, decoration={brace, amplitude=3pt}, thick, orange!85!black] (2.15, 4.28) -- (3.15, 4.28)
+      node[midway, above=3pt, font=\tiny, text=orange!85!black, fill=white, inner sep=0.8pt] {$r_a + \text{cell\_size}$};
+    \node[font=\tiny\bfseries, text=blue!80!black, fill=white, inner sep=1pt] at (3.95, 3.975) {$\ge 0{,}90\text{ m}$};
+    \node[font=\tiny, text=ifnmgcinza!85!black, left=2pt] at (0.72, 3.975) {$t_{\text{wall}}$};
+
+    % Divider
+    \draw[dashed, gray!60] (0.3, 2.98) -- (8.0, 2.98);
+
+    % Bottom half: Pinched threshold
+    \node[font=\scriptsize\bfseries, text=red!75!black, anchor=west] at (0.35, 2.68) {Passagem estrangulada ($w_{\text{pass}} \le 2 r_a + 2\cdot\text{cell\_size}$)};
+    \fill[ifnmgcinza!75] (0.72, 1.50) rectangle (3.25, 1.95);
+    \fill[ifnmgcinza!75] (4.65, 1.50) rectangle (7.55, 1.95);
+    % Disconnected NavMesh halves
+    \fill[blue!22] (0.72, 0.85) rectangle (7.55, 1.50);
+    \fill[blue!22] (0.72, 1.95) rectangle (7.55, 2.38);
+    % Overlapping erosion filling gap
+    \fill[pattern=north east lines, pattern color=red!80!black] (3.25, 1.50) rectangle (4.65, 1.95);
+    \draw[red!75!black, very thick] (3.25, 1.50) -- (3.25, 1.95) (4.65, 1.50) -- (4.65, 1.95);
+    \node[font=\small\bfseries, text=red!75!black, fill=white, inner sep=1pt] at (3.95, 1.725) {$\times$};
+    \node[font=\tiny\bfseries, text=red!75!black] at (4.15, 0.42) {\textit{NavMesh} desconectada na soleira $\to$ \texttt{STATUS\_NAV\_FAILURE}};
+
+    % === PANEL (b): SNAP BLOCK + POLYLINE CONTAINMENT ===
+    \draw[panelBox] (8.7, 0) rectangle (18.0, 6.45);
+    \node[ptitle] at (8.85, 6.30) {(b) Bloqueio de \textit{snap} e contenção contínua da polilinha};
+
+    % Top subdiagram: Snap across thin wall
+    \node[font=\tiny\bfseries, text=black!80, anchor=west] at (8.95, 5.75) {1. \textit{Snap} através de parede fina ($t_{\text{wall}} \ge 0{,}40\text{ m}$)};
+    % Room u (reachable NavMesh)
+    \fill[blue!18] (9.05, 3.65) rectangle (11.95, 5.20);
+    \draw[blue!80!black, dashed, thick] (9.00, 3.60) rectangle (12.00, 5.25);
+    \node[font=\tiny\bfseries, text=blue!80!black, anchor=west] at (9.12, 4.98) {$\text{AABB}_u$ (\textit{NavMesh})};
+    % Thin wall separating u and v
+    \fill[ifnmgcinza!85] (11.95, 3.65) rectangle (12.40, 5.20);
+    \node[font=\tiny, text=black!80] at (12.18, 3.38) {$t_{\text{wall}}$};
+    % Obstructed Room v
+    \fill[gray!18] (12.40, 3.65) rectangle (15.40, 5.20);
+    \fill[pattern=crosshatch, pattern color=red!60!black] (12.40, 3.78) rectangle (13.35, 4.92);
+    \draw[red!75!black, dashed, thick] (12.40, 3.60) rectangle (15.45, 5.25);
+    \node[font=\tiny\bfseries, text=red!75!black] at (14.70, 4.98) {$\text{AABB}_v$};
+    % Nominal anchor and snapped point
+    \fill[ifnmgverde!80!black] (14.12, 4.35) circle (2.5pt);
+    \node[font=\tiny\bfseries, text=ifnmgverde!80!black, fill=gray!18, inner sep=1pt, right=2pt] at (14.16, 4.35) {$\mathbf{a}_v^{\text{geom}}$};
+    \fill[red!80!black] (11.65, 4.35) circle (2.5pt);
+    \node[font=\tiny\bfseries, text=red!80!black, left=2pt] at (11.62, 4.35) {$\mathbf{q}_L$};
+    \draw[->, very thick, red!75!black, dashed] (14.12, 4.35) -- (11.72, 4.35);
+    \node[font=\tiny, text=red!75!black, align=left, anchor=west] at (15.55, 4.38)
+      {$\Delta_{xz} > \delta_{\text{nav}}^{xz}$\\$\mathbf{q}_L \notin \text{AABB}_v$\\$\implies$ Barrado};
+
+    % Divider
+    \draw[dashed, gray!60] (8.95, 3.15) -- (17.75, 3.15);
+
+    % Bottom subdiagram: Continuous polyline containment in non-convex R_e^{+eps}
+    \node[font=\tiny\bfseries, text=black!80, anchor=west] at (8.95, 2.90) {2. Contenção contínua de $\overline{\mathbf{q}_i\mathbf{q}_{i+1}}$ em $\text{proj}_{xz}(\mathcal{R}_e^{+\varepsilon})$};
+    % Non-convex L-shaped region R_e = AABB_u U AABB_corr U AABB_v
+    \fill[blue!10] (9.05, 0.45) rectangle (11.20, 2.40);
+    \fill[teal!12] (11.20, 0.45) rectangle (14.30, 1.15);
+    \fill[blue!10] (12.75, 1.15) rectangle (14.30, 2.40);
+    \draw[blue!75!black, dashed, thick] (9.05, 0.45) -- (14.30, 0.45) -- (14.30, 2.40) -- (12.75, 2.40) -- (12.75, 1.15) -- (11.20, 1.15) -- (11.20, 2.40) -- (9.05, 2.40) -- cycle;
+    % Adjacent other room w sitting in the notch
+    \fill[gray!22] (11.35, 1.30) rectangle (12.60, 2.45);
+    \draw[black!60, thin] (11.35, 1.30) rectangle (12.60, 2.45);
+    \node[font=\tiny, text=black!75] at (11.98, 2.18) {Sala $w$};
+    % Endpoints q_0 in u and q_1 in v
+    \fill[ifnmgverde!80!black] (10.35, 1.80) circle (2.5pt);
+    \node[font=\tiny\bfseries, text=ifnmgverde!80!black, below=2pt] at (10.20, 1.78) {$\mathbf{q}_0 \in \mathcal{R}_e^{+\varepsilon}$};
+    \fill[ifnmgverde!80!black] (13.52, 1.80) circle (2.5pt);
+    \node[font=\tiny\bfseries, text=ifnmgverde!80!black, below=2pt] at (13.58, 1.78) {$\mathbf{q}_1 \in \mathcal{R}_e^{+\varepsilon}$};
+    % Segment inside u, outside in notch (red!), inside v
+    \draw[thick, blue!75!black] (10.35, 1.80) -- (11.20, 1.80);
+    \draw[very thick, red!80!black] (11.20, 1.80) -- (12.75, 1.80);
+    \draw[thick, blue!75!black] (12.75, 1.80) -- (13.52, 1.80);
+    \node[font=\tiny, text=red!75!black, align=left, anchor=west] at (14.48, 1.42)
+      {Vértices $\mathbf{q}_0,\mathbf{q}_1$ válidos,\\mas segmento cruza fora\\de $\text{proj}_{xz}(\mathcal{R}_e^{+\varepsilon})$\\$\implies$ Barrado (\textit{slab clipping})};
+  \end{tikzpicture}%
+  }
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{figure}
+
+\begin{algbox}{Auditoria Síncrona de Navegabilidade sobre Malha de Navegação e Busca $A^*$}{alg:auditoria_navmesh_c2}
+\footnotesize\raggedright
+\textbf{Entrada:} Alocação $\Pi$; grafo $G^*=(V,E)$; perfil cinemático $(r_a, h_a, s_{\max}, \alpha_{\max})$; discretização $(\text{cell\_size}, \text{cell\_height})$; menor passagem $(w_{\text{pass}}, h_{\text{pass}})$; espessura $t_{\text{wall}}$; tolerâncias $\delta_{\text{nav}}^{xz}$, $\varepsilon_y$, $\varepsilon$.\par
+\textbf{Saída:} Aprovação \texttt{STATUS\_NAV\_OK} com tempo $t_{\text{bake}}$, ou falha formal \texttt{STATUS\_NAV\_FAILURE} com diagnóstico.\par
+\vspace{3pt}\hrule\vspace{4pt}
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt, parsep=0pt]
+    \item \textbf{se} $2\cdot\text{cell\_size} > r_a \lor w_{\text{pass}} \le 2 r_a + 2\cdot\text{cell\_size} \lor h_{\text{pass}} \le h_a + \text{cell\_height} \lor \text{cell\_size} \ge \delta_{\text{nav}}^{xz} \lor \delta_{\text{nav}}^{xz} \ge \min(t_{\text{wall}}, w_{\text{pass}}/4)$ \textbf{então}
+    \item \quad \textbf{retorne} $(\texttt{STATUS\_NAV\_FAILURE}, \text{``invariante de discretização ou tolerância violada''})$
+    \item Configurar região de navegação sobre colisores estáticos com $(r_a, h_a, s_{\max}, \alpha_{\max}, \text{cell\_size}, \text{cell\_height})$
+    \item $t_{\text{bake}} \leftarrow \textsc{ConstruirNavMeshSincrona}(\Pi)$; \quad $\textsc{SincronizarServidorNavegacao}()$
+    \item \textbf{função} $\textsc{ValidarRotaBilateral}(\mathbf{a}_{\text{orig}}, \mathbf{a}_{\text{dest}}, \text{AABB}_{\text{orig}}, \text{AABB}_{\text{dest}}, \mathcal{R}_{\text{lim}})$:
+    \item \quad $\mathcal{P} \leftarrow \textsc{BuscarCaminhoAStar}(\mathbf{a}_{\text{orig}}, \mathbf{a}_{\text{dest}})$ \hfill \textit{// âncoras nominais não projetadas}
+    \item \quad \textbf{se} $|\mathcal{P}| < 2$ \textbf{então retorne} \textbf{falso}
+    \item \quad $(\mathbf{q}_0, \mathbf{q}_L) \leftarrow (\mathcal{P}[0], \mathcal{P}[|\mathcal{P}|-1])$
+    \item \quad \textbf{se} $\|\text{proj}_{xz}(\mathbf{q}_0) - \text{proj}_{xz}(\mathbf{a}_{\text{orig}})\|_2 > \delta_{\text{nav}}^{xz} \lor |q_{0,y} - a_{\text{orig},y}| > \text{cell\_height} + \varepsilon_y$ \textbf{então retorne} \textbf{falso}
+    \item \quad \textbf{se} $\|\text{proj}_{xz}(\mathbf{q}_L) - \text{proj}_{xz}(\mathbf{a}_{\text{dest}})\|_2 > \delta_{\text{nav}}^{xz} \lor |q_{L,y} - a_{\text{dest},y}| > \text{cell\_height} + \varepsilon_y$ \textbf{então retorne} \textbf{falso}
+    \item \quad \textbf{se} $\text{proj}_{xz}(\mathbf{q}_0) \notin \text{proj}_{xz}(\text{AABB}_{\text{orig}}) \lor \text{proj}_{xz}(\mathbf{q}_L) \notin \text{proj}_{xz}(\text{AABB}_{\text{dest}})$ \textbf{então retorne} \textbf{falso}
+    \item \quad \textbf{se} $\mathcal{R}_{\text{lim}} \neq \emptyset \land \neg\,\textsc{PolilinhaContidaUniaoXZ}(\mathcal{P}, \mathcal{R}_{\text{lim}}, \varepsilon)$ \textbf{então retorne} \textbf{falso} \hfill \textit{// slab clipping em $\mathcal{R}_{\mathrm{lim}}^{+\varepsilon}$}
+    \item \quad \textbf{retorne} \textbf{verdadeiro}
+    \item \textbf{se} $\neg\,\textsc{ValidarRotaBilateral}(\mathbf{a}_{v_{\text{start}}}^{\text{geom}}, \mathbf{a}_{v_{\text{target}}}^{\text{geom}}, \text{AABB}_{v_{\text{start}}}, \text{AABB}_{v_{\text{target}}}, \emptyset)$ \textbf{então retorne} $(\texttt{STATUS\_NAV\_FAILURE}, \text{``rota principal''})$
+    \item \textbf{para cada} $v \in V \setminus \{v_{\text{start}}, v_{\text{target}}\}$ \textbf{faça}
+    \item \quad \textbf{se} $\neg\,\textsc{ValidarRotaBilateral}(\mathbf{a}_{v_{\text{start}}}^{\text{geom}}, \mathbf{a}_v^{\text{geom}}, \text{AABB}_{v_{\text{start}}}, \text{AABB}_v, \emptyset)$ \textbf{então retorne} $(\texttt{STATUS\_NAV\_FAILURE}, v)$
+    \item \textbf{fim para}
+    \item \textbf{para cada} $e = (u, v) \in E$ \textbf{faça}
+    \item \quad $\mathcal{S}_e \leftarrow \langle (\mathbf{a}_u^{\text{geom}}, \text{AABB}_u),\, (\mathbf{a}_{e,1}^{\text{geom}}, \text{AABB}_{e,1}), \dots, (\mathbf{a}_{e,m}^{\text{geom}}, \text{AABB}_{e,m}),\, (\mathbf{a}_v^{\text{geom}}, \text{AABB}_v) \rangle$
+    \item \quad $\mathcal{R}_e \leftarrow \text{AABB}_u \cup \text{AABB}_{\text{corr}}(e) \cup \text{AABB}_v$
+    \item \quad \textbf{para} $j = 0$ \textbf{até} $|\mathcal{S}_e| - 2$ \textbf{faça}
+    \item \quad \quad $(\mathbf{a}_{\text{o}}, B_{\text{o}}) \leftarrow \mathcal{S}_e[j]$; \quad $(\mathbf{a}_{\text{d}}, B_{\text{d}}) \leftarrow \mathcal{S}_e[j+1]$
+    \item \quad \quad \textbf{se} $\neg\,\textsc{ValidarRotaBilateral}(\mathbf{a}_{\text{o}}, \mathbf{a}_{\text{d}}, B_{\text{o}}, B_{\text{d}}, \mathcal{R}_e)$ \textbf{então retorne} $(\texttt{STATUS\_NAV\_FAILURE}, e)$
+    \item \quad \textbf{fim para}
+    \item \textbf{fim para}
+    \item \textbf{retorne} $(\texttt{STATUS\_NAV\_OK}, t_{\text{bake}})$
+\end{enumerate}
+\vspace{3pt}\hrule\vspace{3pt}
+{\scriptsize\textbf{Fonte:} Elaborado pelo autor (2026).}
+\end{algbox}
+
+\subsection{Integração como \textit{Addon} Nativo na Godot Engine}
+\label{sec:met_addon_godot}
+
+Os Algoritmos~\ref{alg:validacao_etapa_b}, \ref{alg:construcao_etapa_c} e~\ref{alg:auditoria_navmesh_c2} são especificados de forma agnóstica em pseudocódigo genérico, sendo independentes de linguagem de programação ou motor gráfico e passíveis de portabilidade para diferentes ambientes de desenvolvimento. Para a execução experimental deste trabalho após a aprovação do projeto, todo o fluxo das Etapas A, B e C será concretizado como um \textit{plugin} nativo de editor (\texttt{EditorPlugin}) na Godot Engine 4.x na linguagem \textbf{GDScript}, acessível por painel acoplável (\textit{dock}) integrado à interface de autoria. A arquitetura modular separa-se em cinco componentes: (i) interface de \textit{prompt} e visualização do grafo lógico intermediário; (ii) cliente HTTP com política de retentativas e construtor de \textit{prompts} em camadas; (iii) validador determinístico B1/B2 e gerenciador de \textit{state-replacement}; (iv) construtor espacial C1 e auditor síncrono de \textit{NavMesh}/$A^*$ C2; e (v) coletor automatizado de telemetria experimental em JSON e CSV (\textit{Comma-Separated Values}).
+
+Ao concluir uma geração com sucesso, atribui-se \texttt{owner = edited\_scene\_root} \textbf{exclusivamente ao nó raiz contêiner (\texttt{NavigationRegion3D}) e ao nó raiz de cada instância \texttt{PackedScene}} (jamais sobrescrevendo recursivamente o \texttt{owner} dos subnós internos de cada \textit{prefab}), preservando integralmente o vínculo modular de herança das cenas empacotadas e permitindo inspeção, edição manual e salvamento nativo em \texttt{.tscn} \cite{lai2020towards, bandeali2026generative, wang2026designerlyloop}. Na fase de implementação pós-aprovação (TCC~2), o desenvolvimento do \textit{addon} contemplará ainda testes unitários automatizados sobre o comportamento real de \texttt{NavigationRegion3D} (\texttt{bake\_navigation\_mesh(false)}, deslocamento vertical \texttt{cell\_height} e \texttt{map\_get\_path}) bem como casos de borda das Camadas B1/B2 e C1/C2.
+
+% ---------------------------------------------------------------------------
+\section{Metodologia Experimental e Protocolo de Avaliação}
+\label{sec:met_experimental}
+% ---------------------------------------------------------------------------
+
+Para testar empiricamente a hipótese de que a arquitetura híbrida eleva a proporção de fases válidas e reduz a incidência de violações lógicas, geométricas e navegacionais frente à geração direta de lógica e coordenadas 3D pelo LLM, delineia-se um protocolo experimental controlado, reproduzível e automatizado.
+
+\subsection{Delineamento Comparativo: Grupo Controle versus Grupo Experimental}
+\label{sec:met_delineamento}
+
+O experimento compara dois tratamentos submetidos exatamente ao mesmo conjunto de requisições textuais, ao mesmo modelo de linguagem e ao mesmo catálogo de módulos pré-fabricados 3D:
+
+\begin{itemize}
+    \item \textbf{Grupo Controle (\textit{baseline} de geração direta via LLM):} reproduzindo o paradigma de geração direta de \textit{layout} como linguagem \cite{feng2026repurposing3dgenerativemodel}, o LLM recebe no \textit{prompt} a especificação do catálogo de \textit{prefabs} (incluindo dimensões nominais $(w_m, l_m, h_m)$, unidade de grade $u_{\text{grid}}$ e posições/normais locais de conectores) e é instruído a emitir, em uma única chamada JSON, tanto o grafo de progressão quanto as poses completas ($\mathbf{p}_i = (x_i, 0, z_i)$ e rotação discreta obrigatória $\theta_i \in \{0^\circ, 90^\circ, 180^\circ, 270^\circ\}$) das salas e dos corredores, vinculando explicitamente cada lista de segmentos de corredor à sua aresta correspondente em \texttt{edges} (a ausência de segmentos para uma aresta implica $m = 0$ e $\mathcal{R}_e = \text{AABB}_u \cup \text{AABB}_v$ no Algoritmo~\ref{alg:auditoria_navmesh_c2}). Valores de $\theta_i$ fora do domínio ortogonal discreto são rejeitados em B1 para preservar simetria exata do teste AABB entre os grupos. Para toda saída aprovada em B1 --- mesmo que reprovada em B2 ---, o auditor na Godot instancia fielmente as poses emitidas (sem \textit{feedback loop} nem \textit{backtracking}) e executa independentemente as auditorias de B2 e C1 (colisões AABB e alinhamento de conectores sob tolerância euclidiana $\|\mathbf{q}_A^{\text{w}} - \mathbf{q}_B^{\text{w}}\|_2 \le \delta_{\text{align}}$ e $\vec{n}_A^{\text{w}} \cdot \vec{n}_B^{\text{w}} = -1$), executando também a Camada C2 (\textit{NavMesh} + $A^*$) sempre que as âncoras de início e objetivo estiverem definidas; caso B2 acuse \texttt{ERR\_INVALID\_ANCHORS}, a saída recebe falha automática (\texttt{STATUS\_NAV\_FAILURE}) em $T_{\text{nav}}$ (preservando-se ainda a auditoria geométrica independente C1). Saídas inválidas em B1 contam como falhas no denominador total $N_{\text{exec}}$ (evitando viés de sobrevivência), e o sucesso global $T_{\text{global}}$ exige aprovação simultânea em B1 $\land$ B2 $\land$ C1 $\land$ C2;
+    \item \textbf{Grupo Experimental (arquitetura híbrida proposta):} executa integralmente o \textit{pipeline} das Seções~\ref{sec:met_etapa_a}--\ref{sec:met_etapa_c}, no qual o LLM gera apenas o grafo abstrato validado iterativamente em B1/B2 até $N_{\max}$, seguido pela construção modular determinística C1 e auditoria na \textit{NavMesh} C2.
+\end{itemize}
+
+Embora o experimento principal confronte o desempenho da \textbf{arquitetura híbrida completa} contra o Controle sem braços ablativos independentes, a telemetria registra separadamente o estado da primeira tentativa ($k = 1$) e o estado pós-\textit{loop} ($k \le N_{\max}$), viabilizando \textbf{dois contrastes complementares}: (i) \textbf{Controle ($k = 1$) vs.\ Experimental ($k = 1$)}, sob orçamento idêntico de uma única chamada ao LLM, isolando o ganho obtido ao delegar as coordenadas 3D à Camada C1; e (ii) \textbf{Experimental ($k = 1$) vs.\ Experimental ($k \le N_{\max}$)}, quantificando diretamente o ganho marginal do \textit{loop} determinístico de retroalimentação.
+
+\subsection{Ambiente Experimental e Parâmetros de Controle}
+\label{sec:met_ambiente}
+
+Todos os fatores de ambiente, versões de \textit{software}, especificações de \textit{hardware} --- incluindo Unidade Central de Processamento (CPU --- \textit{Central Processing Unit}), Memória de Acesso Aleatório (RAM --- \textit{Random Access Memory}) e Unidade de Processamento Gráfico (GPU --- \textit{Graphics Processing Unit}) --- e sistema operacional, especificações do catálogo 3D e hiperparâmetros são congelados em um manifesto de configuração antes das coletas experimentais e reportados integralmente nos Resultados. Para assegurar exequibilidade e transparência na fase de qualificação, a Tabela~\ref{tab:ambiente_parametros} formaliza o domínio paramétrico juntamente com os \textbf{valores-alvo preliminares} planejados para o experimento.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Especificação formal, valores-alvo preliminares e protocolo de fixação do ambiente experimental, catálogo modular e hiperparâmetros de controle.}
+  \label{tab:ambiente_parametros}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabularx}{\linewidth}{@{}
+    >{\raggedright\arraybackslash}p{2.35cm}
+    >{\raggedright\arraybackslash}p{2.35cm}
+    >{\raggedright\arraybackslash}p{3.40cm}
+    >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Dimensão} & \textbf{Parâmetro / Símbolo} & \textbf{Valores-Alvo Preliminares} & \textbf{Protocolo de Fixação e Papel no Controle} \\ \midrule
+  Infraestrutura computacional & CPU, RAM, GPU e sistema operacional & Máquina dedicada única (especificação congelada no manifesto). & Garante comparabilidade direta das latências locais de B1/B2, C1 e C2. \\ \addlinespace[2pt]
+  Motor de jogos & Godot 4.x e \textit{addon} & Godot 4.x (build fixo), \textit{addon} nativo implementado em GDScript. & Elimina variações comportamentais no gerador \textit{Recast} e no \texttt{NavigationServer3D}. \\ \addlinespace[2pt]
+  Catálogo modular 3D & $\mathcal{M}_{\text{room}}$, $\mathcal{M}_{\text{corr}}$, $u_{\text{grid}}$, $t_{\text{wall}}$, $k_{\max}(\text{role})$ & $u_{\text{grid}} = 4\text{ m}$; $t_{\text{wall}} \ge 0{,}40\text{ m}$; $k_{\max}(\text{junction}) = 4$; $k_{\max}(\text{prog.}) \in \{2, 3\}$; $k_{\max}(\text{start/goal/opt.}) \in \{1, 2\}$; planta retangular cheia. & Assegura simetria geométrica entre Controle e Experimental, paridade nos pontos médios das faces e comensurabilidade de ciclos. \\ \addlinespace[2pt]
+  Perfil de navegação (\textit{NavMesh}) & $r_a$, $h_a$, $\alpha_{\max}$, $s_{\max}$, \texttt{cell\_size}, \texttt{cell\_height}, $\delta_{\text{nav}}^{xz}$, $\varepsilon_y$ & $r_a = 0{,}4\text{ m}$; $h_a = 1{,}8\text{ m}$; $\alpha_{\max} = 45^\circ$; $s_{\max} = 0{,}25\text{ m}$; $\text{cell\_size} \le 0{,}15\text{ m}$; $\text{cell\_height} \le 0{,}10\text{ m}$; $w_{\text{pass}} \ge 2{,}0\text{ m}$; $h_{\text{pass}} \ge 2{,}4\text{ m}$; $\delta_{\text{nav}}^{xz} = 0{,}25\text{ m}$; $\varepsilon_y = 0{,}05\text{ m}$. & Garante faixa livre $\ge 0{,}90\text{ m}$ na soleira, acomoda deslocamento vertical do \textit{bake} e impede \textit{snap} através de paredes ($\sqrt{2}\cdot 0{,}15 < 0{,}25 < 0{,}40$). \\ \addlinespace[2pt]
+  Modelo e inferência LLM & \texttt{model\_id}, \texttt{temperature}, \texttt{top\_p}, $T_{\text{api}}$, $R_{\text{api}}$ & $M \ge 1$ modelo(s) com \textit{snapshot} fixo; $\text{temperature} \in [0{,}1;\, 0{,}3]$; $T_{\text{api}} = 60\text{ s}$; $R_{\text{api}} = 3$. & Controla variância estocástica, impede atualização silenciosa de pesos e isola erros de transporte HTTP. \\ \addlinespace[2pt]
+  Limites determinísticos & $N_{\max}$, $C_{\max}$, $S_{\max}$, $B_{\max}$, $L_{\text{corr}}^{\max}$, $L_{\text{ciclo}}^{\max}$, $\varepsilon$, $\delta_{\text{align}}$ & $N_{\max} \in [3, 5]$; $C_{\max} = 10$; $S_{\max} = 50\,000$; $B_{\max} = 1\,000$; $L_{\text{corr}}^{\max} = 4$; $L_{\text{ciclo}}^{\max} = 10$; $\varepsilon = 10^{-3}\text{ m}$; $\delta_{\text{align}} = 0{,}05\text{ m}$. & Delimita critérios de parada em B1/B2/C1, impede explosão exponencial e formaliza a tolerância de encaixe do Controle. \\ \addlinespace[2pt]
+  Replicação amostral & $P_c$, $R$, $N_{\text{total}}$ & $P_c \ge 5$ por nível ($P_{\text{total}} \ge 15$); $R \in [5, 10]$ ($150\text{--}300$ execuções por modelo). & Mitiga estocasticidade dos LLMs e viabiliza inferência estratificada e pareada por cenário. \\ \bottomrule
+  \end{tabularx}
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{table}
+
+\subsection{Conjunto de Cenários e \textit{Prompts} de Teste}
+\label{sec:met_cenarios}
+
+O conjunto de testes é estratificado em \textbf{três níveis crescentes de complexidade estrutural}, concebidos para estressar progressivamente a coerência lógica do grafo e o acoplamento espacial em $\mathbb{R}^3$:
+
+\begin{enumerate}
+    \item \textbf{Nível 1 --- Baixa Complexidade (4 a 6 salas):} topologia predominantemente linear ou com ramificação simples, sem ou com no máximo uma dependência de progressão direta e sem transições unidirecionais. Avalia conformidade basal de sintaxe, conectividade e encaixe modular;
+    \item \textbf{Nível 2 --- Média Complexidade (7 a 10 salas):} presença explícita de bifurcações, ao menos uma sala ou ala opcional que não deve bloquear o fluxo principal e duas a três dependências de progressão encadeadas ou paralelas. Testa aciclicidade de $G_{\text{dep}}$, preservação de $G_{\text{req}}$ e resolução espacial de ramificações;
+    \item \textbf{Nível 3 --- Alta Complexidade (11 a 15 salas):} múltiplos ramos convergentes, ao menos um ciclo espacial controlado de circulação, vértices de junção próximos ao limite $k_{\max}(\text{role})$, três ou mais condições interdependentes (respeitando $C_{\max}$) e transições unidirecionais com risco potencial de \textit{softlock}. Submete o \textit{feedback loop}, a checagem de planaridade, o \textit{backtracking} com fechamento de ciclos e a auditoria \textit{NavMesh} a estresse combinatório elevado.
+\end{enumerate}
+
+Cada nível $c \in \{1, 2, 3\}$ compreende $P_c \ge 5$ modelos de \textit{prompts} distintos ($P_{\text{total}} = P_1 + P_2 + P_3 \ge 15$ cenários), executados em $R \in [5, 10]$ repetições independentes sob ambos os tratamentos para cada um dos $M \ge 1$ modelos avaliados ($N_{\text{total}} = 2 \cdot M \cdot P_{\text{total}} \cdot R$, ou $150\text{--}300$ execuções por modelo), controlando a variância estocástica da amostragem em LLMs \cite{brown2020language, Gallotta_2024, pcgbook}. A Tabela~\ref{tab:exemplos_prompts} ilustra um exemplo concreto de requisição estrutural para cada nível.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exemplos ilustrativos de requisições estruturais (\textit{prompts}) do banco de testes estratificado por nível de complexidade.}
+  \label{tab:exemplos_prompts}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\linewidth}{@{}
+    >{\raggedright\arraybackslash}p{2.35cm}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}p{3.45cm}@{}}
+  \toprule
+  \textbf{Estrato} & \textbf{Exemplo de Requisição em Linguagem Natural} & \textbf{Alvos Estruturais Auditados} \\ \midrule
+  Nível 1 (Baixa) & ``Gere uma masmorra compacta de ruínas antigas com 5 salas, seguindo uma progressão quase linear da entrada até o santuário final, com uma única dependência lógica satisfeita na câmara intermediária antes do acesso ao objetivo.'' & $|V| \in [4, 6]$; 1 dependência ativa; 0 ciclos; 0 salas opcionais. \\ \addlinespace[2pt]
+  Nível 2 (Média) & ``Crie um complexo subterrâneo com 8 salas contendo um salão central de distribuição, duas salas opcionais em alas secundárias que não bloqueiem o avanço principal e duas dependências paralelas que precisam ser cumpridas para liberar a passagem ao objetivo.'' & $|V| \in [7, 10]$; $\ge 2$ salas opcionais; $\ge 2$ dependências paralelas; $G_{\text{req}}$ íntegro. \\ \addlinespace[2pt]
+  Nível 3 (Alta) & ``Projete uma masmorra extensa com 13 salas contendo um anel central de circulação (ciclo espacial), duas alas opcionais ramificadas, três condições de progressão encadeadas em ordem acíclica e uma passagem unidirecional de retorno seguro sem criar becos sem saída.'' & $|V| \in [11, 15]$; $\ge 1$ ciclo espacial; $\ge 3$ condições; $\ge 1$ aresta unidirecional sem \textit{softlock}. \\ \bottomrule
+  \end{tabularx}
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{table}
+
+\subsection{Métricas Quantitativas, Análise Estatística e Critérios Qualitativos}
+\label{sec:met_metricas}
+
+Todas as execuções são auditadas automaticamente pelo coletor de telemetria do \textit{addon}, registrando as métricas consolidadas na Tabela~\ref{tab:metricas_avaliacao}. Como \textbf{medida principal}, adota-se a \textbf{taxa de sucesso global composta ($T_{\text{global}}$)}, definida pela proporção de fases que satisfazem simultaneamente as três classes de restrições (validade lógica $\land$ validade geométrica $\land$ navegabilidade física), reportada tanto em $k = 1$ quanto ao final do \textit{loop} ($k \le N_{\max}$). O tempo de \textit{bake} da \textit{NavMesh} ($\bar{t}_{\text{bake}}$) permanece exclusivamente como \textbf{medida auxiliar} de custo operacional da \textit{engine}. Para impedir soluções degeneradas (como gerar um grafo trivial de 3 salas para um pedido de Nível 3) e mensurar o custo operacional real do \textit{state-replacement}, incluem-se também a \textbf{aderência estrutural ao \textit{prompt}} ($T_{\text{ader}}$, $\Delta_{|V|}$), o consumo médio de \textit{tokens} ($\overline{\text{tok}}_{\text{in/out}}$) e a taxa separada de falhas de transporte de API ($T_{\text{api-err}}$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Métricas quantitativas automatizadas para avaliação comparativa entre o Grupo Controle e o Grupo Experimental.}
+  \label{tab:metricas_avaliacao}
+  \scriptsize
+  \setlength{\tabcolsep}{3.3pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabularx}{\linewidth}{@{}
+    >{\raggedright\arraybackslash}p{2.75cm}
+    >{\centering\arraybackslash}p{1.75cm}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}p{2.25cm}@{}}
+  \toprule
+  \textbf{Métrica} & \textbf{Símbolo} & \textbf{Definição Formal / Forma de Cálculo} & \textbf{Escopo e Unidade} \\ \midrule
+  \textbf{Taxa de sucesso global composta (Medida Principal)} & $T_{\text{global}}^{(1)}$, $T_{\text{global}}^{(\text{final})}$ & Proporção de execuções concluídas sem erro de transporte ($N_{\text{exec}}$, excluindo \texttt{STATUS\_API\_ERROR}) aprovadas simultaneamente em B1 $\land$ B2 $\land$ C1 $\land$ C2 ($N_{\text{lógica} \land \text{geom} \land \text{nav}} / N_{\text{exec}}$), permitindo contrastar Controle ($k=1$) vs.\ Exp.\ ($k=1$) e Exp.\ ($k \le N_{\max}$). & Global (Controle e Exp.); \% \\ \addlinespace[2pt]
+  Validade sintática JSON (1ª tent. e pós-\textit{loop}) & $T_{\text{sint}}^{(1)}$, $T_{\text{sint}}^{(\text{final})}$ & Proporção de saídas aprovadas na Camada B1 (\textit{parsing}, esquema, integridade referencial e $|\mathcal{C}_{\text{active}}| \le C_{\max}$) em $k=1$ e em $k \le N_{\max}$. & Etapa B1; \% \\ \addlinespace[2pt]
+  Validade topológica e de progressão & $T_{\text{log}}^{(1)}$, $T_{\text{log}}^{(\text{final})}$ & Proporção de execuções aprovadas em todas as sete invariantes da Camada B2 (incluindo grau por papel e planaridade), com distribuição de frequência por código de erro. & Etapa B2; \% e contagem por erro \\ \addlinespace[2pt]
+  Aderência estrutural ao \textit{prompt} & $T_{\text{ader}}$, $T_{\text{ader}}^{\text{cond}}$, $\Delta_{|V|}$ & Proporção \textbf{incondicional sobre $N_{\text{exec}}$} de execuções aprovadas em B1 $\land$ B2 que satisfazem a faixa $[n_{\min}, n_{\max}]$ e os requisitos pedidos (alas opcionais, ciclos e dependências), contando falhas B1/B2 como não aderentes ($T_{\text{ader}}$); diagnóstico condicional em B2 ($T_{\text{ader}}^{\text{cond}}$) e erro absoluto $|\,|V| - n_{\text{alvo}}\,|$ ($\Delta_{|V|}$) sobre grafos válidos em B1. & Incondicional ($N_{\text{exec}}$) para inferência; condicional ($T_{\text{ader}}^{\text{cond}}$, B1 para $\Delta_{|V|}$) descritivo; \% e salas \\ \addlinespace[2pt]
+  Iterações até convergência e esgotamento & $\bar{k}$, $\text{Md}(k)$, $T_{\text{exaust}}$ & Média, desvio-padrão, mediana e intervalo interquartil (IQR --- \textit{Interquartile Range}) de chamadas ao LLM \textbf{condicionalmente às execuções logicamente aprovadas}; proporção encerrada por rejeição lógica ao atingir $N_{\max}$. & \textit{Feedback loop} (Exp.); iterações e \% \\ \addlinespace[2pt]
+  Sucesso na construção 3D e falhas geométricas & $T_{\text{geom}}$, $T_{\text{geom}}^{\text{cond}}$, $T_{\text{falha-geom}}$ & Proporção incondicional sobre $N_{\text{exec}}$ de \textit{layouts} livres de sobreposições AABB e com conectores alinhados ($\le \delta_{\text{align}}$ no Controle), acompanhada da versão condicional à entrada em C1 ($T_{\text{geom}}^{\text{cond}}$, estritamente descritiva) e contagem de colisões/retrocessos. & Etapa C1; \%, colisões e retrocessos \\ \addlinespace[2pt]
+  Navegabilidade efetiva via \textit{NavMesh} e $A^*$ & $T_{\text{nav}}$, $T_{\text{nav}}^{\text{cond}}$ & Proporção incondicional sobre $N_{\text{exec}}$ (e versão condicional às cenas construídas $T_{\text{nav}}^{\text{cond}}$, estritamente descritiva) com todas as consultas $A^*$ aprovadas ($\le \delta_{\text{nav}}^{xz}$ em $XZ$, $\le \text{cell\_height} + \varepsilon_y$ em $Y$, pertinência às AABBs e contenção contínua da polilinha; falha automática no Controle se \texttt{ERR\_INVALID\_ANCHORS}). & Etapa C2; \% \\ \addlinespace[2pt]
+  Custo de \textit{tokens} e erros de transporte API & $\overline{\text{tok}}_{\text{in/out}}$, $T_{\text{api-err}}$ & Média/mediana de \textit{tokens} de entrada e saída consumidos por execução (avaliando economia do \textit{state-replacement}); taxa de abortos por erro HTTP/\textit{timeout} ($T_{\text{api}}$) após $R_{\text{api}}$ retentativas. & Transporte e custo LLM; \textit{tokens} e \% \\ \addlinespace[2pt]
+  Tempo médio por etapa e fim a fim & $\bar{t}_{\text{A}}$, $\bar{t}_{\text{B}}$, $\bar{t}_{\text{C1}}$, $\bar{t}_{\text{C2-busca}}$, $\bar{t}_{\text{total}}$ & Média, desvio-padrão, mediana e IQR do tempo de parede gasto na inferência LLM, na validação B1/B2, na construção C1, nas consultas $A^*$ e no ciclo completo. & Por etapa e total; s ou ms \\ \addlinespace[2pt]
+  Tempo de \textit{bake} da \textit{NavMesh} \textbf{(Medida Auxiliar)} & $\bar{t}_{\text{bake}}$ & Tempo médio de execução síncrona de \texttt{bake\_navigation\_mesh(false)} + sincronização do servidor, reportado apenas como indicador auxiliar de desempenho da \textit{engine}. & Etapa C2 (auxiliar); ms \\ \bottomrule
+  \end{tabularx}
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{table}
+
+Na inferência estatística comparativa entre Controle e Experimental, adotam-se procedimentos adequados à estrutura probabilística das amostras: os testes inferenciais --- \textbf{intervalos de confiança de Wilson} (robustos nas fronteiras próximas a 0\% e 100\%), \textbf{teste exato de Fisher} (ou qui-quadrado de Pearson) por estrato de complexidade, \textbf{teste de Cochran--Mantel--Haenszel (CMH)} estratificado pelos $P_{\text{total}}$ cenários e \textbf{teste dos postos sinalizados de Wilcoxon pareado} sobre os $P_{\text{total}}$ pares de taxas empíricas agregadas por cenário $(\hat{p}_{p,\text{Ctrl}}, \hat{p}_{p,\text{Exp}})$ computadas sobre as $R$ repetições (critério análogo para médias/medianas de latência e \textit{tokens} por cenário) --- restringem-se exclusivamente às proporções binárias \textbf{incondicionais definidas sobre $N_{\text{exec}}$} ($T_{\text{global}}$, $T_{\text{sint}}$, $T_{\text{log}}$, $T_{\text{geom}}$, $T_{\text{nav}}$ e $T_{\text{ader}}$). As métricas condicionais ($T_{\text{ader}}^{\text{cond}}$, $T_{\text{geom}}^{\text{cond}}$ e $T_{\text{nav}}^{\text{cond}}$), bem como $\Delta_{|V|}$ sobre grafos válidos em B1 (com reporte estritamente descritivo caso algum cenário do Controle obtenha zero grafos válidos em B1), são apresentadas apenas em caráter descritivo-diagnóstico, evitando divisões $0/0$ e viés de sobrevivência. Reserva-se ainda o teste de \textbf{Mann--Whitney U} para comparações de amostras independentes de variáveis contínuas ou discretas assimétricas (acompanhadas de mediana e intervalo interquartil).
+
+Complementarmente às métricas quantitativas, uma amostra estratificada de fases válidas de cada nível de complexidade --- acompanhada de \textbf{casos representativos de falha} dos grupos Controle e Experimental --- será submetida a \textbf{análise qualitativa sistemática} por inspeção direta no editor e navegação interativa na Godot Engine. Como delimitação metodológica transparente, declara-se que a rubrica ordinal de 1 a 5 será aplicada por \textbf{avaliação técnica conduzida pelo próprio autor} --- sem painel cego de avaliadores externos, diferentemente do estudo com usuários de \textcite{walton2020evaluating} ---, apoiada em âncoras objetivas predefinidas para os escores \textbf{1 (inadequado)}, \textbf{3 (parcialmente satisfatório)} e \textbf{5 (plenamente satisfatório)} sobre cinco critérios derivados da literatura \cite{totten2014architectural, linden2013designing, lai2020towards, walton2020evaluating}:
+\begin{enumerate}
+    \item \textbf{Fidelidade semântica à requisição:} (1) ignora papéis ou escala solicitados; (3) atende à escala mas omite nuances de ramificação/tema; (5) reflete integralmente papéis, escala e intenção estrutural do \textit{prompt};
+    \item \textbf{Coerência espacial e proporção arquitetônica:} (1) corredores excessivamente longos ou geometria artificial desproporcional; (3) encaixes funcionais com trechos pontualmente alongados; (5) proporção equilibrada entre salas e conexões \cite{totten2014architectural, linden2013designing};
+    \item \textbf{Ritmo de exploração e progressão (\textit{pacing}):} (1) fluxo confuso ou rotas opcionais indistinguíveis da principal; (3) progressão legível com contraste moderado entre rota principal e desvios; (5) condução clara até o objetivo com diferenciação nítida de alas opcionais \cite{dormans2010, linden2014dungeons};
+    \item \textbf{Fluidez prática de travessia:} (1) estreitamentos ou ângulos incômodos à movimentação/câmera apesar da conectividade binária; (3) navegação fluida na maior parte do trajeto com ajustes pontuais; (5) travessia contínua e confortável em todos os conectores e corredores;
+    \item \textbf{Editabilidade no editor Godot:} (1) hierarquia desorganizada ou \textit{prefabs} desvinculados; (3) cena editável com organização parcial; (5) árvore limpa de instâncias \texttt{PackedScene} preservadas e imediatamente ajustáveis pelo designer \cite{lai2020towards, bandeali2026generative}.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Fundamentação das Decisões Metodológicas}
+\label{sec:met_fundamentacao_decisoes}
+% ---------------------------------------------------------------------------
+
+Cada decisão de projeto das Seções~\ref{sec:met_visao_geral}--\ref{sec:met_experimental} deriva diretamente dos princípios da Fundamentação Teórica (Capítulo~\ref{sec:fundamentacao}) e endereça lacunas concretas mapeadas nos Trabalhos Relacionados (Capítulo~\ref{sec:trabalhos_relacionados}). Ao confinar o LLM ao planejamento abstrato do grafo de progressão em JSON --- omitindo coordenadas 3D e auditando aciclicidade causal, espaço de estados projetado, grau por papel e planaridade via \textit{feedback loop} com \textit{state-replacement} ---, a arquitetura operacionaliza a dissociação missão--espaço \cite{dormans2010, linden2014dungeons} no paradigma neuro-simbólico \cite{garcez2023neurosymbolic}, superando simultaneamente a rigidez de gramáticas manuais, o confinamento a matrizes 2D \cite{nasir2024word2worldgeneratingstoriesworlds, chen2025narrative} e a perda de \textit{prompts} sob demanda em bases estáticas \textit{offline} \cite{xu2025databasedrivenframework3dlevel}.
+
+Na camada espacial, a instanciação modular determinística sobre grade quantizada $u_{\text{grid}}$ com AABBs ortogonais, \textit{backtracking} com fechamento imediato de ciclos e encerramento formal por falha geométrica substitui penalidades flexíveis em Têmpera Simulada \cite{xu2025constraint, xu2025databasedrivenframework3dlevel} e elimina a remoção destrutiva de ativos \cite{xu2025databasedrivenframework3dlevel, sun2024roomplanner}. Por fim, o acoplamento à auditoria síncrona de \textit{NavMesh}/$A^*$ sobre âncoras geométricas nominais, a entrega como \textit{addon} editável na Godot Engine e o protocolo comparativo misto com avaliação de aderência estrutural respondem à tríplice dissociação teórica da solvabilidade (Seção~\ref{sec:solvabilidade}) e aos pilares de controle autoral na indústria \cite{lai2020towards, walton2020evaluating, bandeali2026generative}. A Tabela~\ref{tab:justificativa_decisoes} consolida essa rastreabilidade.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Síntese de rastreabilidade entre as decisões metodológicas, a Fundamentação Teórica e as lacunas dos Trabalhos Relacionados.}
+  \label{tab:justificativa_decisoes}
+  \scriptsize\linespread{0.93}\selectfont
+  \setlength{\tabcolsep}{3.0pt}
+  \renewcommand{\arraystretch}{1.0}
+  \begin{tabularx}{\linewidth}{@{}
+    >{\raggedright\arraybackslash}p{3.25cm}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Decisão Metodológica} & \textbf{Fundamentação Teórica} & \textbf{Lacuna Superada nos Trabalhos Relacionados} \\ \midrule
+  Separação missão vs.\ espaço (LLM gera apenas grafo lógico sem coordenadas 3D) & Dissociação missão--espaço (Seção~\ref{sec:organizacao_logica_espacial}) \cite{dormans2010, linden2013designing, linden2014dungeons}; falta de ancoragem espacial de LLMs em $\mathbb{R}^3$ (Seção~\ref{sec:limitacoes_espaciais_llms}) \cite{Gallotta_2024, sun2024roomplanner, feng2026repurposing3dgenerativemodel}. & Rigidez de gramáticas manuais \cite{dormans2010, linden2013designing}; confinamento a grades 2D \cite{nasir2024word2worldgeneratingstoriesworlds, chen2025narrative}; perda do \textit{prompt} sob demanda em bases estáticas \textit{offline} \cite{xu2025databasedrivenframework3dlevel}. \\ \addlinespace[1pt]
+  Grafo de progressão $G=(V,E,\mathcal{C},\lambda_V,\lambda_E)$ serializado em JSON com esquema rígido & Modelo conceitual vs.\ formato de serialização (Seção~\ref{sec:representacoes_estruturadas}) \cite{tang2025unrealllm, xu2025databasedrivenframework3dlevel}; grafos atribuídos (Seção~\ref{sec:grafos_level_design}). & Ambiguidade de saída textual livre e baixa transparência do raciocínio do LLM antes da instanciação \cite{wang2026designerlyloop, xu2025constraint}. \\ \addlinespace[1pt]
+  Validação B1/B2 (DAG $G_{\text{dep}}$, espaço projetado $S$, grau por papel e planaridade) + \textit{state-replacement} & Paradigma neuro-simbólico \cite{garcez2023neurosymbolic} (Seção~\ref{sec:sistemas_hibridos}); grafos, planaridade e estados \cite{cormen2009introduction, russell2021artificial}; gerar-e-testar e malha fechada (Seção~\ref{sec:validacao_reparo}) \cite{togelius2011search, pcgbook, maleki2024procedural, her2025zeroshot3dmapgeneration}. & Inexistência de garantias funcionais em geração estocástica pura \cite{Gallotta_2024}; validação meramente textual sem checagem formal de progressão \cite{her2025zeroshot3dmapgeneration}. \\ \addlinespace[1pt]
+  Construção modular 3D em grade $u_{\text{grid}}$ via CSP/BFS, AABBs, \textit{backtracking} e falha geométrica formal & Representação modular e AABBs \cite{shaker2016constructive, ericson2004realtime} (Seção~\ref{sec:layout_3d}); CSP com \textit{backtracking} e \textit{forward \mbox{checking}} \cite{russell2021artificial, tanagra} (Seção~\ref{sec:geracao_restricoes}). & Restrições flexíveis em SA \cite{xu2025constraint, xu2025databasedrivenframework3dlevel} e remoção destrutiva pós-geração de ativos \cite{xu2025databasedrivenframework3dlevel, sun2024roomplanner}; síntese restrita a cômodo único \textit{offline} \cite{hu2024scenecraft, sun2024roomplanner}. \\ \addlinespace[1pt]
+  Auditoria síncrona de \textit{NavMesh} (\texttt{NavigationRegion3D}) + $A^*$ sobre âncoras nominais acoplada à Etapa B & Tríplice dissociação validade--navegabilidade--solvabilidade (Seção~\ref{sec:solvabilidade}, Figura~\ref{fig:triplice_dissociacao}) \cite{snook2000simplified, hart1968formal, dormans2010}. & Ausência de verificação em \textit{NavMesh} 3D em masmorras clássicas \cite{linden2013designing}; foco em terrenos abertos sem grafo lógico \cite{tang2025unrealllm}. \\ \addlinespace[1pt]
+  \textit{Addon} nativo no editor Godot e protocolo misto (Controle vs.\ Experimental, $k=1$ e aderência) & Iniciativa mista e controle autoral \cite{tanagra, liapis2013sentient, lai2020towards}; avaliação automatizada e mista \cite{pcgbook, walton2020evaluating, maleki2024procedural, bandeali2026generative}. & Ferramentas opacas estilo \textit{slot machine} desconectadas do editor \cite{bandeali2026generative}; estudos sem grupo controle, sem contraste em orçamento igual ou sem métricas automáticas dedicadas \cite{walton2020evaluating, maleki2024procedural}. \\ \bottomrule
+  \end{tabularx}
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{table}

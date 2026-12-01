@@ -1,108 +1,203 @@
 % ===========================================================================
-%  TRABALHO DE CONCLUSÃO DE CURSO (TCC)
+%  PROJETO DE TRABALHO DE CONCLUSÃO DE CURSO (TCC)
 %  Bacharelado em Ciência da Computação
-%  IFNMG — Campus Montes Claros
+%  Instituto Federal do Norte de Minas Gerais — Campus Montes Claros
+%  Formato institucional monográfico (abntex2 / ABNT NBR 14724)
 % ===========================================================================
 
 \documentclass[
   12pt,
-  a4paper,
   oneside,
-  article,
+  a4paper,
+  chapter=TITLE,
   brazil
 ]{abntex2}
 
 % ---------------------------------------------------------------------------
-% PACOTES
+% PACOTES FUNDAMENTAIS E TIPOGRAFIA ABNT (Times, 12 pt)
 % ---------------------------------------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\ttdefault}{lmtt}
 \usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{csquotes}
+
+% ---------------------------------------------------------------------------
+% ELEMENTOS GRÁFICOS, TABELAS, MATEMÁTICA E LISTAGENS
+% ---------------------------------------------------------------------------
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{placeins}
 \usepackage{booktabs}
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{amsmath,amssymb}
-\usepackage{indentfirst}
-\usepackage{geometry}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{url}
 \usepackage{multirow}
-\usepackage{setspace}
-\usepackage{csquotes}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
 
 % ---------------------------------------------------------------------------
 % DIAGRAMAS TIKZ
 % ---------------------------------------------------------------------------
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.misc, calc, fit}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.misc, calc, fit, backgrounds, patterns, decorations.pathreplacing}
 
 % ---------------------------------------------------------------------------
-% CITAÇÕES E REFERÊNCIAS ABNT
+% CITAÇÕES E REFERÊNCIAS ABNT (biblatex-abnt)
 % ---------------------------------------------------------------------------
 \usepackage[
   backend=biber,
   style=abnt,
-  giveninits=true
+  giveninits=true,
+  extradate=true,
+  repeatfields=true,
+  uniquename=mininit,
+  uniquelist=false,
+  sortcites=true
 ]{biblatex}
+
+\DeclareLanguageMapping{brazil}{brazilian-abnt}
+\DeclareLanguageMapping{brazilian-abnt}{brazilian-abnt}
+\DeclareFieldFormat[inproceedings,incollection]{pages}{p.\addnbspace #1}
 
 \addbibresource{referencias.bib}
 
+\defbibheading{abntbib}[\bibname]{%
+  \chapter*{#1}%
+  \markboth{\MakeUppercase{#1}}{\MakeUppercase{#1}}%
+  \phantomsection%
+  \addcontentsline{toc}{chapter}{\texorpdfstring{\MakeTextUppercase{#1}}{#1}}%
+}
+
 % ---------------------------------------------------------------------------
-% MARGENS ABNT NBR 6022
+% MARGENS E FORMATAÇÃO OFICIAL ABNT NBR 14724 / IFNMG
+%   Superior: 3 cm | Esquerda: 3 cm | Inferior: 2 cm | Direita: 2 cm
 % ---------------------------------------------------------------------------
-\geometry{top=2cm, bottom=2cm, left=3cm, right=2cm}
+\setlrmarginsandblock{3cm}{2cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
 
 \setlength{\parindent}{1.25cm}
 \setlength{\parskip}{0pt}
 
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+% Profundidade de numeração e Sumário até o 3º nível (X.Y.Z)
+\setsecnumdepth{subsection}
+\settocdepth{subsection}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+% Numeração contínua de figuras, tabelas e listagens (ABNT NBR 14724)
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\AtBeginDocument{\counterwithout{lstlisting}{chapter}}
+
 % ---------------------------------------------------------------------------
-% CORES IFNMG
+% CORES IFNMG E ESTILO DE LISTAGENS / QUADROS ALGORÍTMICOS
 % ---------------------------------------------------------------------------
 \definecolor{ifnmgverde}{RGB}{0,104,55}
 \definecolor{ifnmgcinza}{RGB}{88,88,90}
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{codeframe}{RGB}{200,206,214}
+\definecolor{jsonkey}{RGB}{20,75,140}
+\definecolor{jsonstr}{RGB}{150,55,20}
+\definecolor{jsonnum}{RGB}{0,104,55}
 
-% ---------------------------------------------------------------------------
-% HYPERLINKS
-% ---------------------------------------------------------------------------
-\usepackage{hyperref}
-\hypersetup{
-  colorlinks=true,
-  linkcolor=black,
-  citecolor=black,
-  urlcolor=blue,
-  pdftitle={Geração de Layouts de Fases 3D Assistida por Modelos de Linguagem de Grande Porte},
-  pdfauthor={Gustavo Rafael Nunes Durães}
+\lstdefinelanguage{JSON}{
+  basicstyle=\ttfamily\footnotesize\linespread{1.05}\selectfont,
+  numbers=left,
+  numberstyle=\tiny\color{ifnmgcinza},
+  stepnumber=1,
+  numbersep=6pt,
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  rulecolor=\color{codeframe},
+  backgroundcolor=\color{codebg},
+  xleftmargin=2.4em,
+  framexleftmargin=2.0em,
+  tabsize=2,
+  literate=
+    {á}{{\'a}}{1} {à}{{\`a}}{1} {ã}{{\~a}}{1} {â}{{\^a}}{1}
+    {é}{{\'e}}{1} {ê}{{\^e}}{1} {í}{{\'i}}{1}
+    {ó}{{\'o}}{1} {õ}{{\~o}}{1} {ô}{{\^o}}{1}
+    {ú}{{\'u}}{1} {ç}{{\c{c}}}{1}
+    {Á}{{\'A}}{1} {Ã}{{\~A}}{1} {É}{{\'E}}{1}
+    {Í}{{\'I}}{1} {Ó}{{\'O}}{1} {Ú}{{\'U}}{1} {Ç}{{\c{C}}}{1},
+  string=[s]{"}{"},
+  stringstyle=\color{jsonstr},
+  morekeywords={true,false,null},
+  keywordstyle=\color{jsonkey}\bfseries
 }
 
-% ---------------------------------------------------------------------------
-% CABECALHO E RODAPE
-% ---------------------------------------------------------------------------
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0.4pt}
-\fancyhead[L]{\small\textit{Projeto de TCC}}
-\fancyhead[R]{\small\textit{\nouppercase{\leftmark}}}
-\fancyfoot[C]{\small Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\lstlistingname}{Listagem}
+\renewcommand{\lstlistlistingname}{Lista de listagens}
 
-\fancypagestyle{primeirapagina}{
-  \fancyhf{}
-  \renewcommand{\headrulewidth}{0pt}
-  \fancyfoot[C]{\small Página \thepage\ de \pageref{LastPage}}
+\newtcolorbox[auto counter, list inside=alg]{algbox}[3][]{
+  enhanced,
+  float=htbp,
+  breakable=false,
+  before upper=\SingleSpacing,
+  colback=codebg,
+  colframe=ifnmgcinza!85!black,
+  colbacktitle=ifnmgcinza!12!white,
+  coltitle=black,
+  fonttitle=\small\bfseries,
+  title={Algoritmo~\thetcbcounter\ -- #2},
+  list entry={\protect\numberline{\thetcbcounter}#2},
+  label={#3},
+  boxrule=0.7pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=10pt,
+  after skip=10pt,
+  #1
 }
 
-\aliaspagestyle{chapter}{fancy}
-\aliaspagestyle{abntchapfirst}{fancy}
-\aliaspagestyle{cleared}{fancy}
-\aliaspagestyle{part}{fancy}
+\makeatletter
+\newlength{\cftalgnumwidth}
+\newlength{\cftlstnumwidth}
+\AtBeginDocument{%
+  \settowidth{\cftalgnumwidth}{Algoritmo~}\addtolength{\cftalgnumwidth}{2.3em}%
+  \settowidth{\cftlstnumwidth}{Listagem~}\addtolength{\cftlstnumwidth}{2.3em}%
+}
+\renewcommand*\l@tcolorbox[2]{%
+  \begingroup
+    \def\numberline##1{\hb@xt@\@tempdima{Algoritmo~##1\hfill\textendash\hfill}}%
+    \@dottedtocline{1}{0em}{\cftalgnumwidth}{#1}{#2}%
+  \endgroup
+}
+\renewcommand*{\l@lstlisting}[2]{%
+  \begingroup
+    \def\numberline##1{\hb@xt@\@tempdima{Listagem~##1\hfill\textendash\hfill}}%
+    \@dottedtocline{1}{0em}{\cftlstnumwidth}{#1}{#2}%
+  \endgroup
+}
+\newcommand{\imprimirlistadelistagens}{%
+  \pretextualchapter{\lstlistlistingname}%
+  \@starttoc{lol}%
+  \cleardoublepage
+}
+\makeatother
 
 % ---------------------------------------------------------------------------
-% SECOES — estilo ABNT
+% FONTES DE CAPÍTULOS E SEÇÕES — ABNT NBR 6024 E SUMÁRIO NBR 6027
 % ---------------------------------------------------------------------------
 \renewcommand{\ABNTEXchapterfont}{\bfseries}
 \renewcommand{\ABNTEXchapterfontsize}{\normalsize}
@@ -113,6 +208,19 @@
 \renewcommand{\ABNTEXsubsubsectionfont}{\itshape}
 \renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
 
+\setrmarg{4.5em}
+\makeatletter
+\renewcommand{\cftdotfill}[1]{%
+  \leaders\hbox{$\m@th\mkern #1 mu\hbox{\cftdot}\mkern #1 mu$}\hskip 3.0em plus 1fill\relax}
+\makeatother
+\renewcommand{\tocheadstart}{}
+\renewcommand{\cftchapterfont}{\normalfont\bfseries}
+\renewcommand{\cftchapterpagefont}{\normalfont\bfseries}
+\renewcommand{\cftsectionfont}{\normalfont\bfseries}
+\renewcommand{\cftsectionpagefont}{\normalfont\bfseries}
+\renewcommand{\cftsubsectionfont}{\normalfont\bfseries\itshape}
+\renewcommand{\cftsubsectionpagefont}{\normalfont\bfseries\itshape}
+
 \captionsetup{
   font=small,
   labelfont=bf,
@@ -120,101 +228,291 @@
   justification=raggedright,
   singlelinecheck=false
 }
+\captionsetup[figure]{
+  position=top,
+  skip=6pt
+}
+\captionsetup[lstlisting]{
+  format=hang,
+  font=small,
+  labelfont=bf,
+  labelsep=endash,
+  justification=raggedright,
+  singlelinecheck=false
+}
+
+% ---------------------------------------------------------------------------
+% HYPERLINKS
+% ---------------------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  bookmarksdepth=4,
+  pdftitle={Geração de Layouts de Fases 3D Assistida por Modelos de Linguagem de Grande Porte},
+  pdfauthor={Gustavo Rafael Nunes Durães}
+}
+
+% ---------------------------------------------------------------------------
+% DADOS DA MONOGRAFIA — IFNMG CAMPUS MONTES CLAROS
+% ---------------------------------------------------------------------------
+\titulo{Geração de \textit{Layouts} de Fases 3D Assistida por Modelos de Linguagem de Grande Porte}
+\autor{Gustavo Rafael Nunes Durães}
+\local{Montes Claros}
+\data{2026}
+\orientador{Prof. Wagner Ferreira de Barros}
+\instituicao{%
+  Instituto Federal de Educação, Ciência e Tecnologia do Norte de Minas Gerais\par
+  Campus Montes Claros\par
+  Curso de Bacharelado em Ciência da Computação
+}
+\tipotrabalho{Projeto de Trabalho de Conclusão de Curso}
+\preambulo{Projeto de Trabalho de Conclusão de Curso apresentado ao Curso de Bacharelado em Ciência da Computação do Instituto Federal de Educação, Ciência e Tecnologia do Norte de Minas Gerais -- Campus Montes Claros, como requisito parcial para a obtenção do grau de Bacharel em Ciência da Computação.}
+
+% ---------------------------------------------------------------------------
+% CAPA INSTITUCIONAL IFNMG (ABNT NBR 14724)
+% ---------------------------------------------------------------------------
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \begin{center}
+      {\normalsize
+        \begin{SingleSpace}
+          INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO NORTE DE MINAS GERAIS\\
+          CAMPUS MONTES CLAROS\\
+          CURSO DE BACHARELADO EM CIÊNCIA DA COMPUTAÇÃO
+        \end{SingleSpace}
+      }
+      \vspace{1.5cm}
+      {\normalsize\imprimirautor}
+      \vfill
+      {\large\bfseries\MakeUppercase{\imprimirtitulo}}
+      \vfill
+      {\normalsize\imprimirlocal}\\
+      {\normalsize\imprimirdata}
+      \vspace*{0.5cm}
+    \end{center}
+  \end{capa}
+}
+
+% ---------------------------------------------------------------------------
+% FOLHA DE ROSTO INSTITUCIONAL IFNMG (ABNT NBR 14724)
+% ---------------------------------------------------------------------------
+\makeatletter
+\renewcommand{\folhaderostocontent}{%
+  \begin{center}
+    {\normalsize\imprimirautor}
+    \vfill
+    {\large\bfseries\MakeUppercase{\imprimirtitulo}}
+    \vfill
+    \abntex@ifnotempty{\imprimirpreambulo}{%
+      \hspace{.45\textwidth}
+      \begin{minipage}{.52\textwidth}
+        \SingleSpacing\small
+        \imprimirpreambulo\\[0.8\baselineskip]
+        \textbf{\imprimirorientadorRotulo}~\imprimirorientador
+      \end{minipage}%
+    }%
+    \vfill
+    {\normalsize\imprimirlocal}\\
+    {\normalsize\imprimirdata}
+    \vspace*{0.5cm}
+  \end{center}
+}
+\makeatother
 
 % ===========================================================================
 %  INÍCIO DO DOCUMENTO
 % ===========================================================================
 \begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+% ---------------------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ---------------------------------------------------------------------------
+\pretextual
+
+% Capa
+\hypersetup{pageanchor=false}
+\imprimircapa
+\hypersetup{pageanchor=true}
+
+% Folha de rosto
+\imprimirfolhaderosto*
+
+% Ficha catalográfica (inserir arquivo/dados da biblioteca na versão final)
+% \begin{fichacatalografica}
+%   ...
+% \end{fichacatalografica}
+
+% Folha de aprovação
+\begin{folhadeaprovacao}
+  \begin{center}
+    {\normalsize\imprimirautor}\\[1.5cm]
+    {\large\bfseries\MakeUppercase{\imprimirtitulo}}
+  \end{center}
+  \vspace{1.2cm}
+  \hspace{.45\textwidth}
+  \begin{minipage}{.52\textwidth}
+    \SingleSpacing\small
+    \imprimirpreambulo
+  \end{minipage}
+  \vspace{1.2cm}
+
+  \noindent Aprovado em: \underline{\hspace{1.2cm}} de \underline{\hspace{3.5cm}} de 2026.
+
+  \vfill
+  \begin{center}
+    \textbf{BANCA EXAMINADORA}
+  \end{center}
+  \assinatura{\textbf{\imprimirorientador}\\Instituto Federal de Educação, Ciência e Tecnologia do Norte de Minas Gerais -- Campus Montes Claros (Orientador)}
+  \assinatura{Prof.(a) Dr.(a)/Me. [Membro da Banca 1]\\Instituto Federal de Educação, Ciência e Tecnologia do Norte de Minas Gerais -- Campus Montes Claros}
+  \assinatura{Prof.(a) Dr.(a)/Me. [Membro da Banca 2]\\Instituto Federal de Educação, Ciência e Tecnologia do Norte de Minas Gerais -- Campus Montes Claros}
+  \vfill
+  \begin{center}
+    \imprimirlocal\\
+    \imprimirdata
+  \end{center}
+\end{folhadeaprovacao}
+
+% Elementos opcionais pré-textuais (habilitar conforme necessidade na versão final)
+% \begin{dedicatoria}
+%   \vspace*{\fill}
+%   \centering
+%   \noindent\textit{Texto da dedicatória.}
+%   \vspace*{\fill}
+% \end{dedicatoria}
+%
+% \begin{agradecimentos}
+%   Texto dos agradecimentos.
+% \end{agradecimentos}
+%
+% \begin{epigrafe}
+%   \vspace*{\fill}
+%   \begin{flushright}
+%     \textit{``Texto da epígrafe.''}\\
+%     (Autor)
+%   \end{flushright}
+% \end{epigrafe}
+
+% Resumo em língua vernácula
+\begin{resumo}
+  \begin{SingleSpace}
+    \noindent
+    A criação manual de fases para jogos digitais exige o planejamento de caminhos, regras de progressão e a validação geométrica de espaços tridimensionais (3D). Embora os Modelos de Linguagem de Grande Porte (LLMs) apresentem elevada capacidade de interpretação semântica e planejamento lógico a partir de linguagem natural, estudos relatam dificuldades desses modelos para produzir configurações que satisfaçam restrições espaciais em tarefas de geração de \textit{layouts} 3D. O objetivo desta pesquisa é desenvolver e avaliar uma arquitetura híbrida para a geração automática de fases 3D na \textit{engine} Godot, na qual um LLM produz o grafo de progressão serializado em JSON (\textit{JavaScript Object Notation}) e algoritmos determinísticos constroem a geometria modular e verificam restrições lógicas, geométricas e de navegabilidade. Espera-se criar um \textit{addon} funcional para Godot que permita avaliar se a arquitetura híbrida reduz inconsistências na geração de fases 3D frente à geração direta de coordenadas pelo LLM, buscando produzir fases que atendam aos critérios de validade lógica, geométrica e navegacional definidos.
+
+    \vspace{\baselineskip}
+    \noindent\textbf{Palavras-chave:} Geração Procedural de Conteúdo. Modelos de Linguagem de Grande Porte. Godot Engine. Grafo de Progressão. Validação de Restrições.
+  \end{SingleSpace}
+\end{resumo}
+
+% Abstract em língua estrangeira
+\begin{resumo}[Abstract]
+  \begin{otherlanguage*}{english}
+    \begin{SingleSpace}
+      \noindent
+      Manual level creation for digital games demands path planning, progression rules, and geometric validation of three-dimensional (3D) spaces. Although Large Language Models (LLMs) exhibit strong semantic interpretation and logical planning from natural language, studies report difficulties in producing configurations that satisfy spatial constraints in 3D layout generation tasks. The aim of this research is to develop and evaluate a hybrid architecture for automatic 3D level generation in the Godot engine, in which an LLM produces the progression graph serialized in JSON (JavaScript Object Notation) and deterministic algorithms construct the modular geometry and verify logical, geometric, and navigational constraints. We expect to create a functional Godot addon that allows evaluating whether the hybrid architecture reduces inconsistencies in 3D level generation compared to direct LLM generation, aiming to produce levels that meet the defined logical, geometric, and navigational validity criteria.
+
+      \vspace{\baselineskip}
+      \noindent\textbf{Keywords:} Procedural Content Generation. Large Language Models. Godot Engine. Progression Graph. Constraint Validation.
+    \end{SingleSpace}
+  \end{otherlanguage*}
+\end{resumo}
+
+% Lista de Figuras
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+% Lista de Tabelas
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+% Lista de Algoritmos
+\tcblistof[\pretextualchapter]{alg}{Lista de algoritmos}
+\cleardoublepage
+
+% Lista de Listagens
+\imprimirlistadelistagens
+
+% Lista de Abreviaturas e Siglas (ordem alfabética estrita das siglas presentes no texto)
+\begin{siglas}
+  \item[AABB] \textit{Axis-Aligned Bounding Box} (Caixa Delimitadora Alinhada aos Eixos)
+  \item[ABL] \textit{A Behavior Language}
+  \item[API] \textit{Application Programming Interface}
+  \item[ASCII] \textit{American Standard Code for Information Interchange}
+  \item[ASP] \textit{Answer Set Programming}
+  \item[BFS] \textit{Breadth-First Search} (Busca em Largura)
+  \item[BSP] \textit{Binary Space Partitioning} (Particionamento Binário do Espaço)
+  \item[CMH] Cochran--Mantel--Haenszel
+  \item[CoT] \textit{Chain-of-Thought} (Cadeia de Pensamento)
+  \item[CPU] \textit{Central Processing Unit} (Unidade Central de Processamento)
+  \item[CSP] \textit{Constraint Satisfaction Problem} (Problema de Satisfação de Restrições)
+  \item[CSS] \textit{Cascading Style Sheets}
+  \item[CSV] \textit{Comma-Separated Values}
+  \item[DAG] \textit{Directed Acyclic Graph} (Grafo Acíclico Direcionado)
+  \item[DFS] \textit{Depth-First Search} (Busca em Profundidade)
+  \item[DSL] \textit{Domain-Specific Language} (Linguagem Específica de Domínio)
+  \item[FI-2pop] \textit{Feasible-Infeasible Two-Population}
+  \item[FLP] \textit{Facility Layout Problem} (Problema de \textit{Layout} de Instalações)
+  \item[GA] \textit{Genetic Algorithm} (Algoritmo Genético)
+  \item[GAN] \textit{Generative Adversarial Network} (Rede Adversária Generativa)
+  \item[GLDL] \textit{Game Level Description Language}
+  \item[GPT] \textit{Generative Pre-trained Transformer}
+  \item[GPU] \textit{Graphics Processing Unit} (Unidade de Processamento Gráfico)
+  \item[HTTP] \textit{Hypertext Transfer Protocol}
+  \item[IA] Inteligência Artificial
+  \item[IoU] \textit{Intersection over Union} (Interseção sobre União)
+  \item[IQR] \textit{Interquartile Range} (Intervalo Interquartil)
+  \item[JSON] \textit{JavaScript Object Notation}
+  \item[LLM] \textit{Large Language Model} (Modelo de Linguagem de Grande Porte)
+  \item[LSTM] \textit{Long Short-Term Memory}
+  \item[MCTS] \textit{Monte Carlo Tree Search} (Busca em Árvore de Monte Carlo)
+  \item[NPC] \textit{Non-Player Character} (Personagem Não Jogável)
+  \item[OBB] \textit{Oriented Bounding Box} (Caixa Delimitadora Orientada)
+  \item[PCA] \textit{Principal Component Analysis} (Análise de Componentes Principais)
+  \item[PCG] \textit{Procedural Content Generation} (Geração Procedural de Conteúdo)
+  \item[PCGML] \textit{Procedural Content Generation via Machine Learning}
+  \item[PCGRL] \textit{Procedural Content Generation via Reinforcement Learning}
+  \item[PSO] \textit{Particle Swarm Optimization} (Otimização por Enxame de Partículas)
+  \item[RAG] \textit{Retrieval-Augmented Generation} (Geração Aumentada por Recuperação)
+  \item[RAM] \textit{Random Access Memory} (Memória de Acesso Aleatório)
+  \item[RLHF] \textit{Reinforcement Learning from Human Feedback}
+  \item[RNN] \textit{Recurrent Neural Network} (Rede Neural Recorrente)
+  \item[SA] \textit{Simulated Annealing} (Têmpera Simulada)
+  \item[SAT] \textit{Separating Axis Theorem} (Teorema dos Eixos Separadores)
+  \item[SMT] \textit{Satisfiability Modulo Theories}
+  \item[TCC] Trabalho de Conclusão de Curso
+  \item[UE5] \textit{Unreal Engine 5}
+  \item[VAE] \textit{Variational Autoencoder}
+  \item[VLM] \textit{Vision-Language Model} (Modelo de Visão-Linguagem)
+  \item[WFC] \textit{WaveFunctionCollapse}
+\end{siglas}
+
+% Sumário
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ---------------------------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ---------------------------------------------------------------------------
 \textual
-\aliaspagestyle{plain}{fancy}
-\aliaspagestyle{chapter}{fancy}
-\aliaspagestyle{abntchapfirst}{fancy}
-\pagestyle{fancy}
-\thispagestyle{primeirapagina}
 \OnehalfSpacing
 
-\vspace{0.15cm}
-
-\noindent\rule{\linewidth}{1pt}
-\vspace{0.05cm}
-
-% ---------------------------------------------------------------------------
-% TITULO
-% ---------------------------------------------------------------------------
-\begin{center}
-  {\large\bfseries
-    GERAÇÃO DE \textit{LAYOUTS} DE FASES 3D ASSISTIDA POR MODELOS DE LINGUAGEM DE GRANDE PORTE
-  }
-\end{center}
-
-\vspace{0.1cm}
-
-% ---------------------------------------------------------------------------
-% AUTORES E AFILIAÇÕES
-% ---------------------------------------------------------------------------
-\begin{center}
-  \begin{SingleSpace}
-    {\normalsize
-      Gustavo Rafael Nunes DURÃES\textsuperscript{1,*},\;
-      Wagner Ferreira de BARROS\textsuperscript{2}
-    }\\[3pt]
-    {\small
-      \textsuperscript{1}Discente do Curso de Bach. em Ciência da Computação, IFNMG --- Campus Montes Claros.
-      \texttt{grnd@aluno.ifnmg.edu.br}%
-      \;$|$\;\textit{*autor correspondente}\\
-      \textsuperscript{2}Docente do IFNMG --- Campus Montes Claros.
-      \texttt{wagner.barros@ifnmg.edu.br}
-    }
-  \end{SingleSpace}
-\end{center}
-
-\vspace{0.2cm}
-\noindent\rule{\linewidth}{0.4pt}
-\vspace{0.05cm}
-
-% ---------------------------------------------------------------------------
-% RESUMO
-% ---------------------------------------------------------------------------
-{\centering\textbf{RESUMO}\par}
-\vspace{0.1cm}
-\begin{SingleSpace}
-\noindent
-A criação manual de fases para jogos digitais exige o planejamento de caminhos, regras de progressão e a validação geométrica de espaços tridimensionais (3D). Embora os Modelos de Linguagem de Grande Porte (LLMs) apresentem elevada capacidade de interpretação semântica e planejamento lógico a partir de linguagem natural, estudos relatam dificuldades desses modelos para produzir configurações que satisfaçam restrições espaciais em tarefas de geração de \textit{layouts} 3D. O objetivo desta pesquisa é desenvolver e avaliar uma arquitetura híbrida para a geração automática de fases 3D na \textit{engine} Godot, na qual um LLM produz o grafo de progressão serializado em JSON e algoritmos determinísticos constroem a geometria modular e verificam restrições lógicas, geométricas e de navegabilidade. Espera-se criar um \textit{addon} funcional para Godot que permita avaliar se a arquitetura híbrida reduz inconsistências na geração de fases 3D frente à geração direta de coordenadas pelo LLM, buscando produzir fases que atendam aos critérios de validade lógica, geométrica e navegacional definidos.
-
-\vspace{0.05cm}
-\noindent\textbf{Palavras-chave:} Geração Procedural de Conteúdo. Modelos de Linguagem de Grande Porte. Godot Engine. Grafo de Progressão. Validação de Restrições.
-\end{SingleSpace}
-
-\vspace{0.05cm}
-\noindent\rule{\linewidth}{0.4pt}
-\vspace{0.05cm}
-
-% ---------------------------------------------------------------------------
-% ABSTRACT
-% ---------------------------------------------------------------------------
-{\centering\textbf{ABSTRACT}\par}
-\vspace{0.05cm}
-\begin{SingleSpace}
-\noindent
-Manual level creation for digital games demands path planning, progression rules, and geometric validation of three-dimensional (3D) spaces. Although Large Language Models (LLMs) exhibit strong semantic interpretation and logical planning from natural language, studies report difficulties in producing configurations that satisfy spatial constraints in 3D layout generation tasks. The aim of this research is to develop and evaluate a hybrid architecture for automatic 3D level generation in the Godot engine, in which an LLM produces the progression graph serialized in JSON and deterministic algorithms construct the modular geometry and verify logical, geometric, and navigational constraints. We expect to create a functional Godot addon that allows evaluating whether the hybrid architecture reduces inconsistencies in 3D level generation compared to direct LLM generation, aiming to produce levels that meet the defined logical, geometric, and navigational validity criteria.
-
-\vspace{0.05cm}
-\noindent\textbf{Keywords:} Procedural Content Generation. Large Language Models. Godot Engine. Progression Graph. Constraint Validation.\\[-4pt]
-\noindent\rule{\linewidth}{1pt}
-\end{SingleSpace}
-
-% ===========================================================================
-%  CORPO DO TEXTO
-% ===========================================================================
-
 \input{introducao}
-\input{fundamentacao_16_11}
+\input{fundamentacao}
 \input{trabalhos_relacionados}
+\input{metodologia}
 
-% ===========================================================================
-%  REFERENCIAS
-% ===========================================================================
-\clearpage
+% ---------------------------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ---------------------------------------------------------------------------
+\postextual
 \SingleSpacing
-\printbibliography[title={Referências}]
+\printbibliography[title={Referências}, heading=abntbib]
+
 \end{document}

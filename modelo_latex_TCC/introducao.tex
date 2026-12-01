@@ -1,5 +1,5 @@
 % ---------------------------------------------------------------------------
-\section{Introdução}
+\chapter{Introdução}
 \label{sec:introducao}
 % ---------------------------------------------------------------------------
 
@@ -9,10 +9,10 @@ Em ambientes tridimensionais (3D), a autoria manual de fases exige um trabalho m
 
 Historicamente, os métodos clássicos de PCG apoiaram-se em algoritmos construtivos, técnicas baseadas em busca e solucionadores formais de restrições para sintetizar níveis \cite{togelius2011search, shaker2016constructive, smith2011answer, karth2017wavefunctioncollapse}. Com o avanço das técnicas orientadas a dados, estabeleceu-se a Geração Procedural de Conteúdo por Aprendizado de Máquina (PCGML --- \textit{Procedural Content Generation via Machine Learning}), voltada ao treinamento de modelos estatísticos e neurais sobre conjuntos de fases preexistentes \cite{summerville2018procedural}, bem como abordagens fundamentadas em aprendizado por reforço \cite{khalifa2020pcgrl}.
 
-Importa destacar que a PCGML antecede os Modelos de Linguagem de Grande Porte (LLMs --- \textit{Large Language Models}) baseados na arquitetura \textit{Transformer} \cite{vaswani2017attention, brown2020language, summerville2018procedural}; esses modelos de linguagem passaram a ser investigados mais recentemente para tarefas de geração de níveis em razão de sua capacidade de interpretar instruções abertas em linguagem natural \cite{Gallotta_2024, maleki2024procedural}. Estudos recentes demonstraram que os LLMs geram bons níveis textuais em representações bidimensionais (2D) baseadas em grades de caracteres \cite{todd2023level, nasir2024word2worldgeneratingstoriesworlds, chen2025narrative} e auxiliam na orquestração semântica de ferramentas procedurais em motores de jogos \cite{Gallotta_2024, tang2025unrealllm}.
+Importa destacar que a PCGML antecede os Modelos de Linguagem de Grande Porte (LLMs --- \textit{Large Language Models}) baseados na arquitetura \textit{Transformer} \cite{vaswani2017attention, brown2020language, summerville2018procedural}; esses modelos de linguagem passaram a ser investigados mais recentemente para tarefas de geração de níveis em razão de sua capacidade de interpretar instruções abertas em linguagem natural \cite{Gallotta_2024, maleki2024procedural}. Estudos recentes têm investigado o uso de LLMs na geração de níveis bidimensionais (2D) em grade, obtendo resultados promissores sobretudo quando combinados a ajuste fino ou a rotinas simbólicas de reparo e verificação \cite{todd2023level, nasir2024word2worldgeneratingstoriesworlds, chen2025narrative}, além de auxiliarem na orquestração semântica de ferramentas procedurais em motores de jogos \cite{Gallotta_2024, tang2025unrealllm}.
 
 % ---------------------------------------------------------------------------
-\subsection{Motivação}
+\section{Motivação}
 \label{sec:motivacao}
 % ---------------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ Entretanto, diferentemente de ativos puramente visuais ou cosméticos, fases de 
 Dessa forma, vislumbra-se a necessidade de arquiteturas que combinem a capacidade de interpretação semântica e planejamento estrutural dos LLMs com a precisão de algoritmos determinísticos de validação e construção espacial integrados diretamente ao editor de um motor de jogos (\textit{game engine}). A disponibilidade de uma ferramenta dessa natureza em um motor de código aberto como o Godot Engine pode otimizar a prototipagem de cenários 3D editáveis e reduzir a incidência de inconsistências espaciais e lógicas. Diante disso, constata-se uma oportunidade de contribuição para a literatura.
 
 % ---------------------------------------------------------------------------
-\subsection{Contextualização do Problema}
+\section{Contextualização do Problema}
 \label{sec:contextualizacao_problema}
 % ---------------------------------------------------------------------------
 
@@ -33,10 +33,10 @@ Consequentemente, ao tentar gerar posicionamentos 3D de arquiteturas complexas d
 
 Na literatura recente voltada ao domínio 3D, propostas de síntese de cenas internas guiadas por LLMs \cite{ocal2024sceneteller, hu2024scenecraft, sun2024roomplanner, yang2026codeasroomgenerating3drooms} concentram-se no arranjo de mobília em cômodos isolados para modelagem e renderização \textit{offline}, sem abordar a composição modular de fases com múltiplas salas e progressão mecânica. No escopo específico de fases 3D jogáveis, \textcite{xu2025constraint, xu2025databasedrivenframework3dlevel} já combinam LLMs, descrição estruturada e otimização por restrições (baseada no Problema de \textit{Layout} de Instalações resolvido via Têmpera Simulada) para produzir fases 3D. Contudo, essas abordagens ou restringem a geração guiada por \textit{prompt} sob demanda ao arranjo interno de uma única sala, sem estruturar um grafo lógico de progressão entre múltiplos ambientes \cite{xu2025constraint}, ou deslocam o uso do LLM para uma etapa prévia e \textit{offline} de preenchimento de bancos de dados estáticos, apoiando-se em restrições flexíveis (\textit{soft constraints}) que não impedem construtivamente obstruções e exigem passagens corretivas posteriores \cite{xu2025databasedrivenframework3dlevel}.
 
-Para enfrentar esse problema, este trabalho propõe uma arquitetura híbrida e neuro-simbólica \cite{garcez2023neurosymbolic} na qual o LLM planeja a fase conceitualmente, omitindo cálculos de coordenadas espaciais e exportando conexões semânticas na forma de um grafo de progressão serializado em JSON (em que os nós descrevem as salas e seus papéis funcionais, e as arestas descrevem as conexões topológicas e relações de precedência), enquanto algoritmos determinísticos na \textit{engine} Godot realizam a validação topológica e a instanciação espacial. O recorte desta pesquisa consiste em um protótipo de masmorra modular de um pavimento, integrado como um \textit{addon} no Godot, que utiliza salas pré-fabricadas de dimensões e conectores conhecidos para transformar grafos de progressão em geometria 3D editável e verificar explicitamente três classes de restrições: (1) consistência estrutural e lógica do grafo de progressão (garantindo conectividade, alcançabilidade entre início e objetivo e ausência de contradições ou impasses lógicos), recusando grafos inválidos e retornando o erro ao LLM para nova geração; (2) geometria sem sobreposições proibidas (\textit{clipping}) \cite{ericson2004realtime}, com salas posicionadas, conectores de passagem alinhados e ambientes interligados por corredores mediante retrocesso posicional (\textit{backtracking}) quando um encaixe resultar em colisão; e (3) existência de caminho fisicamente navegável entre a sala inicial, as salas intermediárias do grafo e o objetivo, comprovada por busca de caminhos \cite{hart1968formal} após a geração da malha de navegação (\textit{NavMesh}) \cite{snook2000simplified} por meio de nós de \texttt{NavigationRegion3D}.
+Para enfrentar esse problema, este trabalho propõe uma arquitetura híbrida e neuro-simbólica \cite{garcez2023neurosymbolic} na qual o LLM planeja a fase conceitualmente, omitindo cálculos de coordenadas espaciais e exportando conexões semânticas na forma de um grafo de progressão serializado em JSON (\textit{JavaScript Object Notation}), no qual os nós descrevem as salas e seus papéis funcionais e as arestas descrevem as conexões topológicas e relações de precedência, enquanto algoritmos determinísticos na \textit{engine} Godot realizam a validação topológica e a instanciação espacial. O recorte desta pesquisa consiste em um protótipo de masmorra modular de um pavimento, integrado como um \textit{addon} no Godot, que utiliza salas pré-fabricadas de dimensões e conectores conhecidos para transformar grafos de progressão em geometria 3D editável e verificar explicitamente três classes de restrições: (1) consistência estrutural e lógica do grafo de progressão (garantindo conectividade, alcançabilidade entre início e objetivo e ausência de contradições ou impasses lógicos), recusando grafos inválidos e retornando o erro ao LLM para nova geração; (2) geometria sem sobreposições proibidas (\textit{clipping}) \cite{ericson2004realtime}, com salas posicionadas, conectores de passagem alinhados e ambientes interligados por corredores mediante retrocesso posicional (\textit{backtracking}) quando um encaixe resultar em colisão; e (3) existência de caminho fisicamente navegável entre a sala inicial, as salas intermediárias do grafo e o objetivo, comprovada por busca de caminhos \cite{hart1968formal} após a geração da malha de navegação (\textit{NavMesh}) \cite{snook2000simplified} por meio de nós de \texttt{NavigationRegion3D}.
 
 % ---------------------------------------------------------------------------
-\subsection{Definição do Problema}
+\section{Definição do Problema}
 \label{sec:definicao_problema}
 % ---------------------------------------------------------------------------
 
@@ -53,34 +53,36 @@ De forma específica, a resolução desse problema envolve responder às seguint
 \end{enumerate}
 
 % ---------------------------------------------------------------------------
-\subsection{Objetivos}
+\section{Objetivos}
 \label{sec:objetivos}
 % ---------------------------------------------------------------------------
 
-\subsubsection{Objetivo Geral}
+\subsection{Objetivo Geral}
 \label{sec:objetivo_geral}
 
 O objetivo geral deste trabalho é desenvolver e avaliar uma arquitetura híbrida para a geração automática de fases 3D na \textit{engine} Godot, na qual um Modelo de Linguagem de Grande Porte produz o grafo de progressão serializado em JSON e algoritmos determinísticos constroem a geometria modular e verificam restrições lógicas, geométricas e de navegabilidade.
 
-\subsubsection{Objetivos Específicos}
+\subsection{Objetivos Específicos}
 \label{sec:objetivos_especificos}
 
 Especificamente, pretende-se:
 
 \begin{itemize}
     \item definir o esquema do grafo de progressão serializado em JSON para representar salas, papéis funcionais, conexões topológicas e regras de precedência lógica a partir de requisições estruturais em linguagem natural;
-    \item implementar o algoritmo determinístico de validação topológica e lógica do grafo de progressão, garantindo conectividade, alcançabilidade do objetivo e ausência de contradições ou ciclos de dependência inválidos, com mecanismo de recusa de grafos inválidos e retorno de erro ao LLM para nova geração;
+    \item implementar o algoritmo determinístico de validação topológica e lógica do grafo de progressão, garantindo conectividade, alcançabilidade do objetivo, ausência de contradições ou ciclos de dependência inválidos, prevenção de impasses irreversíveis (\textit{softlocks}), planaridade topológica e compatibilidade de grau com o catálogo modular, com mecanismo de recusa de grafos inválidos e retorno de erro ao LLM para nova geração;
     \item desenvolver o módulo de construção espacial determinística na \textit{engine} Godot para posicionar salas 3D pré-fabricadas em uma masmorra modular de um pavimento, alinhar conectores de passagem, conectar ambientes por corredores e executar testes de interseção contra sobreposições indevidas (\textit{clipping});
     \item implementar a verificação automatizada de navegabilidade física no motor de jogo utilizando nós de \texttt{NavigationRegion3D} para gerar a malha de navegação (\textit{NavMesh}) e atestar a existência de uma rota navegável cobrindo início, salas intermediárias e objetivo;
     \item integrar o fluxo proposto em um \textit{addon} funcional no editor da \textit{engine} Godot, convertendo descrições em linguagem natural em cenários 3D editáveis;
-    \item avaliar experimentalmente a arquitetura híbrida como um todo em comparação a um grupo controle (no qual o LLM gera lógica e coordenadas 3D), medindo a proporção de fases que satisfazem simultaneamente as três classes de restrições, além de registrar falhas de progressão, colisões, ausência de rota, número de tentativas e tempo de geração.
+    \item avaliar experimentalmente a arquitetura híbrida como um todo em comparação a um grupo controle (no qual o LLM gera lógica e coordenadas 3D), medindo a proporção de fases que satisfazem simultaneamente as três classes de restrições, além de registrar falhas de progressão, colisões, ausência de rota, aderência estrutural ao \textit{prompt}, número de tentativas e tempo de geração, complementada por análise qualitativa estruturada da coerência espacial e editabilidade das fases geradas.
 \end{itemize}
 
 % ---------------------------------------------------------------------------
-\subsection{Organização do Trabalho}
+\section{Organização do Trabalho}
 \label{sec:organizacao_trabalho}
 % ---------------------------------------------------------------------------
 
-O restante deste trabalho está estruturado da seguinte forma. Na Seção~\ref{sec:fundamentacao} é apresentada a Fundamentação Teórica, abordando os conceitos de fases de jogos, \textit{Level Design} e a distinção entre organização lógica da missão e organização física do espaço; os fundamentos da Geração Procedural de Conteúdo (PCG); a geração via aprendizado de máquina (PCGML) e os Modelos de Linguagem de Grande Porte (LLMs), incluindo suas limitações de raciocínio espacial em 3D; a modelagem lógica de fases por grafos; a representação modular e geométrica de \textit{layouts} 3D; as arquiteturas híbridas guiadas por restrições; e os critérios formais de validade lógica, geométrica, navegabilidade e solvabilidade.
+O restante deste trabalho está estruturado da seguinte forma. No Capítulo~\ref{sec:fundamentacao} é apresentada a Fundamentação Teórica, abordando os conceitos de fases de jogos, \textit{Level Design} e a distinção entre organização lógica da missão e organização física do espaço; os fundamentos da Geração Procedural de Conteúdo (PCG); a geração via aprendizado de máquina (PCGML) e os Modelos de Linguagem de Grande Porte (LLMs), incluindo suas limitações de raciocínio espacial em 3D; a modelagem lógica de fases por grafos; a representação modular e geométrica de \textit{layouts} 3D; as arquiteturas híbridas guiadas por restrições; e os critérios formais de validade lógica, geométrica, navegabilidade e solvabilidade.
 
-Na Seção~\ref{sec:trabalhos_relacionados} são discutidos os Trabalhos Relacionados, organizados em três categorias: métodos procedurais baseados em gramáticas de grafos, restrições e iniciativa mista; abordagens de geração de fases e cenas bidimensionais assistidas por LLMs; e sistemas voltados à geração de cenas e fases tridimensionais assistidos por LLMs. Ao final da seção, apresenta-se uma síntese comparativa da literatura e o posicionamento técnico da arquitetura híbrida proposta.
+No Capítulo~\ref{sec:trabalhos_relacionados} são discutidos os Trabalhos Relacionados, organizados em três categorias: métodos procedurais baseados em gramáticas de grafos, restrições e iniciativa mista; abordagens de geração de fases e cenas bidimensionais assistidas por LLMs; e sistemas voltados à geração de cenas e fases tridimensionais assistidos por LLMs. Ao final do capítulo, apresenta-se uma síntese comparativa da literatura e o posicionamento técnico da arquitetura híbrida proposta.
+
+No Capítulo~\ref{sec:metodologia} é detalhada a Metodologia adotada nesta pesquisa, englobando a caracterização metodológica e a visão geral da arquitetura híbrida integrada à Godot Engine; o detalhamento formal das três etapas do \textit{pipeline} (geração semântica do grafo de progressão em JSON via LLM, validação determinística com \textit{loop} de retroalimentação, e construção espacial modular 3D com validação de navegabilidade via \textit{NavMesh} e busca $A^*$); o protocolo experimental comparativo com definição paramétrica de ambiente, cenários estratificados e métricas quali-quantitativas; e a fundamentação das decisões metodológicas em relação ao referencial teórico e às lacunas identificadas na literatura.

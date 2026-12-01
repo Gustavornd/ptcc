@@ -1,0 +1,414 @@
+% ---------------------------------------------------------------------------
+\chapter{Fundamentação Teórica}
+\label{sec:fundamentacao}
+% ---------------------------------------------------------------------------
+
+Este capítulo apresenta os fundamentos teóricos que sustentam a geração automática de fases tridimensionais para jogos digitais. A exposição parte dos conceitos de \textit{Level Design} e da dissociação entre organização lógica e espacial; aborda a Geração Procedural de Conteúdo (PCG), o aprendizado de máquina (PCGML) e os Modelos de Linguagem de Grande Porte (LLMs), destacando suas limitações de ancoragem espacial em 3D; e consolida a modelagem por grafos, a representação modular 3D, as arquiteturas híbridas guiadas por restrições e os critérios formais de validade, navegabilidade e solvabilidade.
+
+% ---------------------------------------------------------------------------
+\section{Fases de Jogos, \textit{Level Design} e \textit{Layouts} 3D}
+\label{sec:level_design}
+% ---------------------------------------------------------------------------
+
+\subsection{Fases, Níveis e \textit{Level Design}}
+\label{sec:fases_niveis}
+
+Nos jogos digitais, uma fase --- também denominada nível (\textit{level}) ou mapa --- constitui a unidade espacial, temporal e interativa na qual as regras e mecânicas do jogo se manifestam para o jogador, delimitando o território de exploração, os recursos, os desafios e as condições de conclusão \cite{tanagra, pcgbook}. A disciplina responsável por planejar e estruturar esses ambientes é o \textit{Level Design}, cujos objetivos incluem conduzir a atenção e o deslocamento do usuário, equilibrar desafio e recompensa e regular o ritmo da experiência (\textit{pacing}) \cite{dormans2010, totten2014architectural}. Em masmorras (\textit{dungeons}), esse trabalho concilia liberdade exploratória e controle rigoroso da progressão, evitando obstáculos intransponíveis para o estado atual do jogador \cite{linden2014dungeons, shaker2016constructive}.
+
+\subsection{\textit{Layout} de uma Fase}
+\label{sec:layout_fase}
+
+O \textit{layout} de uma fase corresponde ao arranjo estrutural e espacial dos elementos do ambiente jogável \cite{dormans2010, linden2014dungeons}. Em ambientes internos e masmorras, o \textit{layout} decompõe-se em unidades arquitetônicas discretas --- salas, corredores e conectores de passagem ---, nas quais as salas concentram interações e eventos, enquanto os corredores modulam travessia e visibilidade entre setores \cite{linden2013designing, shaker2016constructive}. Além do invólucro estrutural (pisos, paredes e tetos), o \textit{layout} engloba instalações (\textit{facilities} ou \textit{props}) e entidades dinâmicas \cite{xu2025constraint}. No domínio tridimensional (3D), sua especificação requer controle métrico rigoroso de dimensões volumétricas, verticalidade, linha de visão e desobstrução no espaço contínuo \cite{xu2025databasedrivenframework3dlevel}.
+
+\subsection{Organização Lógica e Organização Espacial}
+\label{sec:organizacao_logica_espacial}
+
+Um princípio central do \textit{Level Design} formal é a distinção analítica entre duas dimensões complementares: a \textit{missão} (organização lógica) e o \textit{espaço} (organização espacial) \cite{dormans2010, linden2014dungeons}. A missão especifica a sequência ou ordem parcial de tarefas, objetivos e pré-requisitos necessários para concluir o nível; o espaço corresponde à realização física e geométrica onde essas tarefas se distribuem, abrangendo dimensões de salas, distâncias métricas e traçado de conexões \cite{dormans2010, linden2013designing}.
+
+As duas estruturas são conceitualmente independentes: uma missão estritamente linear pode distribuir-se sobre um espaço físico em anel ou em estrela (\textit{hub-and-spoke}), enquanto uma missão não linear com objetivos paralelos pode acomodar-se em uma planta geométrica simples \cite{dormans2010}. Assim, a coerência da progressão reside primariamente na estrutura lógica de dependências, enquanto a viabilidade física e navegacional decorre da correta realização geométrica em 3D \cite{linden2014dungeons}, conforme ilustrado na Figura~\ref{fig:dualidade_logica_espaco}.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Dualidade conceitual entre o Grafo Lógico de Progressão (nível topológico de dependências) e a Realização Espacial Modular 3D (posicionamento geométrico no plano $y = 0$ com conectores de passagem).}
+  \label{fig:dualidade_logica_espaco}
+  \resizebox{0.96\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    boxLogico/.style={circle, draw=blue!80!black, fill=blue!10, thick, minimum size=1.25cm, align=center, font=\footnotesize},
+    boxMod/.style={rectangle, draw=black!80, fill=gray!15, thick, minimum width=2.35cm, minimum height=1.15cm, align=center, font=\footnotesize},
+    labelEst/.style={font=\bfseries\small, text=black!90}
+  ]
+    % Lado Esquerdo: Grafo Lógico (Missão)
+    \node[labelEst] at (2.5, 4.3) {Grafo Lógico de Progressão};
+    
+    \node[boxLogico, fill=green!25] (G1) at (0.5, 2.0) {Início\\($v_1$)};
+    \node[boxLogico] (G2) at (2.5, 0.7) {Sala A\\($v_2$)};
+    \node[boxLogico] (G3) at (2.5, 3.3) {Sala B\\($v_3$)};
+    \node[boxLogico, fill=red!25] (G4) at (4.5, 2.0) {Objetivo\\($v_4$)};
+
+    \draw[->, thick, blue!80!black] (G1) -- (G2);
+    \draw[->, thick, blue!80!black] (G1) -- (G3);
+    \draw[->, thick, blue!80!black] (G2) -- (G4);
+    \draw[->, thick, blue!80!black] (G3) -- (G4);
+
+    % Seta de Mapeamento Central (com folga horizontal)
+    \draw[->, line width=1.5pt, double, double distance=2pt, blue!70!black] (6.15, 2.0) -- 
+      node[above=3pt, font=\footnotesize\bfseries, align=center] {Mapeamento\\1 grafo $\to$ $N$ \textit{layouts}} 
+      node[below=4pt, font=\scriptsize, align=center, text=black!80] {Instanciação\\Modular 3D} (9.15, 2.0);
+
+    % Lado Direito: Espaço Físico Modular (Geometria 3D no plano y = 0)
+    \node[labelEst] at (12.40, 4.3) {Realização Espacial Modular 3D};
+    
+    \node[boxMod, fill=green!20] (M1) at (10.65, 0.7) {Módulo $v_1$\\$(x_1, 0, z_1)$};
+    \node[boxMod] (M2) at (14.15, 0.7) {Módulo $v_2$\\$(x_2, 0, z_2)$};
+    \node[boxMod] (M3) at (10.65, 3.3) {Módulo $v_3$\\$(x_3, 0, z_3)$};
+    \node[boxMod, fill=red!20] (M4) at (14.15, 3.3) {Módulo $v_4$\\$(x_4, 0, z_4)$};
+
+    % Conectores / Passagens Modulares
+    \draw[thick, double, double distance=2.5pt, black!70] (M1.east) -- node[above=1pt, font=\tiny, fill=white, inner sep=1pt, text=black!70] {conector} (M2.west);
+    \draw[thick, double, double distance=2.5pt, black!70] (M1.north) -- (M3.south);
+    \draw[thick, double, double distance=2.5pt, black!70] (M3.east) -- node[above=1pt, font=\tiny, fill=white, inner sep=1pt, text=black!70] {conector} (M4.west);
+    \draw[thick, double, double distance=2.5pt, black!70] (M2.north) -- (M4.south);
+  \end{tikzpicture}%
+  }
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\section{Geração Procedural de Conteúdo}
+\label{sec:pcg}
+% ---------------------------------------------------------------------------
+
+\subsection{Conceito e Objetivos da PCG}
+\label{sec:conceito_pcg}
+
+A Geração Procedural de Conteúdo (PCG --- \textit{Procedural Content Generation}) define-se como a criação algorítmica de conteúdos para jogos digitais de forma autônoma ou com intervenção humana indireta \cite{pcgbook, summerville2018procedural}. O termo ``conteúdo'' abrange fases, mapas, terrenos, texturas, narrativas e missões, distinguindo-se do comportamento em tempo de execução dos agentes de Inteligência Artificial (IA) de Personagens Não Jogáveis (NPCs --- \textit{Non-Player Characters}) \cite{pcgbook}. Introduzida em títulos da década de 1980, como \textit{Rogue} (1980) e \textit{Elite} (1984), para contornar limitações de memória \cite{araujo2018geracao}, a PCG consolidou-se visando reduzir custos de autoria manual, ampliar a rejogabilidade (\textit{replayability}), adaptar desafios ao jogador e apoiar a exploração criativa \cite{linden2014dungeons, pcgbook}.
+
+O projeto de geradores procedurais apoia-se em três propriedades centrais: \textit{reprodutibilidade}, assegurada por sementes (\textit{seeds}) em geradores pseudoaleatórios \cite{maleki2024procedural}; \textit{expressividade}, avaliada pelo espaço expressivo (\textit{expressive range}) para mapear variedade e distribuição estrutural dos artefatos \cite{smith2010analyzing}; e \textit{controlabilidade}, que expressa a capacidade de direcionar o resultado por parâmetros ou restrições \cite{linden2014dungeons}. Equilibrar controle e diversidade constitui um desafio permanente: restrições excessivas estreitam a variedade, ao passo que sua ausência aumenta o risco de artefatos inválidos \cite{smith2010analyzing, linden2014dungeons}.
+
+\subsection{Principais Abordagens de PCG}
+\label{sec:abordagens_pcg}
+
+A literatura organiza os métodos de PCG em três paradigmas operacionais principais \cite{togelius2011search, pcgbook, maleki2024procedural}:
+\begin{itemize}
+    \item \textbf{Métodos construtivos:} sintetizam o conteúdo em passagem única, com tempo previsível e sem ciclos iterativos de reavaliação, abrangendo ruído coerente, autômatos celulares, particionamento espacial e gramáticas generativas \cite{shaker2016constructive}. Podem garantir invariantes estruturais (como ausência de sobreposição) quando suas regras preservam tais propriedades a cada passo; porém, procedimentos puramente estocásticos sem verificação antecipada garantem apenas repetibilidade por semente, não prevenindo impasses estruturais \cite{shaker2016constructive, linden2014dungeons};
+    \item \textbf{Métodos baseados em busca (\textit{search-based PCG}):} especializam o paradigma gerar-e-testar (\textit{generate-and-test}) ao pontuar candidatos por funções de aptidão (\textit{fitness}) para guiar otimização iterativa via Algoritmos Genéticos (GA --- \textit{Genetic Algorithm}), Têmpera Simulada (\textit{Simulated Annealing} --- SA), Otimização por Enxame de Partículas (PSO --- \textit{Particle Swarm Optimization}) ou Busca em Árvore de Monte Carlo (MCTS --- \textit{Monte Carlo Tree Search}) \cite{togelius2011search, araujo2018geracao, maleki2024procedural};
+    \item \textbf{Métodos baseados em restrições (\textit{constraint-based} / \textit{solver-based}):} especificam declarativamente as propriedades obrigatórias do espaço admissível, delegando a construção a solucionadores como \textit{Answer Set Programming} (ASP) \cite{smith2011answer}, \textit{Satisfiability Modulo Theories} (SMT), Problemas de Satisfação de Restrições (CSP --- \textit{Constraint Satisfaction Problem}) \cite{tanagra} e propagação local de adjacência como o \textit{WaveFunctionCollapse} (WFC) \cite{karth2017wavefunctioncollapse}.
+\end{itemize}
+
+\subsection{Geração Procedural de Fases}
+\label{sec:pcg_fases}
+
+Diferentemente de ativos cosméticos (como texturas), fases de jogos constituem conteúdos estritamente funcionais: qualquer falha topológica ou bloqueio estrutural que impeça a conclusão do nível invalida o artefato \cite{summerville2018procedural, linden2014dungeons}. Um método típico de geração de masmorras combina um modelo representacional abstrato, um algoritmo para construí-lo e uma rotina para sintetizar a geometria efetiva \cite{linden2014dungeons}.
+
+Entre as famílias clássicas destacam-se o Particionamento Binário do Espaço (BSP), \textit{quadtrees} e \textit{octrees}, que evitam sobreposição dividindo o espaço em células disjuntas; agentes escavadores (\textit{dungeon growing}), orgânicos porém vulneráveis a colisões sem \textit{look-ahead}; autômatos celulares, que geram cavernas locais mas exigem verificação posterior de conectividade global; e gramáticas de grafos e de formas (\textit{shape grammars}), aptas a codificar progressão hierárquica \cite{dormans2010, shaker2016constructive}. Contudo, a transposição dessas técnicas para ambientes 3D complexos permanece desafiadora devido ao rigor das restrições volumétricas e de acoplamento espacial \cite{linden2014dungeons, xu2025constraint}.
+
+% ---------------------------------------------------------------------------
+\section{PCG Baseada em Aprendizado de Máquina e Uso de LLMs}
+\label{sec:pcgml_llms}
+% ---------------------------------------------------------------------------
+
+\subsection{\textit{Procedural Content Generation via Machine Learning} --- PCGML}
+\label{sec:pcgml}
+
+A PCGML consiste na geração de conteúdos diretamente por modelos estatísticos ou neurais treinados sobre conjuntos de fases preexistentes, amostrando novas instâncias a partir da distribuição aprendida \cite{summerville2018procedural}. Sua taxonomia inclui cadeias de Markov e $n$-gramas, Análise de Componentes Principais (PCA --- \textit{Principal Component Analysis}), Redes Neurais Recorrentes (RNNs --- \textit{Recurrent Neural Networks}) e redes de memória de longo curto prazo (LSTMs --- \textit{Long Short-Term Memory}), \textit{Autoencoders}/Autoencoders Variacionais (VAEs --- \textit{Variational Autoencoders}), Redes Adversárias Generativas (GANs --- \textit{Generative Adversarial Networks}) \cite{summerville2018procedural} e Geração Procedural via Aprendizado por Reforço (PCGRL --- \textit{Procedural Content Generation via Reinforcement Learning}), na qual um agente edita o nível maximizando recompensas de jogabilidade \cite{khalifa2020pcgrl}.
+
+Convém distinguir o uso de LLMs em relação à PCGML estrita: quando empregados por engenharia de \textit{prompt} em regime \textit{zero-shot} ou \textit{few-shot}, os LLMs operam por aprendizado em contexto (\textit{in-context learning}) derivado do pré-treinamento geral, sem treinamento específico em bancos de fases \cite{brown2020language, Gallotta_2024}; já quando submetidos a ajuste fino (\textit{fine-tuning}) sobre \textit{corpora} de níveis, enquadram-se diretamente na PCGML \cite{todd2023level}. Apesar de dispensarem a codificação manual de regras estilísticas, métodos conexionistas puros enfrentam escassez de dados padronizados (\textit{data scarcity}) e incapacidade intrínseca de assegurar invariantes funcionais globais sem validação externa \cite{summerville2018procedural, maleki2024procedural}.
+
+\subsection{Modelos de Linguagem de Grande Porte Aplicados à Geração de Conteúdo}
+\label{sec:llms_pcg}
+
+Os LLMs são modelos fundacionais baseados na arquitetura \textit{Transformer} \cite{vaswani2017attention}. Enquanto arquiteturas recorrentes precursoras (RNNs clássicas) sofriam severamente com o esvanecimento ou explosão de gradientes ao modelar dependências de longo alcance \cite{bengio1994learning} --- limitação parcialmente mitigada pelas redes LSTMs posteriores, que ainda assim mantinham o processamento sequencial passo a passo ---, o mecanismo de autoatenção (\textit{self-attention}) do \textit{Transformer} pondera diretamente todos os pares de \textit{tokens} em paralelo, capturando correlações semânticas independentemente da distância na sequência \cite{vaswani2017attention}.
+
+Em sua formulação autorregressiva causal, o modelo estima a probabilidade condicional de cada \textit{token} dado o histórico precedente:
+\begin{equation}
+    P(x_1, x_2, \dots, x_T) = \prod_{t=1}^{T} P(x_t \mid x_1, x_2, \dots, x_{t-1})
+\end{equation}
+Após pré-treinamento em larga escala, ajuste por instruções (\textit{instruction tuning}) e alinhamento por Aprendizado por Reforço com Feedback Humano (RLHF --- \textit{Reinforcement Learning from Human Feedback}), esses modelos exibem aprendizado em contexto (\textit{zero-shot}/\textit{few-shot}), passível de ampliação por Cadeia de Pensamento (CoT --- \textit{Chain-of-Thought}) e Geração Aumentada por Recuperação (RAG --- \textit{Retrieval-Augmented Generation}) \cite{brown2020language, Gallotta_2024}. Na literatura de PCG, os LLMs atuam em quatro papéis principais \cite{Gallotta_2024, maleki2024procedural}:
+\begin{enumerate}
+    \item \textbf{Gerador direto de conteúdo:} síntese de narrativas e mapas 2D em texto ou código de caracteres ASCII (\textit{American Standard Code for Information Interchange}) \cite{todd2023level, nasir2024word2worldgeneratingstoriesworlds};
+    \item \textbf{Planejador lógico-semântico:} concepção de árvores de missões, grafos de progressão e temas de salas \cite{xu2025databasedrivenframework3dlevel, nasir2024word2worldgeneratingstoriesworlds, chen2025narrative};
+    \item \textbf{Sintetizador de parâmetros e código:} produção de \textit{scripts} e restrições para motores 3D e solucionadores \cite{hu2024scenecraft, tang2025unrealllm, xu2025constraint};
+    \item \textbf{Assistente de iniciativa mista:} refinamento colaborativo da intenção estrutural do designer \cite{bandeali2026generative, wang2026designerlyloop}.
+\end{enumerate}
+
+\subsection{Geração de Representações Estruturadas}
+\label{sec:representacoes_estruturadas}
+
+A integração entre LLMs e motores gráficos ou verificadores formais torna a saída em texto livre inadequada devido à ambiguidade sintática \cite{xu2025constraint, regmi2025system}. Por isso, adota-se uma representação estruturada intermediária distinguindo dois planos \cite{chen2025narrative, xu2025databasedrivenframework3dlevel}:
+\begin{itemize}
+    \item O \textbf{modelo conceitual} é a abstração matemática do domínio, como grafos de cena e de progressão \cite{hu2024scenecraft, dormans2010, linden2013designing} ou triplas relacionais \texttt{[Objeto-Relação-Objeto]} \cite{chen2025narrative};
+    \item O \textbf{formato de serialização} é a codificação textual de intercâmbio que transporta essa estrutura entre subsistemas. Embora existam adaptações pontuais de folhas de estilo em cascata (CSS --- \textit{Cascading Style Sheets}) \cite{ocal2024sceneteller}, o padrão JSON consolidou-se na síntese 3D assistida por LLMs por suportar validação estrita via \textit{JSON Schema} e interoperabilidade nativa com motores de jogos \cite{tang2025unrealllm, xu2025databasedrivenframework3dlevel}.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Raciocínio e Ancoragem Espacial em LLMs}
+\label{sec:spatial_grounding}
+% ---------------------------------------------------------------------------
+
+\subsection{Raciocínio Espacial}
+\label{sec:raciocinio_espacial}
+
+O raciocínio espacial envolve representar entidades em domínios multidimensionais e deduzir propriedades qualitativas (topológicas e mereológicas) \cite{cohn2008qualitative} e métricas contínuas \cite{xu2025constraint}. No projeto de fases 3D, destacam-se seis propriedades críticas \cite{cohn2008qualitative, sun2024roomplanner}:
+\begin{itemize}
+    \item \textbf{Posição e distância:} coordenadas absolutas ou relativas em $\mathbb{R}^3$ e separação euclidiana entre entidades;
+    \item \textbf{Direção versus orientação:} a \textit{direção} expressa a posição relativa entre duas entidades (ex.: sala $B$ a leste de $A$), enquanto a \textit{orientação} define o alinhamento angular intrínseco (\textit{pose}) de uma entidade em torno de seus eixos \cite{cohn2008qualitative};
+    \item \textbf{Adjacência e conectividade:} contato geométrico e comunicação transitável entre regiões contíguas;
+    \item \textbf{Contenção e ocupação volumétrica:} permanência de elementos no interior dos limites da sala hospedeira e ausência de compartilhamento sólido indevido em $\mathbb{R}^3$.
+\end{itemize}
+
+\subsection{\textit{Spatial Grounding}}
+\label{sec:conceito_spatial_grounding}
+
+Derivada do problema de ancoragem simbólica (\textit{symbol grounding problem}) de \textcite{harnad1990symbol}, a \textit{ancoragem espacial} (\textit{spatial grounding}) designa a capacidade de vincular descrições linguísticas a coordenadas métricas, dimensões físicas e restrições verificáveis em um ambiente simulado \cite{hu2024scenecraft, sun2024roomplanner}. Esse processo exige respeitar as \textit{affordances} do ambiente --- definidas por \textcite{gibson1979ecological} como as possibilidades concretas de ação oferecidas pela configuração física a um agente: passagens devem oferecer vão livre compatível com a travessia, pisos devem prover suporte contínuo e paredes devem atuar como contenção sem obstruir acessos \cite{gibson1979ecological, chen2025narrative}.
+
+\subsection{Limitações dos LLMs em Tarefas Espaciais Tridimensionais}
+\label{sec:limitacoes_espaciais_llms}
+
+Quando incumbidos de predizer diretamente coordenadas contínuas $(x, y, z)$, dimensões e rotações em 3D, os LLMs exibem \textit{alucinações espaciais} decorrentes de três fatores constitutivos \cite{Gallotta_2024, sun2024roomplanner, feng2026repurposing3dgenerativemodel}: (i) ausência de motor geométrico ou representação euclidiana interna durante a autoatenção sobre \textit{tokens}; (ii) redução de sólidos contínuos a tuplas numéricas textuais sem cálculo de contato de superfície; e (iii) deriva autorregressiva, na qual pequenos desvios acumulam-se conforme cresce o número de componentes.
+
+Evidências empíricas confirmam esse gargalo: no \textit{SceneCraft}, \textit{scripts} Python gerados por LLMs para o Blender exigem refinamento visual via Modelo de Visão-Linguagem (VLM --- \textit{Vision-Language Model}) para mitigar colisões \cite{hu2024scenecraft}; no \textit{RoomPlanner}, a predição direta de caixas delimitadoras gera elevadas taxas de interpenetração e violação de limites, demandando otimização com restrições de colisão e busca $A^*$ \cite{sun2024roomplanner}; e avaliações comparativas mostram que modelos baseados em linguagem pura ou síntese de código sem validação determinística sofrem com colisões volumétricas (\textit{clipping}), objetos flutuantes, erros de rotação e obstruções de circulação \cite{feng2026repurposing3dgenerativemodel, yang2026codeasroomgenerating3drooms}. Tais resultados motivam arquiteturas que confinem o LLM ao planejamento conceitual e deleguem a instanciação métrica a rotinas determinísticas \cite{xu2025constraint, xu2025databasedrivenframework3dlevel}.
+
+% ---------------------------------------------------------------------------
+\section{Representação Lógica de Fases por Grafos}
+\label{sec:grafos}
+% ---------------------------------------------------------------------------
+
+\subsection{Conceitos Fundamentais de Teoria dos Grafos}
+\label{sec:conceitos_grafos}
+
+Um grafo é formalmente definido como $G = (V, E)$, onde $V$ é um conjunto finito e não vazio de vértices e $E$ é o conjunto de arestas que os conectam \cite{cormen2009introduction}. Em grafos não direcionados as ligações são simétricas ($\{u, v\}$); em dígrafos são pares ordenados $(u, v)$, distinguindo-se grau de entrada $d^-(v)$ e grau de saída $d^+(v)$. Grafos atribuídos associam rótulos e propriedades funcionais a vértices e arestas \cite{dormans2010, linden2014dungeons}. Fundamentam a análise estrutural de fases cinco propriedades clássicas \cite{cormen2009introduction}:
+\begin{itemize}
+    \item \textbf{Caminho e ciclo:} sequência $\langle v_0, \dots, v_k \rangle$ com $(v_{i-1}, v_i) \in E$; é um \textit{ciclo} se $v_0 = v_k$ com ao menos uma aresta;
+    \item \textbf{Grafo Acíclico Direcionado (DAG):} dígrafo sem ciclos orientados, admitindo ao menos uma ordenação topológica $\tau$ compatível com a precedência causal;
+    \item \textbf{Conectividade forte e fraca:} em dígrafos, a conectividade forte exige caminhos orientados mútuos entre todos os pares, enquanto a conectividade fraca exige que o grafo não direcionado subjacente seja conexo;
+    \item \textbf{Alcançabilidade (\textit{reachability}):} existência de caminho orientado de $v_{\text{start}}$ até $v_{\text{target}}$, relação assimétrica em dígrafos;
+    \item \textbf{Planaridade:} possibilidade de embutir o grafo em $\mathbb{R}^2$ sem que arestas se cruzem fora dos vértices extremos.
+\end{itemize}
+
+\subsection{Grafos Aplicados ao \textit{Level Design}}
+\label{sec:grafos_level_design}
+
+A modelagem formal de masmorras utiliza grafos sob duas perspectivas \cite{dormans2010, linden2014dungeons}: nos \textit{grafos topológicos de espaço}, vértices representam salas ou câmaras com atributos funcionais e arestas representam passagens físicas (livres, condicionadas ou unidirecionais); nos \textit{grafos de missão} ou \textit{grafos de ações} (\textit{action graphs}), vértices denotam tarefas do jogador e arestas orientadas expressam precedência temporal \cite{dormans2010, linden2013designing}. Conforme demonstrado por \textcite{dormans2010} e aprofundado por \textcite{linden2013designing}, ações colocalizadas podem ser agrupadas para mapear o grafo de missão diretamente em um grafo atribuído de salas.
+
+\subsection{Grafos de Progressão e Dependências}
+\label{sec:grafos_progressao}
+
+Ao acoplar conectividade espacial e regras de acesso, obtém-se o \textit{grafo de progressão}, no qual transições entre salas podem depender de pré-requisitos lógicos --- como a conclusão de desafios prévios, o acionamento de mecanismos ou o cumprimento de objetivos parciais \cite{dormans2010, shaker2016constructive}. As dependências causais induzem um dígrafo de pré-condições $G_{\text{dep}} = (V_{\text{dep}}, E_{\text{dep}})$, que deve ser um DAG (admitindo ordenação topológica $\tau(u) < \tau(v)$ para toda $(u, v) \in E_{\text{dep}}$) para excluir impasses circulares insolúveis (\textit{deadlocks}) \cite{cormen2009introduction, dormans2010}.
+
+Contrasta-se, assim, a causalidade lógica da circulação física: enquanto $G_{\text{dep}}$ deve ser acíclico, o grafo espacial pode conter ciclos controlados que oferecem rotas alternativas, atalhos e retorno intencional (\textit{backtracking}) \cite{dormans2010}. A progressão completa modela-se no espaço de estados $S$, no qual cada estado combina a sala atual do agente ao conjunto de condições já satisfeitas \cite{dormans2010, russell2021artificial}.
+
+\subsection{Estrutura Lógica versus Representação Espacial}
+\label{sec:logica_vs_espacial}
+
+Um grafo de progressão especifica apenas conectividade e precedência, não contendo coordenadas métricas $(x, y, z)$, larguras ou geometria de paredes --- razão pela qual admite infinitas realizações espaciais válidas \cite{dormans2010}. Todavia, nem todo grafo abstrato é realizável diretamente em um único pavimento ortogonal: se o grau de um vértice exceder os conectores físicos do módulo arquitetônico ou se a topologia for não planar no plano bidimensional, a instanciação requer restrição prévia de grau e planaridade ou expansão por nós intermediários, conforme formalizado por \textcite{linden2013designing}.
+
+% ---------------------------------------------------------------------------
+\section{Representação de \textit{Layouts} Espaciais 3D}
+\label{sec:layout_3d}
+% ---------------------------------------------------------------------------
+
+\subsection{Representação Modular de Ambientes}
+\label{sec:representacao_modular}
+
+Na síntese 3D em motores de jogos, a modelagem modular compõe cenários a partir de unidades pré-autoradas reutilizáveis em três granularidades: grades/\textit{voxels} discretos, blocos compostos (\textit{chunks}) e módulos de salas ou \textit{prefabs} 3D \cite{linden2014dungeons, shaker2016constructive}. Um \textit{prefab} encapsula malha gráfica, colisores físicos e metadados \cite{regmi2025system, ericson2004realtime}. O acoplamento entre módulos adjacentes realiza-se por conectores de passagem (\textit{sockets}) nas fronteiras das peças, definidos por posição local relativa ao pivô, dimensões da abertura e vetor normal externo \cite{linden2013designing, shaker2016constructive}.
+
+\subsection{Relações e Transformações Espaciais}
+\label{sec:transformacoes_espaciais}
+
+A instanciação modular em $\mathbb{R}^3$ baseia-se em transformações afins entre coordenadas locais e globais, distinguindo para cada módulo sua \textit{pose} --- translação do pivô $\mathbf{p}_i = (x_i, y_i, z_i)$ e rotação $\mathbf{R}_i \in SO(3)$, frequentemente reduzida em plantas ortogonais à guinada $\theta_i \in \{0^\circ, 90^\circ, 180^\circ, 270^\circ\}$ em torno de $Y$ ---, suas dimensões nominais $(w_i, l_i, h_i)$ e seu fator de escala $\mathbf{s}_i$ \cite{ericson2004realtime, xu2025constraint}.
+
+Para detecção eficiente de colisões, utilizam-se volumes delimitadores \cite{ericson2004realtime}:
+\begin{enumerate}
+    \item \textbf{AABB (\textit{Axis-Aligned Bounding Box}):} prisma alinhado aos eixos globais $[x_{\min}, x_{\max}] \times [y_{\min}, y_{\max}] \times [z_{\min}, z_{\max}]$. Testes de interseção resumem-se a comparações escalares baratas, mas rotações arbitrárias expandem a caixa gerando falsos positivos; sob rotações ortogonais de $90^\circ$ em módulos retangulares, porém, a AABB ajusta-se exatamente ao volume sólido \cite{ericson2004realtime};
+    \item \textbf{OBB (\textit{Oriented Bounding Box}):} paralelepípedo solidário à orientação local do objeto, ajustado sob qualquer ângulo ao custo de testes mais onerosos como o Teorema dos Eixos Separadores (SAT) \cite{ericson2004realtime}.
+\end{enumerate}
+
+\subsection{Restrições Geométricas}
+\label{sec:restricoes_geometricas}
+
+Um \textit{layout} 3D geometricamente íntegro exige satisfazer simultaneamente \cite{ericson2004realtime, xu2025constraint, xu2025databasedrivenframework3dlevel}: (i) \textbf{não sobreposição volumétrica}, garantindo interseção nula entre interiores sólidos ($V_{\text{overlap}} = 0$, sem \textit{clipping}); (ii) \textbf{contenção perimetral}, mantendo elementos internos dentro dos limites da sala; (iii) \textbf{alinhamento de conectores}, exigindo coincidência métrica e vetores normais opostos e colineares nas interfaces de passagem \cite{linden2013designing}; e (iv) \textbf{desobstrução (\textit{clearance})}, preservando zonas livres de circulação em torno de passagens e corredores. A Figura~\ref{fig:acoplamento_modular_aabb} ilustra o acoplamento modular com AABBs ajustadas ao envoltório das salas e conectores sobre a fronteira.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Acoplamento geométrico modular entre duas salas retangulares ortogonais com AABBs coincidentes ao envoltório sólido, conectores de passagem sobre a fronteira e vetores normais opostos e colineares.}
+  \label{fig:acoplamento_modular_aabb}
+  \resizebox{0.95\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    roomMesh/.style={rectangle, draw=blue!80!black, very thick, fill=blue!10, minimum width=4.3cm, minimum height=2.35cm, align=center, inner sep=7pt},
+    boxAABB/.style={rectangle, dashed, draw=red!75!black, very thick, inner sep=1.5pt},
+    socket/.style={circle, draw=orange!80!black, fill=orange!45, thick, inner sep=2.8pt}
+  ]
+    % Sala 1 (Esquerda) com AABB exatamente ajustada à fronteira
+    \node[roomMesh] (R1) at (0,0) {\textbf{Sala Modular $A$}\\Pose: $(\mathbf{p}_A, \theta_A)$\\[2pt]Dimensões: $(w_A, l_A, h_A)$};
+    \node[boxAABB, fit=(R1)] (AABB1) {};
+    \node[above=3pt, font=\scriptsize\bfseries, text=red!75!black] at (AABB1.north) {AABB da Sala $A$};
+
+    % Sala 2 (Direita) com AABB exatamente ajustada à fronteira
+    \node[roomMesh] (R2) at (11.6,0) {\textbf{Sala Modular $B$}\\Pose: $(\mathbf{p}_B, \theta_B)$\\[2pt]Dimensões: $(w_B, l_B, h_B)$};
+    \node[boxAABB, fit=(R2)] (AABB2) {};
+    \node[above=3pt, font=\scriptsize\bfseries, text=red!75!black] at (AABB2.north) {AABB da Sala $B$};
+
+    % Conector da Sala 1 sobre a fronteira leste compartilhada
+    \node[socket] (C1) at (AABB1.east) {};
+    \draw[->, very thick, orange!90!black] (C1) -- (5.05, 0);
+    \node[above=4pt, font=\footnotesize, text=orange!90!black] at (3.65, 0) {$\vec{n}_A = (1, 0, 0)$};
+
+    % Conector da Sala 2 sobre a fronteira oeste compartilhada
+    \node[socket] (C2) at (AABB2.west) {};
+    \draw[->, very thick, orange!90!black] (C2) -- (6.55, 0);
+    \node[above=4pt, font=\footnotesize, text=orange!90!black] at (7.95, 0) {$\vec{n}_B = (-1, 0, 0)$};
+
+    % Ligação de Conexão e Alinhamento
+    \draw[<->, thick, dashed, blue!70!black] (3.95, -0.75) -- 
+      node[below=2pt, font=\scriptsize\bfseries, text=blue!80!black, fill=white, inner sep=2pt] {Alinhamento: $\vec{n}_A \cdot \vec{n}_B = -1$} (7.65, -0.75);
+
+    % Condição de não sobreposição por interiores disjuntos
+    \node[draw=green!60!black, fill=green!10, rounded corners=4pt, font=\footnotesize, thick, inner sep=5pt] at (5.8, -2.15) {Condição Geométrica: $\operatorname{int}(\text{AABB}_A) \cap \operatorname{int}(\text{AABB}_B) = \emptyset \implies V_{\text{overlap}} = 0$};
+  \end{tikzpicture}%
+  }
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\section{Arquiteturas Híbridas e Geração Baseada em Restrições}
+\label{sec:arquiteturas_hibridas}
+% ---------------------------------------------------------------------------
+
+\subsection{Sistemas Híbridos e Neuro-Simbólicos}
+\label{sec:sistemas_hibridos}
+
+A contraposição entre paradigmas evidencia uma complementaridade direta: métodos simbólicos e baseados em restrições preservam invariantes formais ao custo de especificação manual rígida, enquanto LLMs oferecem flexibilidade semântica sem garantias geométricas ou lógicas intrínsecas \cite{summerville2018procedural, Gallotta_2024}. O paradigma \textit{neuro-simbólico} \cite{garcez2023neurosymbolic} integra ambas as forças, delegando interpretação de intenção e planejamento conceitual ao componente neural e confiando a resolução métrica e a validação formal a algoritmos simbólicos determinísticos \cite{xu2025constraint, sun2024roomplanner, xu2025databasedrivenframework3dlevel}. Essa cooperação alinha-se aos princípios de iniciativa mista (\textit{Mixed-Initiative PCG}) inaugurados por \textit{Tanagra} \cite{tanagra} e \textit{Sentient Sketchbook} \cite{liapis2013sentient}, nos quais o sistema fornece garantias algorítmicas preservando a agência do designer \cite{lai2020towards, walton2020evaluating}.
+
+\subsection{Geração Baseada em Regras e Restrições}
+\label{sec:geracao_restricoes}
+
+A formalização matemática da geração restrita apoia-se em Problemas de Satisfação de Restrições (CSP), definidos por $(X, D, C)$, em que $X$ reúne as variáveis de decisão, $D$ os domínios admissíveis e $C$ as restrições simultâneas \cite{russell2021artificial}. Solucionadores CSP combinam busca com retrocesso (\textit{backtracking}), ordenação heurística de variáveis e poda antecipada como \textit{forward checking} e consistência de arcos \cite{russell2021artificial}.
+
+No planejamento de fases, distinguem-se duas classes de restrições \cite{tanagra, xu2025constraint}:
+\begin{itemize}
+    \item \textbf{Restrições rígidas (\textit{hard constraints}):} invariantes invioláveis cuja violação torna o nível inválido, como não sobreposição sólida, contenção perimetral, conectividade topológica e ausência de contradições no grafo de progressão \cite{dormans2010, linden2014dungeons, sun2024roomplanner, xu2025constraint};
+    \item \textbf{Restrições flexíveis (\textit{soft constraints}):} preferências de qualidade e balanceamento otimizadas sem critério binário de rejeição, frequentemente formuladas em funções de custo ponderadas por analogia ao Problema de \textit{Layout} de Instalações (FLP) \cite{xu2025constraint, xu2025databasedrivenframework3dlevel}.
+\end{itemize}
+
+\subsection{Validação e Reparo de Conteúdo Gerado}
+\label{sec:validacao_reparo}
+
+Para assegurar conformidade com restrições rígidas diante de geradores probabilísticos, a literatura emprega quatro estratégias complementares \cite{pcgbook, maleki2024procedural}: (1) \textbf{geração e teste com rejeição integral}, descartando candidatos inválidos; (2) \textbf{construção com \textit{backtracking}}, desfazendo atribuições locais que levem a conflitos \cite{tanagra, russell2021artificial}; (3) \textbf{reparo pós-geração}, aplicando operadores locais sobre falhas pontuais \cite{sun2024roomplanner, xu2025databasedrivenframework3dlevel}; e (4) \textbf{refinamento iterativo em malha fechada (\textit{feedback loop})}, devolvendo diagnósticos estruturados de erro ao gerador para autocorreção \cite{nasir2024word2worldgeneratingstoriesworlds, her2025zeroshot3dmapgeneration}.
+
+% ---------------------------------------------------------------------------
+\section{Validade, Navegabilidade e Solvabilidade de Fases}
+\label{sec:validade_navegabilidade_solvabilidade}
+% ---------------------------------------------------------------------------
+
+A correção funcional de uma fase 3D decompõe-se em quatro dimensões não equivalentes: validade lógica, validade geométrica, navegabilidade física e solvabilidade plena \cite{dormans2010, linden2014dungeons, xu2025constraint}.
+
+\subsection{Validade Lógica e Estrutural}
+\label{sec:validade_logica}
+
+Refere-se à integridade topológica e causal da representação abstrata da fase, independentemente da geometria 3D \cite{dormans2010, linden2014dungeons}. Exige nós de início e objetivo bem definidos, conectividade do grafo subjacente e ausência de contradições causais --- formalizada pela aciclicidade do dígrafo de dependências $G_{\text{dep}}$ e pela inexistência de impasses irreversíveis (\textit{softlocks}) no espaço de estados $S$, conforme definido na Seção~\ref{sec:grafos_progressao} \cite{cormen2009introduction, dormans2010, russell2021artificial}.
+
+\subsection{Validade Geométrica}
+\label{sec:validade_geometrica}
+
+Concerne à integridade física dos módulos em $\mathbb{R}^3$, requerendo ausência de sobreposição volumétrica entre sólidos ($V_{\text{overlap}} = 0$), respeito aos limites perimetrais e alinhamento desimpedido dos conectores de passagem previstos na topologia \cite{ericson2004realtime, linden2013designing, xu2025constraint}. Em motores gráficos, sua verificação apoia-se em estruturas espaciais determinísticas como AABBs, OBBs e \textit{octrees} \cite{ericson2004realtime, shaker2016constructive}.
+
+\subsection{Navegabilidade e Malhas de Navegação}
+\label{sec:navegabilidade}
+
+A navegabilidade (\textit{traversability}) verifica se o espaço 3D provê superfícies contínuas transponíveis para um agente com atributos cinemáticos definidos (raio, altura, inclinação máxima e altura máxima de degrau) \cite{snook2000simplified, xu2025constraint}. A representação padrão desse espaço é a Malha de Navegação (\textit{NavMesh}), introduzida por \textcite{snook2000simplified}, que decompõe as superfícies caminháveis em polígonos convexos interconectados; trajetórias são calculadas sobre o grafo dual de adjacência desses polígonos e suavizadas por algoritmos como o \textit{funnel algorithm}.
+
+\subsection{Busca de Caminhos (\textit{Pathfinding})}
+\label{sec:pathfinding}
+
+O \textit{pathfinding} computa uma rota contínua entre $\mathbf{p}_{\text{start}}$ e $\mathbf{p}_{\text{target}}$ sobre o espaço discretizado da \textit{NavMesh} \cite{snook2000simplified}. O algoritmo canônico para essa tarefa é o $A^*$, formalizado por \textcite{hart1968formal}, que avalia nós por
+\begin{equation}
+    f(n) = g(n) + h(n),
+\end{equation}
+em que $g(n)$ é o custo acumulado desde a origem e $h(n)$ é a estimativa heurística até o destino. Quando $h(n)$ é admissível ($h(n) \le h^*(n)$, como a distância euclidiana), o $A^*$ garante encontrar uma rota ótima caso exista caminho transponível \cite{hart1968formal}, atestando operacionalmente a conectividade física da fase \cite{xu2025databasedrivenframework3dlevel}.
+
+\subsection{Solvabilidade de uma Fase}
+\label{sec:solvabilidade}
+
+A solvabilidade (\textit{solvability} ou completabilidade) é o critério global que garante existir ao menos uma trajetória realizável no espaço de estados lógicos e no espaço métrico 3D conectando o início ao objetivo sem violar restrições físicas ou mecânicas \cite{dormans2010, linden2014dungeons, summerville2018procedural}. A separação conceitual entre validade geométrica, navegabilidade e solvabilidade é indispensável porque nenhuma delas implica isoladamente as demais: (1) um cenário sem colisões pode apresentar desnível ou estreitamento intransponível na \textit{NavMesh}; (2) uma \textit{NavMesh} conectada pode abrigar um impasse lógico no grafo de progressão; e (3) um grafo logicamente válido pode ser bloqueado por obstrução física durante a instanciação 3D \cite{linden2014dungeons, xu2025databasedrivenframework3dlevel}. A Figura~\ref{fig:triplice_dissociacao} sintetiza essa tríplice dissociação.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Tríplice dissociação entre validade geométrica, navegabilidade física na \textit{NavMesh} e solvabilidade lógica em fases 3D.}
+  \label{fig:triplice_dissociacao}
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    font=\small,
+    caseBox/.style={rectangle, draw=black!70, rounded corners=4pt, fill=gray!5, thick, minimum width=4.9cm, align=left, top color=white, bottom color=gray!10, inner sep=7pt, anchor=north}
+  ]
+    % Caso 1
+    \node[caseBox] (C1) at (0,0) {%
+      \begin{minipage}[t][3.7cm][t]{4.68cm}\raggedright
+        \textbf{Caso A}\\[2pt]
+        \textbf{Validade Geométrica}\\[1pt]
+        \textbf{sem Navegabilidade}\\[1pt]
+        \textbf{Física}\\[6pt]
+        \scriptsize
+        $\bullet$ $V_{\text{overlap}} = 0$ (sem colisão).\\[2pt]
+        $\bullet$ Desnível vertical sem rampa.\\[2pt]
+        $\bullet$ \textit{NavMesh} desconectada.
+        \vfill
+        \textbf{Resultado:} Inviabilidade física.
+      \end{minipage}%
+    };
+
+    % Caso 2
+    \node[caseBox] (C2) at (5.45,0) {%
+      \begin{minipage}[t][3.7cm][t]{4.68cm}\raggedright
+        \textbf{Caso B}\\[2pt]
+        \textbf{Navegabilidade Física}\\[1pt]
+        \textbf{sem Solvabilidade}\\[1pt]
+        \textbf{Lógica}\\[6pt]
+        \scriptsize
+        $\bullet$ $A^*$ encontra rota na \textit{NavMesh}.\\[2pt]
+        $\bullet$ Pré-requisito inalcançável.\\[2pt]
+        $\bullet$ Ciclo em $G_{\text{dep}}$ ou \textit{softlock} em $S$.
+        \vfill
+        \textbf{Resultado:} Inviabilidade lógica.
+      \end{minipage}%
+    };
+
+    % Caso 3
+    \node[caseBox] (C3) at (10.9,0) {%
+      \begin{minipage}[t][3.7cm][t]{4.68cm}\raggedright
+        \textbf{Caso C}\\[2pt]
+        \textbf{Validade Lógica}\\[1pt]
+        \textbf{sem Solvabilidade}\\[1pt]
+        \textbf{Espacial}\\[6pt]
+        \scriptsize
+        $\bullet$ Grafo lógico e espaço $S$ válidos.\\[2pt]
+        $\bullet$ Corredor bloqueado por colisão.\\[2pt]
+        $\bullet$ \textit{NavMesh} obstruída no trajeto.
+        \vfill
+        \textbf{Resultado:} Obstrução física de rota.
+      \end{minipage}%
+    };
+
+    \node[draw=blue!80!black, fill=blue!10, rounded corners=4pt, font=\small\bfseries, thick, text width=15.0cm, minimum width=15.5cm, align=center, inner sep=6pt, below=12pt of C2] (Banner) {Solvabilidade Plena: Validade Lógica ($G_{\text{dep}}$ é DAG e espaço $S$ sem \textit{softlocks})\\$\land\;$ Validade Geométrica ($V_{\text{overlap}}=0$) $\;\land\;$ Navegabilidade ($A^*$ na \textit{NavMesh})};
+  \end{tikzpicture}%
+  }
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{figure}
+\FloatBarrier
+
+\subsection{Síntese Conceitual e Perspectiva Metodológica}
+\label{sec:sintese_transicao}
+
+Os fundamentos reunidos evidenciam que a geração confiável de fases 3D demanda articular a expressividade semântica dos LLMs com o rigor formal de grafos, satisfação de restrições e malhas de navegação. Alicerçado na dissociação entre organização lógica e espacial e na verificação conjunta de validade lógica, integridade geométrica e navegabilidade física, esse arcabouço orienta diretamente a arquitetura híbrida detalhada no capítulo de Metodologia.

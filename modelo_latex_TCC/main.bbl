@@ -43,6 +43,13 @@
            giveni={C\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim G\bibinitperiod},
            givenun=0}}%
       }
+      \name{editor}{1}{}{%
+        {{hash=a9f72d21444ca6aaf6417e7cb240dd83}{%
+           family={Schneider},
+           familyi={S\bibinitperiod},
+           given={Henrique\bibnamedelima Nou},
+           giveni={H\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
       \list{location}{1}{%
         {Porto Alegre, RS, Brasil}%
       }
@@ -55,6 +62,9 @@
       \strng{authorbibnamehash}{b36270bc6f6ba1dc15dfcb471fca72aa}
       \strng{authornamehash}{b36270bc6f6ba1dc15dfcb471fca72aa}
       \strng{authorfullhash}{b36270bc6f6ba1dc15dfcb471fca72aa}
+      \strng{editorbibnamehash}{a9f72d21444ca6aaf6417e7cb240dd83}
+      \strng{editornamehash}{a9f72d21444ca6aaf6417e7cb240dd83}
+      \strng{editorfullhash}{a9f72d21444ca6aaf6417e7cb240dd83}
       \field{sortinit}{A}
       \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
       \field{extradatescope}{labelyear}
@@ -255,10 +265,10 @@
            givenun=0}}%
       }
       \list{location}{1}{%
-        {Palo Alto, CA, USA}%
+        {Edmonton, AB, Canada}%
       }
       \list{publisher}{1}{%
-        {AAAI Press}%
+        {CEUR-WS.org}%
       }
       \strng{namehash}{231bd82474af2227562565e1372e6a60}
       \strng{fullhash}{231bd82474af2227562565e1372e6a60}
@@ -275,7 +285,9 @@
       \field{booktitle}{Proceedings of the AIIDE Workshop on Experimental AI in Games (EXAG)}
       \field{eprintclass}{cs.GR}
       \field{eprinttype}{arXiv}
+      \field{series}{CEUR Workshop Proceedings}
       \field{title}{Narrative-to-Scene Generation: An {LLM}-Driven Pipeline for 2{D} Game Environments}
+      \field{volume}{4090}
       \field{year}{2025}
       \verb{eprint}
       \verb 2509.04481
@@ -345,10 +357,10 @@
       \field{booktitle}{Handbook of Knowledge Representation}
       \field{title}{Qualitative Spatial Representation and Reasoning}
       \field{year}{2008}
-      \field{pages}{413\bibrangedash 465}
-      \range{pages}{53}
+      \field{pages}{551\bibrangedash 596}
+      \range{pages}{46}
       \verb{doi}
-      \verb 10.1016/S1574-6526(07)03013-3
+      \verb 10.1016/S1574-6526(07)03013-1
       \endverb
     \endentry
     \entry{cormen2009introduction}{book}{}
@@ -410,7 +422,7 @@
            givenun=0}}%
       }
       \list{location}{1}{%
-        {Monterey, California}%
+        {New York, NY, USA}%
       }
       \list{publisher}{1}{%
         {Association for Computing Machinery}%
@@ -436,12 +448,6 @@
       \range{pages}{8}
       \verb{doi}
       \verb 10.1145/1814256.1814257
-      \endverb
-      \verb{urlraw}
-      \verb https://doi.org/10.1145/1814256.1814257
-      \endverb
-      \verb{url}
-      \verb https://doi.org/10.1145/1814256.1814257
       \endverb
       \keyw{procedural generation,level design,action adventure games}
     \endentry
@@ -478,7 +484,7 @@
       \verb 10.1201/b14581
       \endverb
     \endentry
-    \entry{feng2026repurposing3dgenerativemodel}{misc}{}
+    \entry{feng2026repurposing3dgenerativemodel}{misc}{noslsn=true}
       \name{author}{6}{}{%
         {{un=0,uniquepart=base,hash=76b08d2a73f77d9e58e78aac0249d070}{%
            family={Feng},
@@ -588,9 +594,6 @@
            giveni={G\bibinitperiod\bibinitdelim N\bibinitperiod},
            givenun=0}}%
       }
-      \list{publisher}{1}{%
-        {IEEE}%
-      }
       \strng{namehash}{1599580695d4234db900a7871be36746}
       \strng{fullhash}{94aef2b977f7991098deb3a79726ab78}
       \strng{bibnamehash}{1599580695d4234db900a7871be36746}
@@ -613,12 +616,6 @@
       \range{pages}{18}
       \verb{doi}
       \verb 10.1109/tg.2024.3461510
-      \endverb
-      \verb{urlraw}
-      \verb http://dx.doi.org/10.1109/TG.2024.3461510
-      \endverb
-      \verb{url}
-      \verb http://dx.doi.org/10.1109/TG.2024.3461510
       \endverb
     \endentry
     \entry{garcez2023neurosymbolic}{article}{}
@@ -767,65 +764,6 @@
       \verb 10.1109/TSSC.1968.300136
       \endverb
     \endentry
-    \entry{her2025zeroshot3dmapgeneration}{misc}{}
-      \name{author}{5}{}{%
-        {{un=0,uniquepart=base,hash=ee61c0de49eac5cfa58d29e8caac0d68}{%
-           family={Her},
-           familyi={H\bibinitperiod},
-           given={Lim\bibnamedelima Chien},
-           giveni={L\bibinitperiod\bibinitdelim C\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=743ef631a4035b29413e855904c0fb2b}{%
-           family={Yan},
-           familyi={Y\bibinitperiod},
-           given={Ming},
-           giveni={M\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=41fca1b3c028b938a652edebf64f0af6}{%
-           family={Bai},
-           familyi={B\bibinitperiod},
-           given={Yunshu},
-           giveni={Y\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=8aabae92d27120c7689a72de5995b8e1}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Ruihao},
-           giveni={R\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=8c6d18e2d167e1a3dc88c0166bbc3471}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Hao},
-           giveni={H\bibinitperiod},
-           givenun=0}}%
-      }
-      \strng{namehash}{22f458da24b3f438cde68e833d919175}
-      \strng{fullhash}{68126b057db3a78bd6d342fe473a9e65}
-      \strng{bibnamehash}{22f458da24b3f438cde68e833d919175}
-      \strng{authorbibnamehash}{22f458da24b3f438cde68e833d919175}
-      \strng{authornamehash}{22f458da24b3f438cde68e833d919175}
-      \strng{authorfullhash}{68126b057db3a78bd6d342fe473a9e65}
-      \field{sortinit}{H}
-      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{eprintclass}{cs.AI}
-      \field{eprinttype}{arXiv}
-      \field{title}{Zero-shot 3D Map Generation with LLM Agents: A Dual-Agent Architecture for Procedural Content Generation}
-      \field{year}{2025}
-      \verb{eprint}
-      \verb 2512.10501
-      \endverb
-      \verb{urlraw}
-      \verb https://arxiv.org/abs/2512.10501
-      \endverb
-      \verb{url}
-      \verb https://arxiv.org/abs/2512.10501
-      \endverb
-    \endentry
     \entry{hu2024scenecraft}{inproceedings}{}
       \name{author}{8}{}{%
         {{un=0,uniquepart=base,hash=6190b4a909d3d307a717b550d6d03f23}{%
@@ -899,7 +837,10 @@
       \field{eprintclass}{cs.CV}
       \field{eprinttype}{arXiv}
       \field{title}{SceneCraft: An {LLM} Agent for Synthesizing 3{D} Scene as Blender Code}
+      \field{volume}{235}
       \field{year}{2024}
+      \field{pages}{19252\bibrangedash 19282}
+      \range{pages}{31}
       \verb{eprint}
       \verb 2403.01248
       \endverb
@@ -1077,10 +1018,10 @@
            givenun=0}}%
       }
       \list{location}{1}{%
-        {New York, NY, USA}%
+        {Chania, Greece}%
       }
       \list{publisher}{1}{%
-        {ACM}%
+        {Society for the Advancement of the Science of Digital Games}%
       }
       \strng{namehash}{7163281056efd28444d54dbd43e4a983}
       \strng{fullhash}{7163281056efd28444d54dbd43e4a983}
@@ -1095,10 +1036,69 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the 8th International Conference on the Foundations of Digital Games (FDG '13)}
-      \field{title}{Sentient Sketchbook: Computer-Aided Game Level Authoring}
+      \field{title}{Sentient Sketchbook: Computer-Assisted Game Level Authoring}
       \field{year}{2013}
       \field{pages}{213\bibrangedash 220}
       \range{pages}{8}
+    \endentry
+    \entry{her2025zeroshot3dmapgeneration}{misc}{noslsn=true}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=3f4d947900e0f2edb8c3709bb88104da}{%
+           family={Lim},
+           familyi={L\bibinitperiod},
+           given={Chien\bibnamedelima Her},
+           giveni={C\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=743ef631a4035b29413e855904c0fb2b}{%
+           family={Yan},
+           familyi={Y\bibinitperiod},
+           given={Ming},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=41fca1b3c028b938a652edebf64f0af6}{%
+           family={Bai},
+           familyi={B\bibinitperiod},
+           given={Yunshu},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8aabae92d27120c7689a72de5995b8e1}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Ruihao},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8c6d18e2d167e1a3dc88c0166bbc3471}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Hao},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{10e7aa2efdf79530dd80d7b0e3780d1a}
+      \strng{fullhash}{257b686d451025bd88e3c2e3d35ba5f2}
+      \strng{bibnamehash}{10e7aa2efdf79530dd80d7b0e3780d1a}
+      \strng{authorbibnamehash}{10e7aa2efdf79530dd80d7b0e3780d1a}
+      \strng{authornamehash}{10e7aa2efdf79530dd80d7b0e3780d1a}
+      \strng{authorfullhash}{257b686d451025bd88e3c2e3d35ba5f2}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.AI}
+      \field{eprinttype}{arXiv}
+      \field{title}{Zero-shot 3D Map Generation with LLM Agents: A Dual-Agent Architecture for Procedural Content Generation}
+      \field{year}{2025}
+      \verb{eprint}
+      \verb 2512.10501
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2512.10501
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2512.10501
+      \endverb
     \endentry
     \entry{linden2013designing}{inproceedings}{}
       \name{author}{3}{}{%
@@ -1252,7 +1252,7 @@
       \verb https://arxiv.org/abs/2410.15644
       \endverb
     \endentry
-    \entry{nasir2024word2worldgeneratingstoriesworlds}{misc}{}
+    \entry{nasir2024word2worldgeneratingstoriesworlds}{misc}{noslsn=true}
       \name{author}{3}{}{%
         {{un=0,uniquepart=base,hash=0d5d7be8be0f67311f763052c118d018}{%
            family={Nasir},
@@ -1345,10 +1345,15 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{European Conference on Computer Vision (ECCV)}
+      \field{series}{Lecture Notes in Computer Science}
       \field{title}{SceneTeller: Language-to-3{D} Scene Generation}
+      \field{volume}{15143}
       \field{year}{2024}
       \field{pages}{362\bibrangedash 378}
       \range{pages}{17}
+      \verb{doi}
+      \verb 10.1007/978-3-031-73013-9_21
+      \endverb
     \endentry
     \entry{regmi2025system}{thesis}{}
       \name{author}{1}{}{%
@@ -1419,66 +1424,6 @@
       \field{title}{Artificial Intelligence: A Modern Approach}
       \field{year}{2021}
     \endentry
-    \entry{shaker2016constructive}{incollection}{}
-      \name{author}{5}{ul=2}{%
-        {{un=0,uniquepart=base,hash=ae1fe57aa4583addaa565aa16bfea22b}{%
-           family={Shaker},
-           familyi={S\bibinitperiod},
-           given={Noor},
-           giveni={N\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=104b1948c9b90def8891b99712ce4bfe}{%
-           family={Liapis},
-           familyi={L\bibinitperiod},
-           given={Antonios},
-           giveni={A\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=cbd110b21df9b90cd72ce148aa04de7f}{%
-           family={Togelius},
-           familyi={T\bibinitperiod},
-           given={Julian},
-           giveni={J\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=88d33934e10fd64a746702e0c4172d1a}{%
-           family={Lopes},
-           familyi={L\bibinitperiod},
-           given={Ricardo},
-           giveni={R\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=1d3f4766060649d522cb73a599ad27c5}{%
-           family={Bidarra},
-           familyi={B\bibinitperiod},
-           given={Rafael},
-           giveni={R\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{location}{1}{%
-        {Cham}%
-      }
-      \list{publisher}{1}{%
-        {Springer}%
-      }
-      \strng{namehash}{98f64252e091917ecae2cc8b2e96e364}
-      \strng{fullhash}{90cb59e0acdf80f7874426a6b4b8937b}
-      \strng{bibnamehash}{98f64252e091917ecae2cc8b2e96e364}
-      \strng{authorbibnamehash}{98f64252e091917ecae2cc8b2e96e364}
-      \strng{authornamehash}{98f64252e091917ecae2cc8b2e96e364}
-      \strng{authorfullhash}{90cb59e0acdf80f7874426a6b4b8937b}
-      \field{sortinit}{S}
-      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Procedural Content Generation in Games: A Textbook and an Overview of Current Research}
-      \field{title}{Constructive generation methods for dungeons and levels}
-      \field{year}{2016}
-      \field{pages}{31\bibrangedash 55}
-      \range{pages}{25}
-      \verb{doi}
-      \verb 10.1007/978-3-319-42716-4_3
-      \endverb
-    \endentry
     \entry{pcgbook}{book}{}
       \name{author}{3}{}{%
         {{un=0,uniquepart=base,hash=ae1fe57aa4583addaa565aa16bfea22b}{%
@@ -1522,6 +1467,86 @@
       \field{year}{2016}
       \verb{doi}
       \verb 10.1007/978-3-319-42716-4
+      \endverb
+    \endentry
+    \entry{shaker2016constructive}{incollection}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=ae1fe57aa4583addaa565aa16bfea22b}{%
+           family={Shaker},
+           familyi={S\bibinitperiod},
+           given={Noor},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=104b1948c9b90def8891b99712ce4bfe}{%
+           family={Liapis},
+           familyi={L\bibinitperiod},
+           given={Antonios},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cbd110b21df9b90cd72ce148aa04de7f}{%
+           family={Togelius},
+           familyi={T\bibinitperiod},
+           given={Julian},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=88d33934e10fd64a746702e0c4172d1a}{%
+           family={Lopes},
+           familyi={L\bibinitperiod},
+           given={Ricardo},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1d3f4766060649d522cb73a599ad27c5}{%
+           family={Bidarra},
+           familyi={B\bibinitperiod},
+           given={Rafael},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{3}{}{%
+        {{hash=ae1fe57aa4583addaa565aa16bfea22b}{%
+           family={Shaker},
+           familyi={S\bibinitperiod},
+           given={Noor},
+           giveni={N\bibinitperiod}}}%
+        {{hash=cbd110b21df9b90cd72ce148aa04de7f}{%
+           family={Togelius},
+           familyi={T\bibinitperiod},
+           given={Julian},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f0a3a62cf62a96f28c7fba0e3e16283b}{%
+           family={Nelson},
+           familyi={N\bibinitperiod},
+           given={Mark\bibnamedelima J.},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cham}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{c92bb8a349464a25e38fafce824b2512}
+      \strng{fullhash}{90cb59e0acdf80f7874426a6b4b8937b}
+      \strng{bibnamehash}{c92bb8a349464a25e38fafce824b2512}
+      \strng{authorbibnamehash}{c92bb8a349464a25e38fafce824b2512}
+      \strng{authornamehash}{c92bb8a349464a25e38fafce824b2512}
+      \strng{authorfullhash}{90cb59e0acdf80f7874426a6b4b8937b}
+      \strng{editorbibnamehash}{f94d337436520f5209d3360e69b11bc0}
+      \strng{editornamehash}{f94d337436520f5209d3360e69b11bc0}
+      \strng{editorfullhash}{f94d337436520f5209d3360e69b11bc0}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Procedural Content Generation in Games: A Textbook and an Overview of Current Research}
+      \field{title}{Constructive generation methods for dungeons and levels}
+      \field{year}{2016}
+      \field{pages}{31\bibrangedash 55}
+      \range{pages}{25}
+      \verb{doi}
+      \verb 10.1007/978-3-319-42716-4_3
       \endverb
     \endentry
     \entry{smith2011answer}{article}{}
@@ -1626,7 +1651,7 @@
            givenun=0}}%
       }
       \list{location}{1}{%
-        {Monterey, California}%
+        {New York, NY, USA}%
       }
       \list{publisher}{1}{%
         {Association for Computing Machinery}%
@@ -1652,12 +1677,6 @@
       \range{pages}{8}
       \verb{doi}
       \verb 10.1145/1822348.1822376
-      \endverb
-      \verb{urlraw}
-      \verb https://doi.org/10.1145/1822348.1822376
-      \endverb
-      \verb{url}
-      \verb https://doi.org/10.1145/1822348.1822376
       \endverb
       \keyw{procedural content generation,level design,games,AI-assisted design}
     \endentry
@@ -1755,9 +1774,6 @@
            giveni={J\bibinitperiod},
            givenun=0}}%
       }
-      \list{publisher}{1}{%
-        {IEEE}%
-      }
       \strng{namehash}{980472e054c4b0a4d53d1c00a3e68019}
       \strng{fullhash}{6e2076797d39e4d4274a6633911e3284}
       \strng{bibnamehash}{980472e054c4b0a4d53d1c00a3e68019}
@@ -1780,14 +1796,8 @@
       \verb{doi}
       \verb 10.1109/TG.2018.2846639
       \endverb
-      \verb{urlraw}
-      \verb https://doi.org/10.1109/TG.2018.2846639
-      \endverb
-      \verb{url}
-      \verb https://doi.org/10.1109/TG.2018.2846639
-      \endverb
     \endentry
-    \entry{sun2024roomplanner}{misc}{}
+    \entry{sun2024roomplanner}{misc}{noslsn=true}
       \name{author}{5}{}{%
         {{un=0,uniquepart=base,hash=74c17d9d8d0d03f7dee9f5387e640934}{%
            family={Sun},
@@ -1992,12 +2002,6 @@
       \verb{doi}
       \verb 10.1145/3582437.3587211
       \endverb
-      \verb{urlraw}
-      \verb http://dx.doi.org/10.1145/3582437.3587211
-      \endverb
-      \verb{url}
-      \verb http://dx.doi.org/10.1145/3582437.3587211
-      \endverb
     \endentry
     \entry{togelius2011search}{article}{}
       \name{author}{4}{}{%
@@ -2185,9 +2189,6 @@
            giveni={J\bibinitperiod},
            givenun=0}}%
       }
-      \list{publisher}{1}{%
-        {IEEE}%
-      }
       \strng{namehash}{f310caaa9eef0a25038883a403171ea0}
       \strng{fullhash}{f310caaa9eef0a25038883a403171ea0}
       \strng{bibnamehash}{f310caaa9eef0a25038883a403171ea0}
@@ -2211,12 +2212,6 @@
       \range{pages}{10}
       \verb{doi}
       \verb 10.1109/tg.2021.3086215
-      \endverb
-      \verb{urlraw}
-      \verb http://dx.doi.org/10.1109/TG.2021.3086215
-      \endverb
-      \verb{url}
-      \verb http://dx.doi.org/10.1109/TG.2021.3086215
       \endverb
     \endentry
     \entry{wang2026designerlyloop}{inproceedings}{}
@@ -2272,12 +2267,6 @@
       \verb{doi}
       \verb 10.1145/3800645.3812885
       \endverb
-      \verb{urlraw}
-      \verb https://doi.org/10.1145/3800645.3812885
-      \endverb
-      \verb{url}
-      \verb https://doi.org/10.1145/3800645.3812885
-      \endverb
     \endentry
     \entry{xu2025databasedrivenframework3dlevel}{inproceedings}{}
       \name{author}{2}{}{%
@@ -2318,9 +2307,13 @@
       \field{eprintclass}{cs.AI}
       \field{eprinttype}{arXiv}
       \field{title}{A Database-Driven Framework for 3{D} Level Generation with {LLM}s}
+      \field{volume}{21}
       \field{year}{2025}
       \field{pages}{367\bibrangedash 376}
       \range{pages}{10}
+      \verb{doi}
+      \verb 10.1609/aiide.v21i1.36840
+      \endverb
       \verb{eprint}
       \verb 2508.18533
       \endverb
@@ -2375,15 +2368,9 @@
       \verb{doi}
       \verb 10.1145/3723498.3723840
       \endverb
-      \verb{urlraw}
-      \verb https://doi.org/10.1145/3723498.3723840
-      \endverb
-      \verb{url}
-      \verb https://doi.org/10.1145/3723498.3723840
-      \endverb
       \keyw{Procedural Content Generation,Facility Layout Problem,Level Generation,Large Language Models,Game Design}
     \endentry
-    \entry{yang2026codeasroomgenerating3drooms}{misc}{}
+    \entry{yang2026codeasroomgenerating3drooms}{misc}{noslsn=true}
       \name{author}{8}{}{%
         {{un=0,uniquepart=base,hash=5cdeb2a6ce4671d22a38ca4697a9ef7b}{%
            family={Yang},
