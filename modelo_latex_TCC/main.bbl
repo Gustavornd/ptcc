@@ -2268,6 +2268,38 @@
       \verb 10.1145/3800645.3812885
       \endverb
     \endentry
+    \entry{wazlawick2014metodologia}{book}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=89003791c69381429a136fd772d76397}{%
+           family={Wazlawick},
+           familyi={W\bibinitperiod},
+           given={Raul\bibnamedelima Sidnei},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Rio de Janeiro}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{89003791c69381429a136fd772d76397}
+      \strng{fullhash}{89003791c69381429a136fd772d76397}
+      \strng{bibnamehash}{89003791c69381429a136fd772d76397}
+      \strng{authorbibnamehash}{89003791c69381429a136fd772d76397}
+      \strng{authornamehash}{89003791c69381429a136fd772d76397}
+      \strng{authorfullhash}{89003791c69381429a136fd772d76397}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{isbn}{978-85-352-7782-1}
+      \field{title}{Metodologia de Pesquisa para Ciência da Computação}
+      \field{year}{2014}
+    \endentry
     \entry{xu2025databasedrivenframework3dlevel}{inproceedings}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=34b9bd64f26fdc9409ceefff047d2681}{%

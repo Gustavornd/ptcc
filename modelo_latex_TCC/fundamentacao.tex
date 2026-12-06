@@ -25,58 +25,7 @@ O \textit{layout} de uma fase corresponde ao arranjo estrutural e espacial dos e
 
 Um princípio central do \textit{Level Design} formal é a distinção analítica entre duas dimensões complementares: a \textit{missão} (organização lógica) e o \textit{espaço} (organização espacial) \cite{dormans2010, linden2014dungeons}. A missão especifica a sequência ou ordem parcial de tarefas, objetivos e pré-requisitos necessários para concluir o nível; o espaço corresponde à realização física e geométrica onde essas tarefas se distribuem, abrangendo dimensões de salas, distâncias métricas e traçado de conexões \cite{dormans2010, linden2013designing}.
 
-As duas estruturas são conceitualmente independentes: uma missão estritamente linear pode distribuir-se sobre um espaço físico em anel ou em estrela (\textit{hub-and-spoke}), enquanto uma missão não linear com objetivos paralelos pode acomodar-se em uma planta geométrica simples \cite{dormans2010}. Assim, a coerência da progressão reside primariamente na estrutura lógica de dependências, enquanto a viabilidade física e navegacional decorre da correta realização geométrica em 3D \cite{linden2014dungeons}, conforme ilustrado na Figura~\ref{fig:dualidade_logica_espaco}.
-
-\begin{figure}[htbp]
-  \centering
-  \caption{Dualidade conceitual entre o Grafo Lógico de Progressão (nível topológico de dependências) e a Realização Espacial Modular 3D (posicionamento geométrico no plano $y = 0$ com conectores de passagem).}
-  \label{fig:dualidade_logica_espaco}
-  \resizebox{0.96\linewidth}{!}{%
-  \begin{tikzpicture}[
-    >=Stealth,
-    font=\small,
-    boxLogico/.style={circle, draw=blue!80!black, fill=blue!10, thick, minimum size=1.25cm, align=center, font=\footnotesize},
-    boxMod/.style={rectangle, draw=black!80, fill=gray!15, thick, minimum width=2.35cm, minimum height=1.15cm, align=center, font=\footnotesize},
-    labelEst/.style={font=\bfseries\small, text=black!90}
-  ]
-    % Lado Esquerdo: Grafo Lógico (Missão)
-    \node[labelEst] at (2.5, 4.3) {Grafo Lógico de Progressão};
-    
-    \node[boxLogico, fill=green!25] (G1) at (0.5, 2.0) {Início\\($v_1$)};
-    \node[boxLogico] (G2) at (2.5, 0.7) {Sala A\\($v_2$)};
-    \node[boxLogico] (G3) at (2.5, 3.3) {Sala B\\($v_3$)};
-    \node[boxLogico, fill=red!25] (G4) at (4.5, 2.0) {Objetivo\\($v_4$)};
-
-    \draw[->, thick, blue!80!black] (G1) -- (G2);
-    \draw[->, thick, blue!80!black] (G1) -- (G3);
-    \draw[->, thick, blue!80!black] (G2) -- (G4);
-    \draw[->, thick, blue!80!black] (G3) -- (G4);
-
-    % Seta de Mapeamento Central (com folga horizontal)
-    \draw[->, line width=1.5pt, double, double distance=2pt, blue!70!black] (6.15, 2.0) -- 
-      node[above=3pt, font=\footnotesize\bfseries, align=center] {Mapeamento\\1 grafo $\to$ $N$ \textit{layouts}} 
-      node[below=4pt, font=\scriptsize, align=center, text=black!80] {Instanciação\\Modular 3D} (9.15, 2.0);
-
-    % Lado Direito: Espaço Físico Modular (Geometria 3D no plano y = 0)
-    \node[labelEst] at (12.40, 4.3) {Realização Espacial Modular 3D};
-    
-    \node[boxMod, fill=green!20] (M1) at (10.65, 0.7) {Módulo $v_1$\\$(x_1, 0, z_1)$};
-    \node[boxMod] (M2) at (14.15, 0.7) {Módulo $v_2$\\$(x_2, 0, z_2)$};
-    \node[boxMod] (M3) at (10.65, 3.3) {Módulo $v_3$\\$(x_3, 0, z_3)$};
-    \node[boxMod, fill=red!20] (M4) at (14.15, 3.3) {Módulo $v_4$\\$(x_4, 0, z_4)$};
-
-    % Conectores / Passagens Modulares
-    \draw[thick, double, double distance=2.5pt, black!70] (M1.east) -- node[above=1pt, font=\tiny, fill=white, inner sep=1pt, text=black!70] {conector} (M2.west);
-    \draw[thick, double, double distance=2.5pt, black!70] (M1.north) -- (M3.south);
-    \draw[thick, double, double distance=2.5pt, black!70] (M3.east) -- node[above=1pt, font=\tiny, fill=white, inner sep=1pt, text=black!70] {conector} (M4.west);
-    \draw[thick, double, double distance=2.5pt, black!70] (M2.north) -- (M4.south);
-  \end{tikzpicture}%
-  }
-  \vspace{0.1cm}
-  \begin{flushleft}
-    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
-  \end{flushleft}
-\end{figure}
+As duas estruturas são conceitualmente independentes: uma missão estritamente linear pode distribuir-se sobre um espaço físico em anel ou em estrela (\textit{hub-and-spoke}), enquanto uma missão ramificada com alas opcionais e pré-requisitos paralelos pode acomodar-se em diferentes configurações geométricas no plano \cite{dormans2010}. Assim, a coerência da progressão reside na estrutura lógica de dependências, ao passo que a viabilidade física decorre da instanciação geométrica em 3D \cite{linden2014dungeons}. Essa dualidade é concretizada em três níveis de abstração --- grafo de progressão, planta ortogonal 2D e volume isométrico 3D --- sobre a fase exemplo \texttt{dungeon\_sample\_01}, ilustrada adiante na Figura~\ref{fig:exemplo_unificado_dungeon} (Seção~\ref{sec:logica_vs_espacial}).
 
 % ---------------------------------------------------------------------------
 \section{Geração Procedural de Conteúdo}
@@ -205,7 +154,147 @@ Contrasta-se, assim, a causalidade lógica da circulação física: enquanto $G_
 \subsection{Estrutura Lógica versus Representação Espacial}
 \label{sec:logica_vs_espacial}
 
-Um grafo de progressão especifica apenas conectividade e precedência, não contendo coordenadas métricas $(x, y, z)$, larguras ou geometria de paredes --- razão pela qual admite infinitas realizações espaciais válidas \cite{dormans2010}. Todavia, nem todo grafo abstrato é realizável diretamente em um único pavimento ortogonal: se o grau de um vértice exceder os conectores físicos do módulo arquitetônico ou se a topologia for não planar no plano bidimensional, a instanciação requer restrição prévia de grau e planaridade ou expansão por nós intermediários, conforme formalizado por \textcite{linden2013designing}.
+Um grafo de progressão especifica apenas conectividade e precedência, não contendo coordenadas métricas $(x, y, z)$, larguras ou geometria de paredes --- razão pela qual admite múltiplas realizações espaciais válidas \cite{dormans2010}. A Figura~\ref{fig:exemplo_unificado_dungeon} ilustra essa correspondência sobre um mesmo exemplo unificado (\texttt{dungeon\_sample\_01}): em~(a), o grafo lógico organiza cinco salas e uma condição causal ($c_1$); em~(b), a planta ortogonal 2D aloca cada sala e corredor em células discretas sem colisões; e em~(c), a projeção isométrica tridimensional evidencia os volumes arquitetônicos e passagens correspondentes. Nem todo grafo abstrato é realizável diretamente em um único pavimento ortogonal: se o grau de um vértice exceder os conectores físicos do módulo ou se houver cruzamento não planar em grafos gerais, a instanciação requer restrição prévia de grau e topologia compatível com o plano \cite{linden2013designing}.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Representação unificada da fase exemplo \texttt{dungeon\_sample\_01} em três níveis de abstração: (a) grafo lógico de progressão $G$; (b) planta ortogonal 2D no plano $XZ$ sobre grade modular ($u_{\text{grid}} = 4\text{ m}$); e (c) vista isométrica tridimensional esquemática (ilustrativo).}
+  \label{fig:exemplo_unificado_dungeon}
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    panelBox/.style={rectangle, draw=ifnmgcinza!60, fill=gray!3, rounded corners=4pt, thick},
+    ptitle/.style={font=\scriptsize\bfseries, anchor=north west},
+    gnode/.style={circle, draw=blue!80!black, fill=blue!10, thick, minimum size=0.82cm, inner sep=1pt, font=\tiny\bfseries, align=center}
+  ]
+    % === PANEL (a): PROGRESSION GRAPH ===
+    \draw[panelBox] (0, 0) rectangle (5.75, 5.7);
+    \node[ptitle] at (0.14, 5.56) {(a) Grafo de Progressão ($G$)};
+    \node[gnode, draw=ifnmgverde, fill=ifnmgverde!18] (GS) at (1.15, 1.58) {\texttt{r\_start}};
+    \node[gnode] (GH) at (2.88, 2.88) {\texttt{r\_hub}};
+    \node[gnode, draw=cyan!70!black, fill=cyan!12] (GT) at (1.15, 4.18) {\texttt{r\_trial}};
+    \node[gnode, draw=orange!80!black, fill=orange!12, dashed] (GA) at (4.55, 1.58) {\texttt{r\_alcove}};
+    \node[gnode, draw=red!75!black, fill=red!14] (GG) at (4.55, 4.18) {\texttt{r\_goal}};
+
+    \draw[<->, thick, blue!75!black] (GS) -- (GH);
+    \draw[<->, thick, blue!75!black] (GH) -- (GT);
+    \draw[<->, thick, dashed, orange!80!black] (GH) -- (GA);
+    \draw[<->, very thick, red!75!black] (GH) -- node[above left=-2pt, font=\tiny\bfseries, text=red!75!black, fill=white, inner sep=1pt] {req: $c_1$} (GG);
+    \node[draw=cyan!70!black, fill=white, rounded corners=2pt, font=\tiny\bfseries, text=cyan!70!black, inner sep=1.5pt, above=2pt of GT] {provê $c_1$};
+    \node[font=\tiny, text=orange!80!black, below=1pt of GA] {\texttt{optional}};
+    \node[font=\tiny, text=black!75, align=center] at (2.88, 0.34) {5 nós, 4 arestas ($|E|=|V|-1$)};
+
+    % === PANEL (b): 2D ORTHOGONAL PLAN ===
+    \draw[panelBox] (6.05, 0) rectangle (11.80, 5.7);
+    \node[ptitle] at (6.19, 5.56) {(b) Planta 2D Ortogonal ($XZ$)};
+    \begin{scope}[shift={(6.85, 0.85)}]
+      % 4x4 grid, cell = 1.02cm -> 4.08 x 4.08
+      \foreach \gx in {0, 1.02, 2.04, 3.06, 4.08} { \draw[gray!35, thin] (\gx, 0) -- (\gx, 4.08); }
+      \foreach \gz in {0, 1.02, 2.04, 3.06, 4.08} { \draw[gray!35, thin] (0, \gz) -- (4.08, \gz); }
+      % r_start (2,0)
+      \fill[ifnmgverde!16] (2.04, 0) rectangle (3.06, 1.02);
+      \draw[ifnmgverde, very thick] (2.04, 0) rectangle (3.06, 1.02);
+      \node[font=\tiny\bfseries, text=ifnmgverde] at (2.55, 0.51) {\texttt{r\_start}};
+      % r_hub (2,1)
+      \fill[blue!14] (2.04, 1.02) rectangle (3.06, 2.04);
+      \draw[blue!80!black, very thick] (2.04, 1.02) rectangle (3.06, 2.04);
+      \node[font=\tiny\bfseries, text=blue!80!black] at (2.55, 1.53) {\texttt{r\_hub}};
+      % corr straight (1,1) -> r_trial (0,1)
+      \fill[teal!14] (1.02, 1.02) rectangle (2.04, 2.04);
+      \draw[teal!80!black, dashed, thick] (1.02, 1.02) rectangle (2.04, 2.04);
+      \fill[teal!28] (1.02, 1.33) rectangle (2.04, 1.73);
+      \fill[cyan!14] (0, 1.02) rectangle (1.02, 2.04);
+      \draw[cyan!70!black, very thick] (0, 1.02) rectangle (1.02, 2.04);
+      \node[font=\tiny\bfseries, text=cyan!70!black, align=center] at (0.51, 1.53) {\texttt{r\_trial}\\[-1pt]\scalebox{0.85}{$+c_1$}};
+      % corr L (3,1) -> r_alcove (3,2)
+      \fill[teal!14] (3.06, 1.02) rectangle (4.08, 2.04);
+      \draw[teal!80!black, dashed, thick] (3.06, 1.02) rectangle (4.08, 2.04);
+      \fill[teal!28] (3.06, 1.33) -- (3.77, 1.33) -- (3.77, 2.04) -- (3.37, 2.04) -- (3.37, 1.73) -- (3.06, 1.73) -- cycle;
+      \fill[orange!14] (3.06, 2.04) rectangle (4.08, 3.06);
+      \draw[orange!80!black, dashed, very thick] (3.06, 2.04) rectangle (4.08, 3.06);
+      \node[font=\tiny\bfseries, text=orange!80!black] at (3.57, 2.55) {\texttt{r\_alc.}};
+      % corr straight (2,2) -> r_goal (2,3)
+      \fill[teal!14] (2.04, 2.04) rectangle (3.06, 3.06);
+      \draw[teal!80!black, dashed, thick] (2.04, 2.04) rectangle (3.06, 3.06);
+      \fill[teal!28] (2.35, 2.04) rectangle (2.75, 3.06);
+      \fill[red!14] (2.04, 3.06) rectangle (3.06, 4.08);
+      \draw[red!75!black, very thick] (2.04, 3.06) rectangle (3.06, 4.08);
+      \node[font=\tiny\bfseries, text=red!75!black, align=center] at (2.55, 3.57) {\texttt{r\_goal}\\[-1pt]\scalebox{0.85}{req $c_1$}};
+      % Connectors
+      \foreach \px/\py in {2.55/1.02, 2.04/1.53, 1.02/1.53, 3.06/1.53, 3.57/2.04, 2.55/2.04, 2.55/3.06} {
+        \fill[orange!90!black] (\px, \py) circle (1.9pt);
+      }
+    \end{scope}
+    \node[font=\tiny, text=black!75] at (8.92, 0.42) {Grade $4\times 4$ ($u_{\text{grid}}=4\text{ m}$), zero colisões};
+
+    % === PANEL (c): SCHEMATIC 3D ISOMETRIC VIEW ===
+    \draw[panelBox] (12.10, 0) rectangle (18.00, 5.7);
+    \node[ptitle] at (12.24, 5.56) {(c) Vista Isométrica 3D (Ilustrativo)};
+    \begin{scope}[shift={(14.90, 3.35)}, x={(0.82cm,-0.28cm)}, y={(0cm,0.85cm)}, z={(-0.72cm,-0.32cm)}]
+      % r_goal at gx=1.44..2.16, gz=0..0.72
+      \fill[red!18] (1.44,0,0) -- (2.16,0,0) -- (2.16,0.52,0) -- (1.44,0.52,0) -- cycle;
+      \fill[red!24] (2.16,0,0) -- (2.16,0,0.72) -- (2.16,0.52,0.72) -- (2.16,0.52,0) -- cycle;
+      \fill[red!14] (1.44,0.52,0) -- (2.16,0.52,0) -- (2.16,0.52,0.72) -- (1.44,0.52,0.72) -- cycle;
+      \draw[red!75!black, thick] (1.44,0.52,0) -- (2.16,0.52,0) -- (2.16,0.52,0.72) -- (1.44,0.52,0.72) -- cycle;
+      \draw[red!75!black] (1.44,0,0) -- (1.44,0.52,0) (2.16,0,0) -- (2.16,0.52,0) (2.16,0,0.72) -- (2.16,0.52,0.72) (2.16,0,0) -- (2.16,0,0.72);
+      % corr_n
+      \fill[teal!22] (1.62,0.34,0.72) -- (1.98,0.34,0.72) -- (1.98,0.34,1.44) -- (1.62,0.34,1.44) -- cycle;
+      \fill[teal!32] (1.98,0,0.72) -- (1.98,0,1.44) -- (1.98,0.34,1.44) -- (1.98,0.34,0.72) -- cycle;
+      \draw[teal!75!black] (1.62,0.34,0.72) -- (1.98,0.34,0.72) -- (1.98,0.34,1.44) -- (1.62,0.34,1.44) -- cycle;
+      % r_alcove
+      \fill[orange!18] (2.16,0,0.72) -- (2.88,0,0.72) -- (2.88,0.52,0.72) -- (2.16,0.52,0.72) -- cycle;
+      \fill[orange!25] (2.88,0,0.72) -- (2.88,0,1.44) -- (2.88,0.52,1.44) -- (2.88,0.52,0.72) -- cycle;
+      \fill[orange!14] (2.16,0.52,0.72) -- (2.88,0.52,0.72) -- (2.88,0.52,1.44) -- (2.16,0.52,1.44) -- cycle;
+      \draw[orange!80!black, dashed, thick] (2.16,0.52,0.72) -- (2.88,0.52,0.72) -- (2.88,0.52,1.44) -- (2.16,0.52,1.44) -- cycle;
+      \draw[orange!80!black] (2.88,0,0.72) -- (2.88,0.52,0.72) (2.88,0,1.44) -- (2.88,0.52,1.44) (2.88,0,0.72) -- (2.88,0,1.44);
+      % r_trial
+      \fill[cyan!20] (0,0,1.44) -- (0.72,0,1.44) -- (0.72,0.52,1.44) -- (0,0.52,1.44) -- cycle;
+      \fill[cyan!28] (0,0,1.44) -- (0,0,2.16) -- (0,0.52,2.16) -- (0,0.52,1.44) -- cycle;
+      \fill[cyan!16] (0,0.52,1.44) -- (0.72,0.52,1.44) -- (0.72,0.52,2.16) -- (0,0.52,2.16) -- cycle;
+      \fill[cyan!24] (0,0,2.16) -- (0.72,0,2.16) -- (0.72,0.52,2.16) -- (0,0.52,2.16) -- cycle;
+      \draw[cyan!70!black, thick] (0,0.52,1.44) -- (0.72,0.52,1.44) -- (0.72,0.52,2.16) -- (0,0.52,2.16) -- cycle;
+      \draw[cyan!70!black] (0,0,1.44) -- (0,0,2.16) -- (0.72,0,2.16) (0,0,2.16) -- (0,0.52,2.16) (0.72,0,2.16) -- (0.72,0.52,2.16);
+      % corr_w
+      \fill[teal!22] (0.72,0.34,1.62) -- (1.44,0.34,1.62) -- (1.44,0.34,1.98) -- (0.72,0.34,1.98) -- cycle;
+      \fill[teal!32] (0.72,0,1.98) -- (1.44,0,1.98) -- (1.44,0.34,1.98) -- (0.72,0.34,1.98) -- cycle;
+      \draw[teal!75!black] (0.72,0.34,1.62) -- (1.44,0.34,1.62) -- (1.44,0.34,1.98) -- (0.72,0.34,1.98) -- cycle;
+      % r_hub
+      \fill[blue!16] (1.44,0.58,1.44) -- (2.16,0.58,1.44) -- (2.16,0.58,2.16) -- (1.44,0.58,2.16) -- cycle;
+      \fill[blue!26] (2.16,0,1.44) -- (2.16,0,2.16) -- (2.16,0.58,2.16) -- (2.16,0.58,1.44) -- cycle;
+      \fill[blue!22] (1.44,0,2.16) -- (2.16,0,2.16) -- (2.16,0.58,2.16) -- (1.44,0.58,2.16) -- cycle;
+      \draw[blue!80!black, thick] (1.44,0.58,1.44) -- (2.16,0.58,1.44) -- (2.16,0.58,2.16) -- (1.44,0.58,2.16) -- cycle;
+      \draw[blue!80!black] (2.16,0,1.44) -- (2.16,0,2.16) -- (2.16,0.58,2.16) (1.44,0,2.16) -- (2.16,0,2.16);
+      % corr_l
+      \fill[teal!22] (2.16,0.34,1.62) -- (2.70,0.34,1.62) -- (2.70,0.34,1.44) -- (2.34,0.34,1.44) -- (2.34,0.34,1.98) -- (2.16,0.34,1.98) -- cycle;
+      \draw[teal!75!black] (2.16,0.34,1.62) -- (2.70,0.34,1.62) -- (2.70,0.34,1.44) -- (2.34,0.34,1.44) -- (2.34,0.34,1.98) -- (2.16,0.34,1.98) -- cycle;
+      % r_start
+      \fill[ifnmgverde!18] (1.44,0.52,2.16) -- (2.16,0.52,2.16) -- (2.16,0.52,2.88) -- (1.44,0.52,2.88) -- cycle;
+      \fill[ifnmgverde!28] (2.16,0,2.16) -- (2.16,0,2.88) -- (2.16,0.52,2.88) -- (2.16,0.52,2.16) -- cycle;
+      \fill[ifnmgverde!22] (1.44,0,2.88) -- (2.16,0,2.88) -- (2.16,0.52,2.88) -- (1.44,0.52,2.88) -- cycle;
+      \draw[ifnmgverde, very thick] (1.44,0.52,2.16) -- (2.16,0.52,2.16) -- (2.16,0.52,2.88) -- (1.44,0.52,2.88) -- cycle;
+      \draw[ifnmgverde, thick] (1.44,0,2.88) -- (2.16,0,2.88) -- (2.16,0,2.16) (1.44,0,2.88) -- (1.44,0.52,2.88) (2.16,0,2.88) -- (2.16,0.52,2.88);
+      % Leader coordinates
+      \coordinate (LG) at (1.80, 0.52, 0.36);
+      \coordinate (LA) at (2.72, 0.52, 1.08);
+      \coordinate (LT) at (0.36, 0.52, 1.80);
+      \coordinate (LH) at (1.48, 0.48, 1.80);
+      \coordinate (LS) at (1.80, 0.00, 2.88);
+    \end{scope}
+    % Clean non-overlapping labels in 2D box coordinates
+    \draw[<-, thin, red!75!black] (LG) -- ++(0.05, 0.85) node[above, font=\tiny\bfseries, text=red!75!black] {\texttt{r\_goal}};
+    \draw[<-, thin, orange!80!black] (LA) -- ++(0.55, 0.36) node[right, font=\tiny\bfseries, text=orange!80!black] {\texttt{r\_alcove}};
+    \draw[<-, thin, cyan!70!black] (LT) -- ++(-0.35, 0.80) node[above, font=\tiny\bfseries, text=cyan!70!black] {\texttt{r\_trial}};
+    \draw[<-, thin, blue!80!black] (LH) -- ++(-0.68, -0.78) node[left, font=\tiny\bfseries, text=blue!80!black] {\texttt{r\_hub}};
+    \draw[<-, thin, ifnmgverde] (LS) -- ++(0.35, -0.42) node[right, font=\tiny\bfseries, text=ifnmgverde] {\texttt{r\_start}};
+    \node[font=\tiny, text=black!75] at (15.05, 0.34) {Volumes modulares no pavimento $y = 0$};
+  \end{tikzpicture}%
+  }
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{figure}
 
 % ---------------------------------------------------------------------------
 \section{Representação de \textit{Layouts} Espaciais 3D}
@@ -297,7 +386,7 @@ A formalização matemática da geração restrita apoia-se em Problemas de Sati
 No planejamento de fases, distinguem-se duas classes de restrições \cite{tanagra, xu2025constraint}:
 \begin{itemize}
     \item \textbf{Restrições rígidas (\textit{hard constraints}):} invariantes invioláveis cuja violação torna o nível inválido, como não sobreposição sólida, contenção perimetral, conectividade topológica e ausência de contradições no grafo de progressão \cite{dormans2010, linden2014dungeons, sun2024roomplanner, xu2025constraint};
-    \item \textbf{Restrições flexíveis (\textit{soft constraints}):} preferências de qualidade e balanceamento otimizadas sem critério binário de rejeição, frequentemente formuladas em funções de custo ponderadas por analogia ao Problema de \textit{Layout} de Instalações (FLP) \cite{xu2025constraint, xu2025databasedrivenframework3dlevel}.
+    \item \textbf{Restrições flexíveis (\textit{soft constraints}):} preferências de qualidade e balanceamento otimizadas sem critério binário de rejeição, frequentemente formuladas em funções de custo ponderadas por analogia ao Problema de \textit{Layout} de Instalações (\textit{Facility Layout Problem} --- FLP) \cite{xu2025constraint, xu2025databasedrivenframework3dlevel}.
 \end{itemize}
 
 \subsection{Validação e Reparo de Conteúdo Gerado}
@@ -310,7 +399,7 @@ Para assegurar conformidade com restrições rígidas diante de geradores probab
 \label{sec:validade_navegabilidade_solvabilidade}
 % ---------------------------------------------------------------------------
 
-A correção funcional de uma fase 3D decompõe-se em quatro dimensões não equivalentes: validade lógica, validade geométrica, navegabilidade física e solvabilidade plena \cite{dormans2010, linden2014dungeons, xu2025constraint}.
+A correção estrutural de uma fase 3D decompõe-se em quatro dimensões não equivalentes: validade lógica, validade geométrica, navegabilidade física e solvabilidade estrutural \cite{dormans2010, linden2014dungeons, xu2025constraint}.
 
 \subsection{Validade Lógica e Estrutural}
 \label{sec:validade_logica}
@@ -336,10 +425,10 @@ O \textit{pathfinding} computa uma rota contínua entre $\mathbf{p}_{\text{start
 \end{equation}
 em que $g(n)$ é o custo acumulado desde a origem e $h(n)$ é a estimativa heurística até o destino. Quando $h(n)$ é admissível ($h(n) \le h^*(n)$, como a distância euclidiana), o $A^*$ garante encontrar uma rota ótima caso exista caminho transponível \cite{hart1968formal}, atestando operacionalmente a conectividade física da fase \cite{xu2025databasedrivenframework3dlevel}.
 
-\subsection{Solvabilidade de uma Fase}
+\subsection{Solvabilidade Estrutural de uma Fase}
 \label{sec:solvabilidade}
 
-A solvabilidade (\textit{solvability} ou completabilidade) é o critério global que garante existir ao menos uma trajetória realizável no espaço de estados lógicos e no espaço métrico 3D conectando o início ao objetivo sem violar restrições físicas ou mecânicas \cite{dormans2010, linden2014dungeons, summerville2018procedural}. A separação conceitual entre validade geométrica, navegabilidade e solvabilidade é indispensável porque nenhuma delas implica isoladamente as demais: (1) um cenário sem colisões pode apresentar desnível ou estreitamento intransponível na \textit{NavMesh}; (2) uma \textit{NavMesh} conectada pode abrigar um impasse lógico no grafo de progressão; e (3) um grafo logicamente válido pode ser bloqueado por obstrução física durante a instanciação 3D \cite{linden2014dungeons, xu2025databasedrivenframework3dlevel}. A Figura~\ref{fig:triplice_dissociacao} sintetiza essa tríplice dissociação.
+A solvabilidade estrutural (\textit{solvability} ou completabilidade) é o critério global que garante existir ao menos uma trajetória realizável no espaço lógico de dependências e no espaço métrico 3D conectando o início ao objetivo sem violar restrições lógicas ou físicas \cite{dormans2010, linden2014dungeons, summerville2018procedural}. Ressalta-se que essa solvabilidade estrutural constitui um \textbf{pré-requisito necessário à jogabilidade}, distinto da jogabilidade experiencial plena (que envolve mecânicas dinâmicas, combate, balanceamento e avaliação com jogadores humanos). A separação conceitual entre validade geométrica, navegabilidade e solvabilidade estrutural é indispensável porque nenhuma delas implica isoladamente as demais: (1) um cenário sem colisões pode apresentar desnível ou estreitamento intransponível na \textit{NavMesh}; (2) uma \textit{NavMesh} conectada pode abrigar uma contradição ou impasse lógico na progressão; e (3) um grafo logicamente válido pode ser bloqueado por obstrução física durante a instanciação 3D \cite{linden2014dungeons, xu2025databasedrivenframework3dlevel}. A Figura~\ref{fig:triplice_dissociacao} sintetiza essa tríplice dissociação.
 
 \begin{figure}[htbp]
   \centering
@@ -398,7 +487,7 @@ A solvabilidade (\textit{solvability} ou completabilidade) é o critério global
       \end{minipage}%
     };
 
-    \node[draw=blue!80!black, fill=blue!10, rounded corners=4pt, font=\small\bfseries, thick, text width=15.0cm, minimum width=15.5cm, align=center, inner sep=6pt, below=12pt of C2] (Banner) {Solvabilidade Plena: Validade Lógica ($G_{\text{dep}}$ é DAG e espaço $S$ sem \textit{softlocks})\\$\land\;$ Validade Geométrica ($V_{\text{overlap}}=0$) $\;\land\;$ Navegabilidade ($A^*$ na \textit{NavMesh})};
+    \node[draw=blue!80!black, fill=blue!10, rounded corners=4pt, font=\small\bfseries, thick, text width=15.6cm, minimum width=15.8cm, align=center, inner sep=6pt, below=12pt of C2] (Banner) {Solvabilidade Estrutural (pré-requisito necessário à \mbox{jogabilidade}):\\Validade Lógica ($G_{\text{dep}}$ é DAG e progressão sem impasses) $\land$ Validade Geométrica ($V_{\text{overlap}}=0$) $\land$ Navegabilidade ($A^*$ na \textit{NavMesh})};
   \end{tikzpicture}%
   }
   \vspace{0.1cm}

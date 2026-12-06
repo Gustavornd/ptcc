@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  1 DEC 2026 17:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  5 DEC 2026 17:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1772,125 +1772,144 @@ Package babel Info: Importing basic data for english
 )
 [4
 
-] (./main.lof [5
-
-]) [6] (./main.lot) [7
-
-] (./main.alg) [8
-
-
-] (./main.lol)
-[9
-
-
-] [10
-
-
-] [11] (./main.toc [12
-
-] [13]) [14] (./introducao.tex [15
-
-
-] [16]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 3
-6.
-
-(/usr/share/texmf/tex/latex/lm/t1lmtt.fd
+] (./main.lof
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
+.
+ (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [17] [18{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}]
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 7
-1.
+ [5
+
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}] [6]) [7] (./main.lot) [8
+
+] (./main.alg) [9
+
+
+]
+(./main.lol) [10
+
+
+] [11
+
+
+] [12] (./main.toc [13
+
+] [14]) [15] (./introducao.tex
+<figuras/fig_intro_contextualizacao.png, id=468, 643.9257pt x 265.4718pt>
+File: figuras/fig_intro_contextualizacao.png Graphic file (type png)
+<use figuras/fig_intro_contextualizacao.png>
+Package pdftex.def Info: figuras/fig_intro_contextualizacao.png  used on input 
+line 21.
+(pdftex.def)             Requested size: 455.0pt x 187.58702pt.
+
+[16
+
+
+] [17 <./figuras/fig_intro_contextualizacao.png (PNG copy)>]
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 102.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 102.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 102.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.95> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 102.
+ [18] [19]
+[20] [21]
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 2
+16.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-)
-[19]) (./fundamentacao.tex [20] [21
+))
+(./fundamentacao.tex [22] [23
 
-]
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.95> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 32.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 32.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 32.
+] [24] [25] [26] [27] [28] [29]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 292.
+ [30] [31]
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 74.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 364.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 74.
- [22] [23] [24] [25] [26] [27] [28]
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 275.
-
-[29] [30] [31] [32]) (./trabalhos_relacionados.tex [33] [34
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 364.
+ [32]
+[33] [34]) (./trabalhos_relacionados.tex [35] [36
 
 ]
-<figuras/fig_conversao_linden.png, id=1069, 1855.93375pt x 990.70125pt>
+<figuras/fig_conversao_linden.png, id=1175, 1855.93375pt x 990.70125pt>
 File: figuras/fig_conversao_linden.png Graphic file (type png)
 <use figuras/fig_conversao_linden.png>
 Package pdftex.def Info: figuras/fig_conversao_linden.png  used on input line 4
 2.
 (pdftex.def)             Requested size: 418.59917pt x 223.44237pt.
- [35]
-<figuras/fig_iniciativa_tanagra.png, id=1093, 1004.75375pt x 632.3625pt>
+ [37]
+<figuras/fig_iniciativa_tanagra.png, id=1199, 1004.75375pt x 632.3625pt>
 File: figuras/fig_iniciativa_tanagra.png Graphic file (type png)
 <use figuras/fig_iniciativa_tanagra.png>
 Package pdftex.def Info: figuras/fig_iniciativa_tanagra.png  used on input line
  64.
 (pdftex.def)             Requested size: 364.00139pt x 229.08803pt.
- [36 <./figuras/fig_conversao_linden.png (PNG copy)>] [37 <./figuras/fig_inicia
+ [38 <./figuras/fig_conversao_linden.png (PNG copy)>] [39 <./figuras/fig_inicia
 tiva_tanagra.png (PNG copy)>]
-<figuras/fig_word2world.png, id=1126, 512.1534pt x 160.6803pt>
+<figuras/fig_word2world.png, id=1231, 578.16pt x 495.0495pt>
 File: figuras/fig_word2world.png Graphic file (type png)
 <use figuras/fig_word2world.png>
 Package pdftex.def Info: figuras/fig_word2world.png  used on input line 90.
-(pdftex.def)             Requested size: 455.0pt x 142.75493pt.
- [38 <./figuras/fig_word2world.png (PNG copy)>] [39]
-<figuras/fig_cenas_3d_scenecraft_roomplanner.png, id=1158, 2023.56pt x 2130.961
-24pt>
+(pdftex.def)             Requested size: 455.0pt x 389.58914pt.
+ [40] [41 <./figuras/fig_word2world.png (PNG copy)>]
+<figuras/fig_cenas_3d_scenecraft_roomplanner.png, id=1262, 578.16pt x 565.6332p
+t>
 File: figuras/fig_cenas_3d_scenecraft_roomplanner.png Graphic file (type png)
 <use figuras/fig_cenas_3d_scenecraft_roomplanner.png>
 Package pdftex.def Info: figuras/fig_cenas_3d_scenecraft_roomplanner.png  used 
 on input line 121.
-(pdftex.def)             Requested size: 354.89944pt x 373.73671pt.
- [40 <./figuras/fig_cenas_3d_scenecraft_roomplanner.png (PNG copy)>]
-<figuras/fig_xu_verbrugge_multiandar.png, id=1184, 2686.035pt x 786.94pt>
+(pdftex.def)             Requested size: 382.19833pt x 373.91458pt.
+ [42] [43 <./figuras/fig_cenas_3d_scenecraft_roomplanner.png (PNG copy)>]
+<figuras/fig_xu_constraint_arena.png, id=1292, 678.8562pt x 231.0231pt>
+File: figuras/fig_xu_constraint_arena.png Graphic file (type png)
+<use figuras/fig_xu_constraint_arena.png>
+Package pdftex.def Info: figuras/fig_xu_constraint_arena.png  used on input lin
+e 143.
+(pdftex.def)             Requested size: 455.0pt x 154.84106pt.
+ [44 <./figuras/fig_xu_constraint_arena.png (PNG copy)>]
+<figuras/fig_xu_verbrugge_multiandar.png, id=1305, 2686.035pt x 786.94pt>
 File: figuras/fig_xu_verbrugge_multiandar.png Graphic file (type png)
 <use figuras/fig_xu_verbrugge_multiandar.png>
 Package pdftex.def Info: figuras/fig_xu_verbrugge_multiandar.png  used on input
- line 145.
+ line 156.
 (pdftex.def)             Requested size: 418.59917pt x 122.63486pt.
- [41] [42 <./figuras/fig_xu_verbrugge_multiandar.png (PNG copy)>]
-<figuras/fig_unrealllm_ue5.png, id=1217, 1517.67pt x 682.55pt>
+ [45 <./figuras/fig_xu_verbrugge_multiandar.png (PNG copy)>]
+<figuras/fig_unrealllm_ue5.png, id=1335, 1517.67pt x 682.55pt>
 File: figuras/fig_unrealllm_ue5.png Graphic file (type png)
 <use figuras/fig_unrealllm_ue5.png>
-Package pdftex.def Info: figuras/fig_unrealllm_ue5.png  used on input line 167.
+Package pdftex.def Info: figuras/fig_unrealllm_ue5.png  used on input line 178.
 
 (pdftex.def)             Requested size: 432.24861pt x 194.39337pt.
- [43 <./figuras/fig_unrealllm_ue5.png (PNG copy)>] [44] [45]) (./metodologia.te
-x [46] [47
+ [46 <./figuras/fig_unrealllm_ue5.png (PNG copy)>] [47] [48])
+(./metodologia.tex [49] [50] [51
 
-] [48] [49] [50]
+] [52]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 239.
+ [53] [54] [55]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 168.
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 177.
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <9> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 187.
- [51]
-[52] [53] [54] [55]
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 374.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 279.
  [56]
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 288.
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <9> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 298.
+ [57] [58] [59]
+[60] [61]
 Package hyperref Info: bookmark level for unknown tcolorbox defaults to 0 on in
-put line 396.
- [57] [58] [59] [60] [61] [62] [63] [64] [65] [66]
-[67] [68] [69] [70] [71] [72]) [73] [74
+put line 485.
+ [62] [63] [64] [65] [66] [67] [68] [69] [70] [71] [72] [73] [74]
+[75] [76] [77] [78] [79]) [80] [81
 
-] [75] [76] [77]
+] [82] [83] [84]
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
@@ -1916,13 +1935,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 47997 strings out of 476158
- 916905 string characters out of 5794843
- 2259975 words of memory out of 5000000
- 67985 multiletter control sequences out of 15000+600000
- 742998 words of font info for 741 fonts, out of 8000000 for 9000
+ 48309 strings out of 476158
+ 921951 string characters out of 5794843
+ 2235975 words of memory out of 5000000
+ 68274 multiletter control sequences out of 15000+600000
+ 743032 words of font info for 756 fonts, out of 8000000 for 9000
  16 hyphenation exceptions out of 8191
- 99i,15n,107p,2186b,4293s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,16n,107p,1964b,4293s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texli
@@ -1938,10 +1957,10 @@ ype1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/u
 tmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (78 pages, 4810034 bytes).
+Output written on main.pdf (85 pages, 10474557 bytes).
 PDF statistics:
- 2654 PDF objects out of 2984 (max. 8388607)
- 2294 compressed objects within 23 object streams
- 438 named destinations out of 1000 (max. 500000)
- 174321 words of extra memory for PDF output out of 184870 (max. 10000000)
+ 2776 PDF objects out of 2984 (max. 8388607)
+ 2419 compressed objects within 25 object streams
+ 445 named destinations out of 1000 (max. 500000)
+ 175915 words of extra memory for PDF output out of 184870 (max. 10000000)
 
