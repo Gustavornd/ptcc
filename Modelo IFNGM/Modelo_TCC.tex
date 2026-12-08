@@ -1,14 +1,12 @@
-% documento de exemplo modificado a partir do modelo original para teses e dissertações do 
-% Programa de Pós-Graduaçãoe em Ciência da Comptuação da UFMG - PPGCC-UFMG, onde as teses 
-% foram substituídas por TCCs
-\documentclass[tcc]{ppgccufmg} % utilizem TCC para a monografia final ou PROPOSAL para projeto de TCC
+% Projeto de Trabalho de Conclusão de Curso (TCC 1)
+% Bacharelado em Ciência da Computação — IFNMG Campus Montes Claros
+\documentclass[tcc,proposal,nomainmatter]{ppgccufmg}
 
-\usepackage[brazil]{babel}      % se o documento for em português, OU
-%\usepackage[latin1]{inputenc}
+\usepackage[english,brazil]{babel}
 \usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc} 
+\usepackage[T1]{fontenc}
 \usepackage{graphicx}
-\usepackage[a4paper,
+\usepackage[
   portuguese,
   bookmarks=true,
   bookmarksnumbered=true,
@@ -18,70 +16,150 @@
   urlcolor=blue,
   linkcolor=blue,
   filecolor=black,
-  ]{hyperref}
-\usepackage[square]{natbib}
+  pdftitle={Geração de Layouts de Fases 3D Assistida por Modelos de Linguagem de Grande Porte},
+  pdfauthor={Gustavo Rafael Nunes Durães}
+]{hyperref}
+\usepackage[square,sort]{natbib}
 
+\usepackage{placeins}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.misc, calc, fit, backgrounds, patterns, decorations.pathreplacing}
+
+% ---------------------------------------------------------------------------
+% CORES IFNMG E ESTILO DE LISTAGENS / QUADROS ALGORÍTMICOS
+% ---------------------------------------------------------------------------
+\definecolor{ifnmgverde}{RGB}{0,104,55}
+\definecolor{ifnmgcinza}{RGB}{88,88,90}
+\definecolor{codebg}{RGB}{248,249,250}
+\definecolor{codeframe}{RGB}{200,206,214}
+\definecolor{jsonkey}{RGB}{20,75,140}
+\definecolor{jsonstr}{RGB}{150,55,20}
+\definecolor{jsonnum}{RGB}{0,104,55}
+
+\lstdefinelanguage{JSON}{
+  basicstyle=\ttfamily\fontsize{6.8}{8}\selectfont,
+  numbers=left,
+  numberstyle=\tiny\color{ifnmgcinza},
+  stepnumber=1,
+  numbersep=6pt,
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  framesep=4pt,
+  rulecolor=\color{codeframe},
+  backgroundcolor=\color{codebg},
+  xleftmargin=2.0em,
+  framexleftmargin=1.6em,
+  captionpos=t,
+  belowcaptionskip=5pt,
+  tabsize=2,
+  literate=
+    {á}{{\'a}}{1} {à}{{\`a}}{1} {ã}{{\~a}}{1} {â}{{\^a}}{1}
+    {é}{{\'e}}{1} {ê}{{\^e}}{1} {í}{{\'i}}{1}
+    {ó}{{\'o}}{1} {õ}{{\~o}}{1} {ô}{{\^o}}{1}
+    {ú}{{\'u}}{1} {ç}{{\c{c}}}{1}
+    {Á}{{\'A}}{1} {Ã}{{\~A}}{1} {É}{{\'E}}{1}
+    {Í}{{\'I}}{1} {Ó}{{\'O}}{1} {Ú}{{\'U}}{1} {Ç}{{\c{C}}}{1},
+  string=[s]{"}{"},
+  stringstyle=\color{jsonstr},
+  morekeywords={true,false,null},
+  keywordstyle=\color{jsonkey}\bfseries
+}
+
+\renewcommand{\lstlistingname}{Listagem}
+\renewcommand{\lstlistlistingname}{Lista de Listagens}
+
+\newtcolorbox[auto counter, number within=chapter, list inside=alg]{algbox}[3][]{
+  enhanced,
+  float=htbp,
+  breakable=false,
+  before upper=\SingleSpacing*,
+  colback=codebg,
+  colframe=ifnmgcinza!85!black,
+  colbacktitle=ifnmgcinza!12!white,
+  coltitle=black,
+  fonttitle=\small\bfseries,
+  title={Algoritmo~\thetcbcounter\ -- #2},
+  list entry={\protect\numberline{\thetcbcounter}#2},
+  label={#3},
+  boxrule=0.7pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=10pt,
+  after skip=10pt,
+  #1
+}
 
 \begin{document}
 
-% O comando a seguir, \ppgccufmg, provê todas as informações relevantes para a
-% classe ppgccufmg. Por favor, consulte a documentação para a descrição de
-% cada chave.
-
-% Um exemplo para documentos em português é apresentado a seguir:
 \ppgccufmg{
-  title={Protocolo para Verificação de Erros\\em Redes Totalmente Confiáveis},
-  authorrev={da Camara Neto, Vilar Fiuza},
-  cutter={D1234p},   % dados que futuramente serão utilizados pela biblioteca
-  cdu={519.6*82.10}, % dados que futuramente serão utilizados pela biblioteca
+  title={Geração de \textit{Layouts} de Fases 3D Assistida por Modelos de Linguagem de Grande Porte},
+  authorrev={Durães, Gustavo Rafael Nunes},
+%  cutter={D1234p},
+%  cdu={519.6*82.10},
   university={Instituto Federal do Norte de Minas Gerais},
   campus={Montes Claros},
-  coursetype = {Bacharelado},
+  coursetype={Bacharelado},
   course={Ciência da Computação},
   address={Montes Claros},
-  date={2016-03},
-  keywords={Visão Computacional, Redes, Sabotagens},
-  advisor={Adamastor Pompeu Setúbal},
+  date={2026-12},
+  keywords={Geração Procedural de Conteúdo, Modelos de Linguagem de Grande Porte, Godot Engine, Grafo de Progressão, Validação de Restrições},
+  advisor={Wagner Ferreira de Barros},
 %  approval={img/approvalsheet.eps},
-  abstract={Resumo}{resumo},
+  abstract=[brazil]{Resumo}{resumo},
   abstract=[english]{Abstract}{abstract},
-  dedication={dedicatoria},
-  ack={agradecimentos},
-  epigraphtext={A verdade é o contrário da mentira, \\
-    e a mentira é o oposto da verdade.}{Autor desconhecido},
+%  dedication={dedicatoria},
+%  ack={agradecimentos},
+%  epigraphtext={A verdade é o contrário da mentira, \\
+%    e a mentira é o oposto da verdade.}{Autor desconhecido},
 }
 
-% caso tenha a necessidade de incluir algumas configurações adicionais...
+% Listas adicionais em \frontmatter (opção nomainmatter)
+\cleardoublepage
+\tcblistof[\chapter]{alg}{Lista de Algoritmos}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\lstlistlistingname}
+\lstlistoflistings
+
+\input{siglas}
+
+\mainmatter
+
 \input{configuracoes}
 
-% Inclua cada capítulo em um arquivo separado para melhorar a organização
 \input{Introducao}
-% \input{TrabalhosRelacionados}
-\input{Desenvolvimento}
+\input{Fundamentacao}
+\input{TrabalhosRelacionados}
+\input{Metodologia}
+\input{Cronograma}
+% \input{Desenvolvimento}
 % \input{Resultados}
 % \input{Conclusoes}
 
-% Aqui vem a parte da bibliografia: use o comando \ppgccbibliography indicando
-% apenas o nome do arquivo .bib (sem a extensão).
 \ppgccbibliography{bibfile}
 
+% \begin{appendices}
+% \input{ApendiceA}
+% \input{ApendiceB}
+% \end{appendices}
 
-% Este comando encapsula o conjunto de apêndices. A sua função é fazer com que
-% a numeração dos apêndices seja feita com letras maiúsculas (A, B, C, etc.) e
-% a palavra "Apêndice" anteceda as entradas no Sumário.
-\begin{appendices}
-\input{ApendiceA}
-\input{ApendiceB}
-\end{appendices} % Fim dos apêndices (usar apenas depois do último apêndice)
-
-
-% Este comando encapsula o conjunto de anexos. A sua função é fazer com que a
-% numeração dos anexos seja feita com letras maiúsculas (A, B, C, etc.) e a
-% palavra "Anexo" anteceda as entradas no Sumário.
-\begin{attachments}
-\input{AnexoA}
-\input{AnexoB}
-\end{attachments} % Fim dos anexos (usar apenas depois do último anexo)
-
+% \begin{attachments}
+% \input{AnexoA}
+% \input{AnexoB}
+% \end{attachments}
 
 \end{document}

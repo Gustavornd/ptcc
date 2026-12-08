@@ -1,35 +1,234 @@
-﻿\chapter{Introdução}
+% ---------------------------------------------------------------------------
+\chapter{Introdução}
+\label{sec:introducao}
+% ---------------------------------------------------------------------------
 
-Segundo \cite{horn86robot}, todo triângulo equilátero tem os lados iguais. Já
-segundo \cite{shashua97photometric}, todo quadrado também tem.
+% ---------------------------------------------------------------------------
+\section{Contextualização e Motivação}
+\label{sec:contextualizacao_motivacao}
+% ---------------------------------------------------------------------------
 
-Veja que o pacote \verb|natbib| permite uma série de formas diferentes para
-fazer referências bibliográficas. O comando padrão, \verb|\cite|, realiza a
-citação comum vista no parágrafo anterior. Outros comandos permitem, por
-exemplo, citar somente o autor --- por exemplo, citar o trabalho de
-\citeauthor{samaras99coupled} --- ou colocar automaticamente a citação entre
-parênteses \citep{hougen93estimation, sato99illumination2, sato99illumination1,
-sato01stability}. Os comandos usados foram, respectivamente, \verb|\citeauthor|
-e \verb|\citep|. Veja a documentação do \verb|natbib| na Internet para conhecer
-outros comandos e exemplos de uso. 
+No desenvolvimento de jogos digitais, uma fase --- também denominada nível (\textit{level}) ou mapa --- constitui o espaço interativo onde as regras, mecânicas e desafios do jogo se concretizam para o jogador \citep{tanagra, pcgbook}. O planejamento e a construção desses ambientes competem à disciplina de \textit{Level Design}, cujo propósito envolve conduzir o deslocamento e a atenção do usuário, equilibrar a dificuldade e regular o ritmo da experiência \citep{dormans2010, totten2014architectural}. Sob a ótica estrutural, a concepção de uma fase articula duas dimensões complementares: a organização lógica da \textit{missão}, que define a topologia de progressão, a sequência de objetivos e as relações de dependência sem contradições, e a organização física do \textit{espaço}, que corresponde à realização geométrica de salas, corredores e conectores \citep{dormans2010, linden2013designing, linden2014dungeons}.
 
-Citações aleatórias para fazer com que as referências bibliográficas ocupem
-mais de uma página: \cite{bichsel92simple, dror01statistics, guisser92new}.
+Em ambientes tridimensionais (3D), a autoria manual de fases exige trabalho minucioso e de elevado custo produtivo, uma vez que o projetista precisa definir caminhos, distribuir regras de progressão e validar geometricamente o posicionamento de cada estrutura no espaço contínuo \citep{linden2014dungeons, xu2025constraint}. Nesse cenário, a Geração Procedural de Conteúdo (PCG --- \textit{Procedural Content Generation}) consolidou-se na indústria e na academia visando reduzir o esforço manual, ampliar a variedade dos mapas e apoiar projetistas e artistas técnicos \citep{pcgbook, summerville2018procedural, maleki2024procedural}. Os métodos clássicos de PCG apoiaram-se em algoritmos construtivos, técnicas baseadas em busca e solucionadores formais de restrições \citep{togelius2011search, shaker2016constructive, smith2011answer, karth2017wavefunctioncollapse}, evoluindo posteriormente para a Geração Procedural de Conteúdo por Aprendizado de Máquina (PCGML --- \textit{Procedural Content Generation via Machine Learning}) \citep{summerville2018procedural} e por aprendizado por reforço \citep{khalifa2020pcgrl}.
 
+A Figura~\ref{fig:intro_contextualizacao} ilustra os dois aspectos centrais que fundamentam essa tarefa. No painel~(a), extraído de \citet{xu2025databasedrivenframework3dlevel}, observa-se a organização física de um ambiente 3D multi-salas importado no editor Hammer do jogo \textit{Left 4 Dead 2}, evidenciando uma sala inicial com mobiliário, o fluxo de travessia e a passagem aberta em direção a um setor adjacente para estruturar o avanço do jogador. No painel~(b), adaptado de \citet{shaker2016constructive}, exemplifica-se a síntese procedural clássica por Particionamento Binário do Espaço (BSP --- \textit{Binary Space Partitioning}), na qual salas disjuntas e corredores de ligação são gerados automaticamente em sequência hierárquica (etapas internas~a--f), mas sem incorporar semântica de missão, chaves ou dependências lógicas a partir de intenções descritas pelo projetista.
 
-\section{Motivação}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig_intro_contextualizacao.png}
+  \caption{Contextualização do projeto procedural de fases: (a) ambiente 3D multi-salas em motor de jogos comercial destacando sala inicial com mobiliário, fluxo de travessia e passagem para setor adjacente; e (b) geração procedural construtiva por árvore BSP em etapas internas (a--f) produzindo salas e corredores conectados sem regras lógicas de dependência.}
+  \label{fig:intro_contextualizacao}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Adaptado de \citet{xu2025databasedrivenframework3dlevel} e \citet{shaker2016constructive}.}
+  \end{flushleft}
+\end{figure}
 
-\dummytxtb\dummytxta
+Importa destacar que a PCGML antecede os Modelos de Linguagem de Grande Porte (LLMs --- \textit{Large Language Models}) baseados na arquitetura \textit{Transformer} \citep{vaswani2017attention, brown2020language, summerville2018procedural}; esses modelos passaram a ser investigados para geração de níveis em razão de sua capacidade de interpretar instruções abertas em linguagem natural \citep{Gallotta_2024, maleki2024procedural, wang2026designerlyloop}. Embora abordagens clássicas baseadas em gramáticas de grafos e solucionadores formais garantam coerência lógica, elas exigem a codificação manual de conjuntos complexos de regras de produção \citep{dormans2010, linden2013designing, linden2014dungeons}. Em contraste, a linguagem natural permite descrever de forma intuitiva intenções estruturais como quantidade de salas, ramificações, alas opcionais e relações de precedência. Contudo, diferentemente de ativos cosméticos, fases de jogos são artefatos estritamente funcionais \citep{summerville2018procedural, linden2014dungeons}: geradores probabilísticos que produzem cenários com malhas sobrepostas, passagens bloqueadas ou impasses lógicos obrigam o desenvolvedor a executar reparos manuais dispendiosos, anulando o ganho de produtividade esperado da automação \citep{lai2020towards, walton2020evaluating, bandeali2026generative}.
 
-\subsection{Sub-motivação}
+% ---------------------------------------------------------------------------
+\section{Problema de Pesquisa}
+\label{sec:problema_pesquisa}
+% ---------------------------------------------------------------------------
 
+Apesar da elevada capacidade dos LLMs na interpretação semântica e no encadeamento lógico textual, estudos mostram severas dificuldades desses modelos para gerar configurações que satisfaçam restrições espaciais contínuas em 3D \citep{Gallotta_2024, sun2024roomplanner, feng2026repurposing3dgenerativemodel}. Como operam por predição autorregressiva de \textit{tokens} sem um modelo geométrico nativo do espaço euclidiano $\mathbb{R}^3$, sua inferência carece de ancoragem espacial (\textit{spatial grounding}) \citep{harnad1990symbol, sun2024roomplanner} para preservar invariantes de dimensão, orientação e adjacência física ao longo de estruturas compostas \citep{cohn2008qualitative, feng2026repurposing3dgenerativemodel}.
 
-\dummytxtc\dummytxtb
+Consequentemente, quando um único modelo estocástico é encarregado simultaneamente de conceber a progressão e calcular coordenadas 3D exatas --- paradigma aqui denominado \textit{geração direta} ---, emergem três classes críticas de inconsistências estruturais \citep{xu2025constraint, sun2024roomplanner, feng2026repurposing3dgenerativemodel}, comprometendo as condições estruturais necessárias à jogabilidade de níveis 3D \citep{linden2014dungeons}. A Figura~\ref{fig:intro_inconsistencias} esquematiza essas três falhas: o painel~(a) representa o problema geométrico de sobreposição volumétrica entre salas (\textit{clipping}) e desalinhamento de conectores; o painel~(b) ilustra o problema de navegabilidade, no qual não há colisão entre as salas, mas uma obstrução na passagem interrompe a malha de navegação (\textit{NavMesh} --- \textit{Navigation Mesh}) e impede que a busca de caminho atinja o objetivo; e o painel~(c) apresenta um exemplo ilustrativo conceitual de erro lógico clássico --- uma chave posicionada atrás da própria porta que deveria abrir \citep{dormans2010} ---, destacando que, embora esse exemplo concreto recorra a chave e porta para facilitar a intuição, a arquitetura analisada nesta pesquisa abstrai a progressão genericamente por meio de condições e dependências lógicas entre salas, sem restringir-se a uma mecânica específica.
 
-\subsection{Mais uma sub-seção}
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    panelBox/.style={rectangle, draw=ifnmgcinza!60, fill=gray!3, rounded corners=4pt, thick},
+    ptitle/.style={font=\scriptsize\bfseries, anchor=north west, align=left}
+  ]
+    % === PANEL (a): GEOMETRIC OVERLAP ===
+    \draw[panelBox] (0, 0) rectangle (5.8, 4.7);
+    \node[ptitle] at (0.15, 4.56) {(a) Falha geométrica (\textit{clipping})};
+    \fill[blue!14] (0.55, 1.35) rectangle (3.15, 3.25);
+    \draw[blue!80!black, very thick] (0.55, 1.35) rectangle (3.15, 3.25);
+    \node[font=\scriptsize\bfseries, text=blue!80!black] at (1.35, 2.30) {Sala $A$};
+    \fill[red!14, fill opacity=0.75] (2.15, 1.85) rectangle (5.15, 3.65);
+    \draw[red!75!black, dashed, very thick] (2.15, 1.85) rectangle (5.15, 3.65);
+    \node[font=\scriptsize\bfseries, text=red!75!black] at (4.15, 2.75) {Sala $B$};
+    \fill[pattern=north east lines, pattern color=red!80!black] (2.15, 1.85) rectangle (3.15, 3.25);
+    \draw[red!85!black, thick] (2.15, 1.85) rectangle (3.15, 3.25);
+    \node[font=\tiny\bfseries, text=red!80!black, fill=white, inner sep=1.5pt] at (2.65, 2.55) {$V_{\text{overlap}}>0$};
+    \node[font=\tiny, text=red!75!black, align=center] at (2.90, 0.58) {Sobreposição sólida entre salas\\e conectores desalinhados};
 
-\dummytxta\dummytxtc
+    % === PANEL (b): NAVMESH OBSTRUCTION ===
+    \draw[panelBox] (6.1, 0) rectangle (11.9, 4.7);
+    \node[ptitle] at (6.25, 4.56) {(b) Falha de navegabilidade\\[-1pt]{\tiny\itshape (NavMesh)}};
+    \fill[blue!14] (6.50, 1.60) rectangle (8.10, 3.20);
+    \draw[blue!80!black, very thick] (6.50, 1.60) rectangle (8.10, 3.20);
+    \node[font=\scriptsize\bfseries, text=ifnmgverde] at (7.30, 2.40) {Início};
+    \fill[blue!14] (9.90, 1.60) rectangle (11.50, 3.20);
+    \draw[blue!80!black, very thick] (9.90, 1.60) rectangle (11.50, 3.20);
+    \node[font=\scriptsize\bfseries, text=red!75!black] at (10.70, 2.40) {Objetivo};
+    % Corridor
+    \fill[teal!14] (8.10, 2.05) rectangle (9.90, 2.75);
+    \draw[teal!80!black, thick] (8.10, 2.05) rectangle (9.90, 2.75);
+    % NavMesh segments cut by obstacle
+    \fill[blue!28] (8.10, 2.15) rectangle (8.70, 2.65);
+    \fill[blue!28] (9.30, 2.15) rectangle (9.90, 2.65);
+    \fill[red!70!black] (8.72, 1.98) rectangle (9.28, 2.82);
+    \node[font=\tiny\bfseries, text=white] at (9.00, 2.40) {Blq.};
+    \draw[->, very thick, red!80!black, dashed] (7.80, 2.40) -- (8.68, 2.40);
+    \node[font=\small\bfseries, text=red!80!black] at (9.00, 3.12) {$\times$};
+    \node[font=\tiny, text=red!75!black, align=center] at (9.00, 0.58) {Sem colisão ($V_{\text{overlap}}=0$), porém\\passagem obstruída corta a \textit{NavMesh}};
 
-\subsubsection{Descendo mais um nível}
+    % === PANEL (c): LOGICAL ERROR (CONCEPTUAL EXAMPLE) ===
+    \draw[panelBox] (12.2, 0) rectangle (18.0, 4.7);
+    \node[ptitle] at (12.35, 4.56) {(c) Falha lógica\\[-1pt]{\tiny\itshape Exemplo ilustrativo conceitual}};
+    \fill[ifnmgverde!14] (12.60, 1.48) rectangle (14.20, 3.05);
+    \draw[ifnmgverde, very thick] (12.60, 1.48) rectangle (14.20, 3.05);
+    \node[font=\scriptsize\bfseries, text=ifnmgverde] at (13.40, 2.26) {Início};
+    \fill[red!12] (15.70, 1.48) rectangle (17.60, 3.05);
+    \draw[red!75!black, very thick] (15.70, 1.48) rectangle (17.60, 3.05);
+    \node[font=\scriptsize\bfseries, text=red!75!black, align=center] at (16.65, 2.60) {Objetivo};
+    \node[draw=orange!85!black, fill=orange!20, rounded corners=2pt, font=\tiny\bfseries, text=orange!90!black, inner sep=2pt] at (16.65, 1.90) {Chave ($c_1$)};
+    % Locked door
+    \draw[thick, black!75] (14.20, 2.26) -- (15.70, 2.26);
+    \fill[red!75!black] (14.80, 2.01) rectangle (15.10, 2.51);
+    \node[font=\tiny\bfseries, text=white] at (14.95, 2.26) {!};
+    \node[font=\tiny\bfseries, text=red!75!black, above=2pt, align=center] at (14.95, 2.52) {Porta\\req.\ $c_1$};
+    \node[font=\tiny, text=red!75!black, align=center] at (15.10, 0.56) {Dependência circular insolúvel:\\chave atrás da própria porta};
+  \end{tikzpicture}%
+  }
+  \caption{Três classes de inconsistências estruturais em fases 3D geradas sem validação acoplada: (a) falha geométrica por sobreposição de volumes (\textit{clipping}) e desalinhamento; (b) falha de navegabilidade por obstrução de passagem na \textit{NavMesh}; e (c) exemplo ilustrativo conceitual de falha lógica (chave situada atrás da própria porta que deveria desbloquear).}
+  \label{fig:intro_inconsistencias}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026); painel~(c) ilustrado a partir do exemplo clássico de \citet{dormans2010}.}
+  \end{flushleft}
+\end{figure}
 
-\dummytxtb\dummytxta
+Na literatura recente voltada ao domínio 3D, sistemas de síntese de cenas internas guiadas por LLMs concentram-se no arranjo de mobília em cômodos únicos para renderização \textit{offline} \citep{ocal2024sceneteller, hu2024scenecraft, sun2024roomplanner, yang2026codeasroomgenerating3drooms}, ao passo que propostas voltadas a níveis jogáveis na Unity ou restringem o \textit{prompt} sob demanda a uma única arena aberta \citep{xu2025constraint}, ou confinam o LLM a uma etapa prévia e \textit{offline} de preenchimento de bancos estáticos \citep{xu2025databasedrivenframework3dlevel}. Diante dessas lacunas, formula-se o problema científico central desta pesquisa na seguinte questão única:
+
+\begin{quote}
+\textit{Em que medida a adoção de uma arquitetura híbrida --- na qual um Modelo de Linguagem de Grande Porte (LLM) gera apenas o grafo lógico de progressão e algoritmos determinísticos realizam a validação lógica, a instanciação espacial modular e a verificação de navegabilidade --- aumenta a proporção de \textit{layouts} de fases 3D que satisfazem simultaneamente as três classes de restrições estruturais e aderem à especificação do usuário, quando comparada à geração direta pelo LLM?}
+\end{quote}
+
+% ---------------------------------------------------------------------------
+\section{Hipótese de Pesquisa e Justificativa}
+\label{sec:hipotese_justificativa}
+% ---------------------------------------------------------------------------
+
+Para responder à questão de pesquisa, estabelece-se explicitamente a seguinte \textbf{hipótese de pesquisa ($H_1$)}:
+
+\begin{quote}
+\textbf{$H_1$:} \textit{A separação de responsabilidades em uma arquitetura híbrida neuro-simbólica --- restringindo o LLM ao planejamento conceitual de um grafo de progressão em JSON (\textit{JavaScript Object Notation}) e delegando a validação lógica, a construção modular por conectores com detecção de colisões e a auditoria de navegabilidade via \textit{NavMesh} e busca $A^*$ a algoritmos determinísticos --- eleva significativamente a proporção de \textit{layouts} de fases 3D simultaneamente válidos nos domínios lógico, geométrico e navegacional (bem como o sucesso efetivo aderente à requisição), quando comparada à geração direta de lógica e coordenadas pelo LLM sob o mesmo orçamento de chamada única ($k = 1$), sendo a incidência residual de falhas lógicas reduzida adicionalmente pelo laço determinístico de retroalimentação ($k \le N_{\max}$).}
+\end{quote}
+
+A ideia conceitual da solução proposta contrasta diretamente os dois paradigmas na Figura~\ref{fig:intro_ideia_solucao}, aplicando-os ao exemplo ilustrativo \texttt{dungeon\_sample\_01} (masmorra com cinco salas, \textit{hub} central, ala opcional e uma dependência lógica). Na linha de base (faixa superior), o LLM recebe a descrição em linguagem natural e tenta sintetizar simultaneamente o grafo lógico e as poses tridimensionais $(x, y, z, \theta)$, expondo a cena à ocorrência de colisões e desconexões. Na arquitetura híbrida proposta (faixa inferior), o LLM atua apenas como planejador conceitual e produz o grafo abstrato de progressão em JSON, omitindo coordenadas; em seguida, algoritmos determinísticos na Godot Engine verificam invariantes topológicas e de precedência causal em Grafo Acíclico Direcionado (DAG --- \textit{Directed Acyclic Graph}) (devolvendo diagnósticos de erro ao LLM caso o grafo seja inválido), realizam a instanciação modular livre de colisões via caixas delimitadoras alinhadas aos eixos (AABBs --- \textit{Axis-Aligned Bounding Boxes}) e validam a navegabilidade física por meio de \textit{NavMesh} e algoritmo $A^*$, entregando um \textit{layout} 3D editável apenas quando todas as restrições são satisfeitas.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    reqBox/.style={rectangle, rounded corners=4pt, draw=black!75, fill=gray!8, thick, text width=3.15cm, minimum height=2.2cm, align=center, font=\scriptsize},
+    stepBase/.style={rectangle, rounded corners=4pt, draw=red!70!black, fill=red!5, thick, text width=3.15cm, minimum height=1.35cm, align=center, font=\scriptsize},
+    stepHyb/.style={rectangle, rounded corners=4pt, draw=blue!70!black, fill=blue!5, thick, text width=2.55cm, minimum height=1.35cm, align=center, font=\scriptsize},
+    stepDet/.style={rectangle, rounded corners=4pt, draw=teal!75!black, fill=teal!6, thick, text width=2.60cm, minimum height=1.35cm, align=center, font=\scriptsize},
+    outOk/.style={rectangle, rounded corners=4pt, draw=ifnmgverde, fill=ifnmgverde!12, very thick, text width=3.20cm, minimum height=1.55cm, align=center, font=\scriptsize},
+    arr/.style={->, very thick, black!75}
+  ]
+    % Input prompt box on left spanning both tracks
+    \node[reqBox] (REQ) at (0, 0) {\textbf{Requisição em\\Linguagem Natural}\\[4pt]\tiny``Masmorra com 5 salas, \textit{hub} central, ala opcional e 1 dependência''};
+
+    % === TOP TRACK: DIRECT GENERATION ===
+    \node[font=\scriptsize\bfseries, text=red!75!black, anchor=west] at (2.4, 2.48) {Geração Direta (Linha de Base)};
+    \node[stepBase] (D1) at (4.2, 1.45) {\textbf{LLM}\\\textbf{(chamada única)}\\[2pt]\tiny Emite grafo lógico + poses $(x, y, z, \theta)$};
+    \node[stepBase] (D2) at (8.2, 1.45) {\textbf{Instanciação Direta}\\[2pt]\tiny Sem validação prévia nem correção espacial};
+    \node[stepBase, dashed, fill=red!10] (D3) at (12.4, 1.45) {\textbf{Alto Risco de Falha}\\[2pt]\tiny Sobreposição (\textit{clipping}), rota obstruída ou ciclo lógico};
+
+    \draw[arr] (REQ.east) |- (D1.west);
+    \draw[arr] (D1.east) -- (D2.west);
+    \draw[arr, red!75!black] (D2.east) -- (D3.west);
+
+    % === BOTTOM TRACK: HYBRID ARCHITECTURE ===
+    \node[font=\scriptsize\bfseries, text=ifnmgverde, anchor=west] at (2.4, -0.42) {Arquitetura Híbrida Proposta};
+    \node[stepHyb] (H1) at (3.75, -1.62) {\textbf{LLM}\\\textbf{(Planejador)}\\[2pt]\tiny Gera grafo JSON (sem coordenadas 3D)};
+    \node[stepDet] (H2) at (7.00, -1.62) {\textbf{Validação Lógica}\\[2pt]\tiny Árvore, DAG $G_{\text{dep}}$ e alcançabilidade};
+    \node[stepDet] (H3) at (10.25, -1.62) {\textbf{Construção 3D}\\[2pt]\tiny Encaixe modular, AABBs e corredores};
+    \node[stepDet] (H4) at (13.50, -1.62) {\textbf{Auditoria \textit{NavMesh}}\\[2pt]\tiny Malha de navegação e buscas $A^*$};
+    \node[outOk] (H5) at (17.10, -1.62) {\textbf{\textit{Layout} 3D Editável}\\[2pt]\tiny Cena válida (\texttt{.tscn})\\\textbf{(ilustrativo ---}\\\textbf{resultado esperado)}};
+
+    \draw[arr] (REQ.east) |- (H1.west);
+    \draw[arr] (H1.east) -- (H2.west);
+    \draw[arr, ifnmgverde] (H2.east) -- (H3.west);
+    \draw[arr, ifnmgverde] (H3.east) -- (H4.west);
+    \draw[arr, ifnmgverde] (H4.east) -- (H5.west);
+    % Feedback arc
+    \draw[->, thick, red!75!black, dashed] (H2.south) -- ++(0, -0.45) -| node[pos=0.25, below=1pt, font=\tiny\bfseries, text=red!75!black] {\textit{Feedback} determinístico se erro lógico ($k \le N_{\max}$)} (H1.south);
+  \end{tikzpicture}%
+  }
+  \caption{Ideia conceitual da solução contrastando a geração direta por LLM (linha de base) com a arquitetura híbrida neuro-simbólica proposta sobre o exemplo \texttt{dungeon\_sample\_01} (o \textit{layout} 3D final é ilustrativo e representa o resultado esperado).}
+  \label{fig:intro_ideia_solucao}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{figure}
+
+Distintamente da relevância prática do tema apresentada na Seção~\ref{sec:contextualizacao_motivacao}, a \textbf{justificativa científica da hipótese $H_1$} apoia-se em evidências empíricas convergentes dos trabalhos relacionados, segundo o preceito metodológico de fundamentar previamente por que a linha de solução proposta tende a superar a alternativa direta \citep{wazlawick2014metodologia}:
+\begin{enumerate}
+    \item \textbf{Fragilidade da predição espacial direta por LLMs:} devido ao déficit de ancoragem simbólica e espacial \citep{harnad1990symbol, cohn2008qualitative}, modelos autorregressivos sofrem deriva numérica em grades e em $\mathbb{R}^3$ \citep{Gallotta_2024, todd2023level}. No domínio 3D, \citet{feng2026repurposing3dgenerativemodel} demonstraram que geradores baseados puramente em texto falham sistematicamente em plausibilidade física (colisões, objetos flutuantes e invasão de bordas), e \citet{xu2025constraint} mediram uma queda drástica de 82,36\% de precisão em especificações isoladas para apenas \textbf{25,38\%} de correspondência nas restrições espaciais relacionais no modelo GPT-4o-mini (GPT --- \textit{Generative Pre-trained Transformer});
+    \item \textbf{Eficácia comprovada da separação neuro-simbólica:} a dissociação clássica entre missão e espaço elimina contradições causais por construção \citep{dormans2010, linden2013designing}. Em arquiteturas neuro-simbólicas \citep{garcez2023neurosymbolic}, restringir o LLM à estrutura conceitual e delegar o arranjo físico a algoritmos determinísticos eleva substancialmente a consistência em 2D \citep{nasir2024word2worldgeneratingstoriesworlds, chen2025narrative} e no posicionamento interno 3D \citep{sun2024roomplanner, tang2025unrealllm}, enquanto laços de diagnóstico estruturado corrigem violações pontuais em poucas iterações \citep{her2025zeroshot3dmapgeneration};
+    \item \textbf{Vantagem das restrições rígidas construtivas sobre penalidades flexíveis:} mesmo sistemas híbridos que combinam LLMs com Têmpera Simulada (\textit{Simulated Annealing} --- SA) sobre penalidades flexíveis (\textit{soft constraints}) ainda registram falhas residuais de acessibilidade: \citet[Tabela~5, p.~9]{xu2025constraint} reportaram \textbf{9,5\%} (950 em 10\,000 execuções padrão) de níveis com chaves inalcançáveis, e \citet[p.~7]{xu2025databasedrivenframework3dlevel} reportaram \textbf{3,47\%} (208 em 6\,000) de níveis irreparáveis e \textbf{1,07\%} (64 em 6\,000) anômalos mesmo após remoção destrutiva de objetos por agentes na Unity. Substituir penalidades estocásticas por encaixe modular determinístico com AABBs \citep{ericson2004realtime} e busca $A^*$ \citep{hart1968formal} sobre \textit{NavMesh} \citep{snook2000simplified} justifica esperar ganhos expressivos de validade estrutural sem remoção destrutiva de ativos.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Objetivos}
+\label{sec:objetivos}
+% ---------------------------------------------------------------------------
+
+\subsection{Objetivo Geral}
+\label{sec:objetivo_geral}
+
+Investigar se a utilização de uma arquitetura híbrida --- que combina Modelos de Linguagem de Grande Porte (LLMs) para a geração do grafo lógico de progressão em JSON e algoritmos determinísticos para a validação lógica, a construção espacial modular e a verificação de navegabilidade na \textit{engine} Godot --- aumenta a proporção de \textit{layouts} de fases 3D que satisfazem simultaneamente restrições lógicas, geométricas e de navegabilidade, bem como a aderência às solicitações estruturais, quando comparada à geração direta por LLMs.
+
+\subsection{Objetivos Específicos}
+\label{sec:objetivos_especificos}
+
+Em conformidade com o princípio metodológico de distinguir os subprodutos científicos verificáveis das etapas operacionais de implementação \citep{wazlawick2014metodologia}, definem-se quatro objetivos específicos:
+\begin{enumerate}
+    \item Comparar as taxas de validade lógica, validade geométrica, navegabilidade física e validade estrutural composta dos \textit{layouts} produzidos pela arquitetura híbrida e pela geração direta sob orçamento idêntico de uma chamada ao LLM ($k = 1$);
+    \item Verificar a contribuição isolada do mecanismo determinístico de retroalimentação ($k = 1$ versus $k \le N_{\max}$) na redução de falhas sintáticas, topológicas e lógicas durante a síntese dos grafos de progressão;
+    \item Investigar a influência da complexidade estrutural das fases --- variando a quantidade de salas, o padrão de ramificação, a presença de alas opcionais e o encadeamento de dependências lógicas --- sobre o desempenho e a confiabilidade das duas abordagens;
+    \item Comparar a aderência estrutural às solicitações do usuário (sucesso efetivo), o tempo de execução por etapa e o consumo de \textit{tokens} entre as abordagens avaliadas, complementando os resultados quantitativos com inspeção visual descritiva de casos representativos de sucesso e falha.
+\end{enumerate}
+
+As tarefas de engenharia necessárias para viabilizar a investigação --- especificação do esquema JSON, implementação dos validadores determinísticos, construção modular em Godot, integração em painel acoplável (\textit{dock}) e execução de testes de verificação --- integram as etapas do método de pesquisa detalhadas no Capítulo~\ref{sec:metodologia}.
+
+% ---------------------------------------------------------------------------
+\section{Delimitação do Escopo}
+\label{sec:delimitacao_escopo}
+% ---------------------------------------------------------------------------
+
+Para assegurar a exequibilidade experimental dentro do horizonte de desenvolvimento e análise do Trabalho de Conclusão de Curso (TCC~2) sem comprometer a investigação da hipótese $H_1$, estabelece-se um perfil enxuto de escopo (detalhado e justificado na Seção~\ref{sec:met_delimitacao_futuros}):
+\begin{itemize}
+    \item \textbf{Topologia e domínio espacial:} restringe-se o núcleo experimental a masmorras modulares de um pavimento ($y = 0$) com topologia em \textbf{árvore ramificada} ($|E| = |V| - 1$) e passagens \textbf{bidirecionais}, preservando integralmente dependências causais em DAG ($G_{\text{dep}}$) e alas opcionais ($G_{\text{req}}$). Testagem explícita de planaridade (Boyer--Myrvold), arestas unidirecionais, fechamento de ciclos espaciais e múltiplos pavimentos são relegados a trabalhos futuros;
+    \item \textbf{Protótipo e desenho experimental:} a implementação concentra-se em um \textit{dock} minimalista e executor em lote (\textit{batch runner}) na Godot 4.x utilizando um catálogo compacto de \textit{prefabs} modulares em bloco cinza (\textit{greybox}) e um único modelo LLM congelado ($M = 1$) sobre 15 cenários estratificados em 5 repetições por grupo ($150$ execuções totais);
+    \item \textbf{Limites de validade funcional:} as métricas automatizadas certificam pré-requisitos estruturais necessários à conclusão da fase (consistência lógica, ausência de colisões e conectividade estática na \textit{NavMesh}), não abrangendo mecânicas dinâmicas em tempo de execução (portas animadas, inventário, combate), balanceamento lúdico ou avaliação empírica com jogadores humanos.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Uso de Ferramentas de Inteligência Artificial}
+\label{sec:uso_ia}
+% ---------------------------------------------------------------------------
+
+Durante a realização deste trabalho, foram utilizadas ferramentas de inteligência artificial (IA) generativa --- especificamente o modelo Gemini (\textbf{[INSERIR VERSÃO EXATA, ex.: Gemini 2.5 Pro]}), operado por meio da plataforma Antigravity --- como recursos auxiliares nas etapas de revisão linguística, formatação em \LaTeX{}, conferência de citações e elaboração de representações visuais. No que tange à redação, o texto-base, a argumentação e o desenvolvimento conceitual são elaborados originalmente pelo autor, atuando a ferramenta exclusivamente no apoio à revisão linguística, à adequação ao registro acadêmico formal e à clareza editorial, com leitura crítica e edição manual posterior. No plano tipográfico, o recurso auxiliou na estruturação de parágrafos, na escrita de equações matemáticas e na formatação de algoritmos e pseudocódigos em \LaTeX{}.
+
+A ferramenta foi ainda empregada como apoio à conferência de citações, ancorada exclusivamente nos arquivos bibliográficos locais do projeto, para verificar se as referências citadas pelo autor sustentam adequadamente as afirmações feitas no texto; em nenhuma hipótese a IA foi utilizada como fonte bibliográfica, sendo toda citação conferida diretamente pelo autor na fonte primária original. De modo complementar, recorreu-se à geração assistida na elaboração de diagramas e representações visuais vetoriais --- tanto em código \LaTeX{}/TikZ integrado ao documento quanto em protótipos estruturados em HTML (\textit{Hypertext Markup Language}) revisados, editados manualmente pelo autor e exportados para o formato vetorial SVG (\textit{Scalable Vector Graphics}).
+
+Todas as informações, referências bibliográficas, especificações, pseudocódigos, diagramas e análises produzidos com o auxílio dessas ferramentas foram verificados e validados pelo autor, que assume integral responsabilidade pela formulação do problema, pelo texto-base, pelas decisões científicas e metodológicas, pela condução experimental prevista e pelo conteúdo apresentado neste trabalho, não sendo atribuída autoria à ferramenta. Ressalta-se, por fim, que este uso editorial e auxiliar na preparação do documento distingue-se integralmente da utilização de Modelos de Linguagem de Grande Porte (LLMs) como objeto de estudo e componente técnico da arquitetura proposta, detalhada no Capítulo~\ref{sec:metodologia}.
+
+% ---------------------------------------------------------------------------
+\section{Organização do Trabalho}
+\label{sec:organizacao_trabalho}
+% ---------------------------------------------------------------------------
+
+O restante deste trabalho organiza-se em quatro capítulos. O Capítulo~\ref{sec:fundamentacao} apresenta a Fundamentação Teórica sobre \textit{Level Design}, dissociação entre missão e espaço, PCG, PCGML, ancoragem espacial de LLMs em 3D, grafos, modelagem por AABBs, arquiteturas híbridas e critérios formais de validade, navegabilidade e solvabilidade estrutural. O Capítulo~\ref{sec:trabalhos_relacionados} examina criticamente os Trabalhos Relacionados --- métodos clássicos e geração 2D/3D assistida por LLMs --- e consolida o posicionamento desta pesquisa. O Capítulo~\ref{sec:metodologia} detalha o método de pesquisa em seis etapas (Seção~\ref{sec:met_metodo_pesquisa}), a arquitetura híbrida (Seção~\ref{sec:met_visao_geral}), as Etapas A, B e C com integração minimalista e verificação determinística (Seções~\ref{sec:met_etapa_a}--\ref{sec:met_etapa_c}), o protocolo experimental com variáveis, piloto e testes estatísticos (Seção~\ref{sec:met_experimental}), o recorte de escopo e trabalhos futuros (Seção~\ref{sec:met_delimitacao_futuros}) e a fundamentação das decisões metodológicas (Seção~\ref{sec:met_fundamentacao_decisoes}). Por fim, o Capítulo~\ref{sec:cronograma} apresenta o cronograma semestral de execução do trabalho.
