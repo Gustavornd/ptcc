@@ -94,6 +94,8 @@
 \contentsline {subsection}{\numberline {4.6.6}Métricas Hierárquicas, Protocolo Estatístico e Inspeção Qualitativa}{76}{subsection.4.6.6}%
 \contentsline {section}{\numberline {4.7}Delimitação do Escopo e Trabalhos Futuros}{78}{section.4.7}%
 \contentsline {section}{\numberline {4.8}Fundamentação das Decisões Metodológicas}{79}{section.4.8}%
+\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
+\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Cronograma de Execução}}{81}{chapter.5}%
 \vspace {\cftbeforechapterskip }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{\MakeTextUppercase []{Referências}}{81}{section*.45}%
+\contentsline {chapter}{\MakeTextUppercase []{Referências}}{82}{section*.46}%

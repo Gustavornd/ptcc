@@ -1,0 +1,38 @@
+% ---------------------------------------------------------------------------
+\chapter{Cronograma de Execução}
+\label{sec:cronograma}
+% ---------------------------------------------------------------------------
+
+Este capítulo apresenta o cronograma físico de execução do Trabalho de Conclusão de Curso (TCC~2) em um horizonte de \textbf{seis meses} (\textbf{M1} a \textbf{M6}). Seguindo \textcite{wazlawick2014metodologia} e o perfil enxuto da Seção~\ref{sec:met_delimitacao_futuros}, a Tabela~\ref{tab:cronograma_execucao} distribui as nove frentes de trabalho (\textbf{A1}--\textbf{A9}) pelas seis etapas do método de pesquisa (Seção~\ref{sec:met_metodo_pesquisa}, Figura~\ref{fig:fluxograma_metodo_pesquisa}) e pelas entregas de redação e defesa, assegurando tempo dedicado à verificação algorítmica, ao piloto e à análise estatística.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Cronograma de execução das atividades previstas para o desenvolvimento do TCC~2 ao longo de seis meses (M1 a M6).}
+  \label{tab:cronograma_execucao}
+  \scriptsize\linespread{0.91}\selectfont
+  \setlength{\tabcolsep}{2.8pt}
+  \renewcommand{\arraystretch}{0.96}
+  \newcommand{\cronbar}{\textcolor{blue!65!black}{\rule{0.44cm}{0.19cm}}}
+  \begin{tabularx}{\linewidth}{@{}
+    >{\raggedright\arraybackslash}X
+    >{\centering\arraybackslash}p{1.58cm}
+    *{6}{>{\centering\arraybackslash}p{0.49cm}}@{}}
+  \toprule
+  \textbf{Atividade e Entregável Principal} & \textbf{Etapa} & \textbf{M1} & \textbf{M2} & \textbf{M3} & \textbf{M4} & \textbf{M5} & \textbf{M6} \\ \midrule
+  \textbf{A1 --- Catálogo modular \textit{greybox} e contrato JSON:} modelagem de $\sim$4--6 \textit{prefabs} de salas, corredores (reto e curva em L) e \textit{wall caps} na grade $u_{\text{grid}} = 4\text{ m}$ (\texttt{Marker3D}, colisores estáticos), congelamento do esquema JSON e cliente HTTP. & Etapa~1 & \cronbar & & & & & \\ \addlinespace[1.5pt]
+  \textbf{A2 --- Validadores determinísticos B1/B2 e \textit{feedback loop}:} implementação em GDScript do \textit{parser} JSON, checagem de árvore bidirecional ($|E|=|V|-1$), DAG $G_{\text{dep}}$, alcance polinomial em $G$/$G_{\text{req}}$, grau $k_{\max}(\text{role})$ e \textit{state-replacement}. & Etapa~1 & \cronbar & \cronbar & & & & \\ \addlinespace[1.5pt]
+  \textbf{A3 --- Camadas C1/C2, \textit{dock} minimalista e \textit{baseline} direta:} construtor modular (encaixe rígido, AABBs, \textit{forward checking}, \textit{backtracking} $B_{\max}$, \textit{wall caps}), auditor síncrono \texttt{NavigationRegion3D}/$A^*$, \textit{dock} + \textit{batch runner} e Grupo Controle ($k=1$). & Etapa~1 & & \cronbar & \cronbar & & & \\ \addlinespace[1.5pt]
+  \textbf{A4 --- Verificação determinística com \textit{ground truth}:} execução da suíte sintética de casos positivos e negativos para todas as regras de B1, B2, C1 e C2 até atingir 100\% de concordância (zero falsos positivos e zero falsos negativos). & Etapa~2 & & & \cronbar & & & \\ \addlinespace[1.5pt]
+  \textbf{A5 --- Banco de \textit{prompts}, experimento piloto e calibração:} consolidação dos 15 cenários estratificados (Níveis~1--3), execução piloto (12 rodadas) com inspeção visual manual na Godot, ajustes de calibração e congelamento do manifesto experimental. & Etapas~3--4 & & & \cronbar & \cronbar & & \\ \addlinespace[1.5pt]
+  \textbf{A6 --- Execução dos experimentos definitivos em lote:} coleta automatizada via \textit{batch runner} das 150 rodadas experimentais (75 Controle + 75 Experimental) com persistência integral de \textit{logs} JSON/CSV e cenas \texttt{.tscn}. & Etapa~5 & & & & \cronbar & & \\ \addlinespace[1.5pt]
+  \textbf{A7 --- Análise estatística, inspeção qualitativa e discussão de $H_1$:} cômputo de $T_{\text{val}}$, $T_{\text{sucesso}}$, aderência, latências e \textit{tokens}; intervalos de confiança de Wilson (95\%), testes de Fisher, McNemar exato e Mann--Whitney~U; inspeção qualitativa descritiva de casos representativos. & Etapa~6 & & & & \cronbar & \cronbar & \\ \addlinespace[1.5pt]
+  \textbf{A8 --- Redação de Resultados, Discussão e Conclusão:} atualização bibliográfica pontual, consolidação dos capítulos finais do TCC~2, elaboração de tabelas e gráficos empíricos e ciclos de revisão com o orientador. & TCC~2 & & & & & \cronbar & \cronbar \\ \addlinespace[1.5pt]
+  \textbf{A9 --- Revisão final normativa, submissão e defesa pública:} ajustes finais de formatação institucional, entrega à banca examinadora, preparação da apresentação e defesa pública do TCC~2. & TCC~2 & & & & & & \cronbar \\ \bottomrule
+  \end{tabularx}
+  \vspace{0.1cm}
+  \begin{flushleft}
+    \footnotesize{\textbf{Fonte:} Elaborado pelo autor (2026).}
+  \end{flushleft}
+\end{table}
+
+Para mitigar riscos de atraso, fixam-se dois marcos de controle: (i) ao fim de \textbf{M3}, A1--A3 devem obter 100\% de concordância na suíte \textit{ground-truth} (A4) antes do piloto (A5); e (ii) em \textbf{M4}, concluem-se as 150 execuções experimentais (A6), preservando \textbf{M5--M6} para análise, redação (A7--A8) e defesa (A9).

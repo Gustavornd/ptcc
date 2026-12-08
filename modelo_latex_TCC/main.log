@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  5 DEC 2026 17:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  7 DEC 2026 14:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1799,7 +1799,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 ] [12] (./main.toc [13
 
 ] [14]) [15] (./introducao.tex
-<figuras/fig_intro_contextualizacao.png, id=468, 643.9257pt x 265.4718pt>
+<figuras/fig_intro_contextualizacao.png, id=473, 643.9257pt x 265.4718pt>
 File: figuras/fig_intro_contextualizacao.png Graphic file (type png)
 <use figuras/fig_intro_contextualizacao.png>
 Package pdftex.def Info: figuras/fig_intro_contextualizacao.png  used on input 
@@ -1839,14 +1839,14 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
 [33] [34]) (./trabalhos_relacionados.tex [35] [36
 
 ]
-<figuras/fig_conversao_linden.png, id=1175, 1855.93375pt x 990.70125pt>
+<figuras/fig_conversao_linden.png, id=1181, 1855.93375pt x 990.70125pt>
 File: figuras/fig_conversao_linden.png Graphic file (type png)
 <use figuras/fig_conversao_linden.png>
 Package pdftex.def Info: figuras/fig_conversao_linden.png  used on input line 4
 2.
 (pdftex.def)             Requested size: 418.59917pt x 223.44237pt.
  [37]
-<figuras/fig_iniciativa_tanagra.png, id=1199, 1004.75375pt x 632.3625pt>
+<figuras/fig_iniciativa_tanagra.png, id=1205, 1004.75375pt x 632.3625pt>
 File: figuras/fig_iniciativa_tanagra.png Graphic file (type png)
 <use figuras/fig_iniciativa_tanagra.png>
 Package pdftex.def Info: figuras/fig_iniciativa_tanagra.png  used on input line
@@ -1854,13 +1854,13 @@ Package pdftex.def Info: figuras/fig_iniciativa_tanagra.png  used on input line
 (pdftex.def)             Requested size: 364.00139pt x 229.08803pt.
  [38 <./figuras/fig_conversao_linden.png (PNG copy)>] [39 <./figuras/fig_inicia
 tiva_tanagra.png (PNG copy)>]
-<figuras/fig_word2world.png, id=1231, 578.16pt x 495.0495pt>
+<figuras/fig_word2world.png, id=1237, 578.16pt x 495.0495pt>
 File: figuras/fig_word2world.png Graphic file (type png)
 <use figuras/fig_word2world.png>
 Package pdftex.def Info: figuras/fig_word2world.png  used on input line 90.
 (pdftex.def)             Requested size: 455.0pt x 389.58914pt.
  [40] [41 <./figuras/fig_word2world.png (PNG copy)>]
-<figuras/fig_cenas_3d_scenecraft_roomplanner.png, id=1262, 578.16pt x 565.6332p
+<figuras/fig_cenas_3d_scenecraft_roomplanner.png, id=1268, 578.16pt x 565.6332p
 t>
 File: figuras/fig_cenas_3d_scenecraft_roomplanner.png Graphic file (type png)
 <use figuras/fig_cenas_3d_scenecraft_roomplanner.png>
@@ -1868,21 +1868,21 @@ Package pdftex.def Info: figuras/fig_cenas_3d_scenecraft_roomplanner.png  used
 on input line 121.
 (pdftex.def)             Requested size: 382.19833pt x 373.91458pt.
  [42] [43 <./figuras/fig_cenas_3d_scenecraft_roomplanner.png (PNG copy)>]
-<figuras/fig_xu_constraint_arena.png, id=1292, 678.8562pt x 231.0231pt>
+<figuras/fig_xu_constraint_arena.png, id=1299, 678.8562pt x 231.0231pt>
 File: figuras/fig_xu_constraint_arena.png Graphic file (type png)
 <use figuras/fig_xu_constraint_arena.png>
 Package pdftex.def Info: figuras/fig_xu_constraint_arena.png  used on input lin
 e 143.
 (pdftex.def)             Requested size: 455.0pt x 154.84106pt.
  [44 <./figuras/fig_xu_constraint_arena.png (PNG copy)>]
-<figuras/fig_xu_verbrugge_multiandar.png, id=1305, 2686.035pt x 786.94pt>
+<figuras/fig_xu_verbrugge_multiandar.png, id=1311, 2686.035pt x 786.94pt>
 File: figuras/fig_xu_verbrugge_multiandar.png Graphic file (type png)
 <use figuras/fig_xu_verbrugge_multiandar.png>
 Package pdftex.def Info: figuras/fig_xu_verbrugge_multiandar.png  used on input
  line 156.
 (pdftex.def)             Requested size: 418.59917pt x 122.63486pt.
  [45 <./figuras/fig_xu_verbrugge_multiandar.png (PNG copy)>]
-<figuras/fig_unrealllm_ue5.png, id=1335, 1517.67pt x 682.55pt>
+<figuras/fig_unrealllm_ue5.png, id=1341, 1517.67pt x 682.55pt>
 File: figuras/fig_unrealllm_ue5.png Graphic file (type png)
 <use figuras/fig_unrealllm_ue5.png>
 Package pdftex.def Info: figuras/fig_unrealllm_ue5.png  used on input line 178.
@@ -1907,9 +1907,11 @@ LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <9> not available
 Package hyperref Info: bookmark level for unknown tcolorbox defaults to 0 on in
 put line 485.
  [62] [63] [64] [65] [66] [67] [68] [69] [70] [71] [72] [73] [74]
-[75] [76] [77] [78] [79]) [80] [81
+[75] [76] [77] [78] [79]) (./cronograma.tex [80]) [81
 
-] [82] [83] [84]
+] [82
+
+] [83] [84] [85]
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
@@ -1925,7 +1927,8 @@ put line 485.
 \tf@toc=\write10
 \openout10 = `main.toc'.
 
- (./main.aux)
+
+(./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
@@ -1935,11 +1938,11 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 48309 strings out of 476158
- 921951 string characters out of 5794843
+ 48355 strings out of 476158
+ 922485 string characters out of 5794843
  2235975 words of memory out of 5000000
- 68274 multiletter control sequences out of 15000+600000
- 743032 words of font info for 756 fonts, out of 8000000 for 9000
+ 68285 multiletter control sequences out of 15000+600000
+ 744473 words of font info for 775 fonts, out of 8000000 for 9000
  16 hyphenation exceptions out of 8191
  99i,16n,107p,1964b,4293s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
@@ -1957,10 +1960,10 @@ ype1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/u
 tmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (85 pages, 10474557 bytes).
+Output written on main.pdf (86 pages, 10479839 bytes).
 PDF statistics:
- 2776 PDF objects out of 2984 (max. 8388607)
- 2419 compressed objects within 25 object streams
- 445 named destinations out of 1000 (max. 500000)
- 175915 words of extra memory for PDF output out of 184870 (max. 10000000)
+ 2795 PDF objects out of 2984 (max. 8388607)
+ 2437 compressed objects within 25 object streams
+ 448 named destinations out of 1000 (max. 500000)
+ 175923 words of extra memory for PDF output out of 184870 (max. 10000000)
 
