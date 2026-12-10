@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  8 DEC 2026 17:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  9 DEC 2026 22:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1292,14 +1292,14 @@ Underfull \vbox (badness 1132) has occurred while \output is active []
 
 ]
 * ppgccufmg: Pelo menos uma ilustracao encontrada.
-<figuras/fig_intro_contextualizacao.png, id=727, 643.9257pt x 265.4718pt>
+<figuras/fig_intro_contextualizacao.png, id=725, 643.9257pt x 265.4718pt>
 File: figuras/fig_intro_contextualizacao.png Graphic file (type png)
 <use figuras/fig_intro_contextualizacao.png>
 Package pdftex.def Info: figuras/fig_intro_contextualizacao.png  used on input 
 line 19.
 (pdftex.def)             Requested size: 441.0pt x 181.81467pt.
 [2 <./figuras/fig_intro_contextualizacao.png (PNG copy)>] [3] [4] [5]
-Underfull \vbox (badness 5091) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [6]
 [7] [8]) (./Fundamentacao.tex [9] [10
@@ -1308,35 +1308,39 @@ Underfull \vbox (badness 5091) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [11]
-[12] [13] [14] [15]
-Underfull \vbox (badness 1286) has occurred while \output is active []
+[12] [13] [14]
+Underfull \vbox (badness 1436) has occurred while \output is active []
 
- [16]
-[17] [18] [19]
+ [15]
+[16] [17]
+Underfull \hbox (badness 1983) in paragraph at lines 135--136
+[]\T1/cmr/bx/n/12 Caminho e ci-clo: \T1/cmr/m/n/12 um \T1/cmr/m/it/12 ca-mi-nho
+ \T1/cmr/m/n/12 de com-pri-mento $\OML/cmm/m/it/12 k$ \T1/cmr/m/n/12 é uma sequ
+ên-cia
+ []
+
+[18] [19]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <8> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 290.
+ [20] [21] [22] [23] [24]) (./TrabalhosRelacionados.tex [25] [26]
+[27
 
-Underfull \vbox (badness 1028) has occurred while \output is active []
-
- [20]
-[21] [22] [23] [24]) (./TrabalhosRelacionados.tex [25] [26
-
-] [27] [28]
-<figuras/fig_conversao_linden.png, id=1479, 1855.93375pt x 990.70125pt>
+] [28]
+<figuras/fig_conversao_linden.png, id=1472, 1855.93375pt x 990.70125pt>
 File: figuras/fig_conversao_linden.png Graphic file (type png)
 <use figuras/fig_conversao_linden.png>
 Package pdftex.def Info: figuras/fig_conversao_linden.png  used on input line 4
 0.
 (pdftex.def)             Requested size: 405.7192pt x 216.5642pt.
  [29 <./figuras/fig_conversao_linden.png (PNG copy)>]
-<figuras/fig_iniciativa_tanagra.png, id=1505, 1004.75375pt x 632.3625pt>
+<figuras/fig_iniciativa_tanagra.png, id=1498, 1004.75375pt x 632.3625pt>
 File: figuras/fig_iniciativa_tanagra.png Graphic file (type png)
 <use figuras/fig_iniciativa_tanagra.png>
 Package pdftex.def Info: figuras/fig_iniciativa_tanagra.png  used on input line
  61.
 (pdftex.def)             Requested size: 352.80135pt x 222.03458pt.
  [30] [31 <./figuras/fig_iniciativa_tanagra.png (PNG copy)>]
-<figuras/fig_word2world.png, id=1535, 578.16pt x 495.0495pt>
+<figuras/fig_word2world.png, id=1528, 578.16pt x 495.0495pt>
 File: figuras/fig_word2world.png Graphic file (type png)
 <use figuras/fig_word2world.png>
 Package pdftex.def Info: figuras/fig_word2world.png  used on input line 86.
@@ -1346,7 +1350,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [32]
 [33 <./figuras/fig_word2world.png (PNG copy)>] [34]
-<figuras/fig_cenas_3d_scenecraft_roomplanner.png, id=1570, 578.16pt x 565.6332p
+<figuras/fig_cenas_3d_scenecraft_roomplanner.png, id=1564, 578.16pt x 565.6332p
 t>
 File: figuras/fig_cenas_3d_scenecraft_roomplanner.png Graphic file (type png)
 <use figuras/fig_cenas_3d_scenecraft_roomplanner.png>
@@ -1354,14 +1358,14 @@ Package pdftex.def Info: figuras/fig_cenas_3d_scenecraft_roomplanner.png  used
 on input line 116.
 (pdftex.def)             Requested size: 370.43839pt x 362.40965pt.
  [35 <./figuras/fig_cenas_3d_scenecraft_roomplanner.png (PNG copy)>]
-<figuras/fig_xu_constraint_arena.png, id=1593, 678.8562pt x 231.0231pt>
+<figuras/fig_xu_constraint_arena.png, id=1587, 678.8562pt x 231.0231pt>
 File: figuras/fig_xu_constraint_arena.png Graphic file (type png)
 <use figuras/fig_xu_constraint_arena.png>
 Package pdftex.def Info: figuras/fig_xu_constraint_arena.png  used on input lin
 e 137.
 (pdftex.def)             Requested size: 441.0pt x 150.07861pt.
  [36]
-<figuras/fig_xu_verbrugge_multiandar.png, id=1606, 2686.035pt x 786.94pt>
+<figuras/fig_xu_verbrugge_multiandar.png, id=1600, 2686.035pt x 786.94pt>
 File: figuras/fig_xu_verbrugge_multiandar.png Graphic file (type png)
 <use figuras/fig_xu_verbrugge_multiandar.png>
 Package pdftex.def Info: figuras/fig_xu_verbrugge_multiandar.png  used on input
@@ -1370,57 +1374,70 @@ Package pdftex.def Info: figuras/fig_xu_verbrugge_multiandar.png  used on input
  [37 <./figuras/fig_xu_constraint_arena.png (PNG copy)> <./figuras/fig_xu_verbr
 ugge_multiandar.png (PNG copy)>]
 [38]
-<figuras/fig_unrealllm_ue5.png, id=1645, 1517.67pt x 682.55pt>
+<figuras/fig_unrealllm_ue5.png, id=1638, 1517.67pt x 682.55pt>
 File: figuras/fig_unrealllm_ue5.png Graphic file (type png)
 <use figuras/fig_unrealllm_ue5.png>
 Package pdftex.def Info: figuras/fig_unrealllm_ue5.png  used on input line 170.
 
 (pdftex.def)             Requested size: 418.94865pt x 188.41525pt.
- [39 <./figuras/fig_unrealllm_ue5.png (PNG copy)>] [40] [41] [42])
-(./Metodologia.tex [43] [44
 
-] [45] [46] [47]
-LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 235.
- [48] [49]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [50]
-LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 276.
+ [39 <./figuras/fig_unrealllm_ue5.png (PNG copy)>] [40] [41]) (./Metodologia.te
+x [42]
+[43] [44
 
-Underfull \hbox (badness 3930) in paragraph at lines 276--277
+] [45] [46] [47]
+Underfull \vbox (badness 7851) has occurred while \output is active []
+
+ [48]
+[49] [50] [51]
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 309.
+
+Underfull \hbox (badness 3930) in paragraph at lines 309--310
 []\T1/cmtt/m/n/12 metadata\T1/cmr/bx/n/12 : \T1/cmr/m/n/12 ar-ma-zena os atri-b
 u-tos glo-bais da fase (\T1/cmtt/m/n/12 level_id\T1/cmr/m/n/12 , \T1/cmtt/m/n/1
 2 theme\T1/cmr/m/n/12 ,
  []
 
-[51]
+[52]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 285.
+nput line 318.
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <6.8> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 295.
- [52] [53] [54] [55] [56] [57]
-Package hyperref Info: bookmark level for unknown tcolorbox defaults to 0 on in
-put line 481.
- [58] [59]
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 328.
+ [53] [54] [55] [56]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <9> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 650.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 431.
+ [57] [58]
+Package hyperref Info: bookmark level for unknown tcolorbox defaults to 0 on in
+put line 512.
 
-Underfull \vbox (badness 3460) has occurred while \output is active []
+Underfull \vbox (badness 5302) has occurred while \output is active []
 
- [60]
-[61] [62] [63] [64] [65] [66] [67] [68] [69]
+ [59]
+[60]
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 633.
+ [61] [62] [63] [64] [65] [66] [67] [68] [69] [70] [71] [72] [73]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [70]
-[71] [72] [73] [74] [75] [76] [77]) (./Cronograma.tex [78] [79] [80
+ [74]
+[75] [76]
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-]) [81]
-[82] (./Modelo_TCC.bbl [83
+ [77]
+[78]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [79])
+(./Cronograma.tex [80] [81] [82
+
+]) [83] [84] (./Modelo_TCC.bbl [85
 
 
-] [84] [85] [86]) [87] [88
+] [86]
+[87] [88]) [89] [90
 
 ]
 \tf@toc=\write6
@@ -1444,90 +1461,91 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `Modelo_TCC.out' has not changed.
-(rerunfilecheck)             Checksum: C6055D6C9ED0D2C4DC6D6DA75599687A;28395.
+(rerunfilecheck)             Checksum: F82A3C6588FE3EBAAC841845FAD00776;28297.
  )
 (\end occurred inside a group at level 1)
 
 ### semi simple group (level 1) entered at line 105 (\begingroup)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 35402 strings out of 476158
- 676623 string characters out of 5794843
- 2226975 words of memory out of 5000000
- 56357 multiletter control sequences out of 15000+600000
- 604582 words of font info for 140 fonts, out of 8000000 for 9000
+ 35404 strings out of 476158
+ 676846 string characters out of 5794843
+ 2227975 words of memory out of 5000000
+ 56363 multiletter control sequences out of 15000+600000
+ 605727 words of font info for 141 fonts, out of 8000000 for 9000
  16 hyphenation exceptions out of 8191
- 98i,16n,107p,1944b,2742s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 98i,15n,107p,1975b,2742s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/
-tcrm0900.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/e
-crm0500.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ec
-cc1000.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ect
-t1000.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/eccc
-0900.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcbx0
-800.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt08
-00.525pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti100
-0.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0900
-.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1095.
-600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti0900.6
-00pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0900.60
-0pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.600
-pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1200.600p
-k> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1440.600pk
-> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk>
- </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk> 
-</home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1095.600pk> <
-/home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0800.600pk> </
-home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1095.600pk> </h
-ome/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti0800.600pk> </ho
-me/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0600.600pk> </hom
-e/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx0800.600pk> </home
-/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi0800.600pk> </home/
-gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx0600.600pk> </home/g
-us/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi0900.600pk> </home/gu
-s/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx0900.600pk> </home/gus
-/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> </home/gus/
-.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1000.600pk> </home/gus/.
-texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </home/gus/.t
-exlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> </home/gus/.te
-xlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/eccc1200.600pk> </home/gus/.tex
-live2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk> </home/gus/.texl
-ive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </home/gus/.texli
-ve2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/gus/.texliv
-e2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.600pk> </home/gus/.texlive
-2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx2488.600pk> </home/gus/.texlive2
-023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk> </home/gus/.texlive20
-23/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1440.600pk> </home/gus/.texlive202
-3/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1728.600pk> </home/gus/.texlive2023
-/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1728.600pk> </home/gus/.texlive2023/
-texmf-var/fonts/pk/ljfour/jknappen/ec/eccc1440.600pk> </home/gus/.texlive2023/t
-exmf-var/fonts/pk/ljfour/jknappen/ec/eccc1728.600pk></usr/share/texlive/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/ty
-pe1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
-lic/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
-sfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-mi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb
-></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/
-share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/t
-exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fon
-ts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1
-/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9
-.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><
-/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/sh
-are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/tex
-live/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/te
-xmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist
-/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Modelo_TCC.pdf (114 pages, 11048069 bytes).
+ecrm0500.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/e
+ccc1000.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ec
+cc0900.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcb
+x0900.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt
+0900.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx0
+700.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt08
+00.525pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt100
+0.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1000
+.600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1000.
+600pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1095.6
+00pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti0900.60
+0pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0900.600
+pk> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.600p
+k> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1200.600pk
+> </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1440.600pk>
+ </home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk> 
+</home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk> <
+/home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1095.600pk> </
+home/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0800.600pk> </h
+ome/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1095.600pk> </ho
+me/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti0800.600pk> </hom
+e/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0600.600pk> </home
+/gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx0800.600pk> </home/
+gus/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi0800.600pk> </home/g
+us/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx0600.600pk> </home/gu
+s/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi0900.600pk> </home/gus
+/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx0900.600pk> </home/gus/
+.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> </home/gus/.
+texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1000.600pk> </home/gus/.t
+exlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </home/gus/.te
+xlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> </home/gus/.tex
+live2023/texmf-var/fonts/pk/ljfour/jknappen/ec/eccc1200.600pk> </home/gus/.texl
+ive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk> </home/gus/.texli
+ve2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </home/gus/.texliv
+e2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/gus/.texlive
+2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.600pk> </home/gus/.texlive2
+023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx2488.600pk> </home/gus/.texlive20
+23/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk> </home/gus/.texlive202
+3/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1440.600pk> </home/gus/.texlive2023
+/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi1728.600pk> </home/gus/.texlive2023/
+texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1728.600pk> </home/gus/.texlive2023/t
+exmf-var/fonts/pk/ljfour/jknappen/ec/eccc1440.600pk> </home/gus/.texlive2023/te
+xmf-var/fonts/pk/ljfour/jknappen/ec/eccc1728.600pk></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmm
+i5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.
+pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></
+usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on Modelo_TCC.pdf (116 pages, 11037949 bytes).
 PDF statistics:
- 4874 PDF objects out of 5155 (max. 8388607)
- 2576 compressed objects within 26 object streams
- 458 named destinations out of 1000 (max. 500000)
+ 4563 PDF objects out of 5155 (max. 8388607)
+ 2468 compressed objects within 25 object streams
+ 453 named destinations out of 1000 (max. 500000)
  803 words of extra memory for PDF output out of 10000 (max. 10000000)
 

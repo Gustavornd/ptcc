@@ -9,7 +9,7 @@
 \contentsline {chapter}{\chapternumberline {1}Introdução}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Contextualização e Motivação}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Problema de Pesquisa}{3}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Hipótese de Pesquisa e Justificativa}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.3}Hipóteses de Pesquisa e Justificativa}{4}{section.1.3}%
 \contentsline {section}{\numberline {1.4}Objetivos}{7}{section.1.4}%
 \contentsline {subsection}{\numberline {1.4.1}Objetivo Geral}{7}{subsection.1.4.1}%
 \contentsline {subsection}{\numberline {1.4.2}Objetivos Específicos}{7}{subsection.1.4.2}%
@@ -31,27 +31,27 @@
 \contentsline {subsection}{\numberline {2.3.3}Geração de Representações Estruturadas}{16}{subsection.2.3.3}%
 \contentsline {section}{\numberline {2.4}Raciocínio e Ancoragem Espacial em LLMs}{17}{section.2.4}%
 \contentsline {subsection}{\numberline {2.4.1}Raciocínio Espacial}{17}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}\textit {Spatial Grounding}}{17}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.2}Ancoragem Espacial (\textit {Spatial Grounding})}{17}{subsection.2.4.2}%
 \contentsline {subsection}{\numberline {2.4.3}Limitações dos LLMs em Tarefas Espaciais Tridimensionais}{17}{subsection.2.4.3}%
 \contentsline {section}{\numberline {2.5}Representação Lógica de Fases por Grafos}{18}{section.2.5}%
 \contentsline {subsection}{\numberline {2.5.1}Conceitos Fundamentais de Teoria dos Grafos}{18}{subsection.2.5.1}%
 \contentsline {subsection}{\numberline {2.5.2}Grafos Aplicados ao \textit {Level Design}}{19}{subsection.2.5.2}%
 \contentsline {subsection}{\numberline {2.5.3}Grafos de Progressão e Dependências}{19}{subsection.2.5.3}%
-\contentsline {subsection}{\numberline {2.5.4}Estrutura Lógica versus Representação Espacial}{19}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.4}Estrutura Lógica versus Representação Espacial}{20}{subsection.2.5.4}%
 \contentsline {section}{\numberline {2.6}Representação de \textit {Layouts} Espaciais 3D}{20}{section.2.6}%
 \contentsline {subsection}{\numberline {2.6.1}Representação Modular de Ambientes}{20}{subsection.2.6.1}%
 \contentsline {subsection}{\numberline {2.6.2}Relações e Transformações Espaciais}{21}{subsection.2.6.2}%
 \contentsline {subsection}{\numberline {2.6.3}Restrições Geométricas}{21}{subsection.2.6.3}%
-\contentsline {section}{\numberline {2.7}Arquiteturas Híbridas e Geração Baseada em Restrições}{21}{section.2.7}%
-\contentsline {subsection}{\numberline {2.7.1}Sistemas Híbridos e Neuro-Simbólicos}{21}{subsection.2.7.1}%
+\contentsline {section}{\numberline {2.7}Arquiteturas Híbridas e Geração Baseada em Restrições}{22}{section.2.7}%
+\contentsline {subsection}{\numberline {2.7.1}Sistemas Híbridos e Neuro-Simbólicos}{22}{subsection.2.7.1}%
 \contentsline {subsection}{\numberline {2.7.2}Geração Baseada em Regras e Restrições}{22}{subsection.2.7.2}%
 \contentsline {subsection}{\numberline {2.7.3}Validação e Reparo de Conteúdo Gerado}{23}{subsection.2.7.3}%
 \contentsline {section}{\numberline {2.8}Validade, Navegabilidade e Solvabilidade de Fases}{23}{section.2.8}%
-\contentsline {subsection}{\numberline {2.8.1}Validade Lógica e Estrutural}{23}{subsection.2.8.1}%
-\contentsline {subsection}{\numberline {2.8.2}Validade Geométrica}{23}{subsection.2.8.2}%
+\contentsline {subsection}{\numberline {2.8.1}Validade Lógica}{23}{subsection.2.8.1}%
+\contentsline {subsection}{\numberline {2.8.2}Validade Geométrica}{24}{subsection.2.8.2}%
 \contentsline {subsection}{\numberline {2.8.3}Navegabilidade e Malhas de Navegação}{24}{subsection.2.8.3}%
 \contentsline {subsection}{\numberline {2.8.4}Busca de Caminhos (\textit {Pathfinding})}{24}{subsection.2.8.4}%
-\contentsline {subsection}{\numberline {2.8.5}Solvabilidade Estrutural de uma Fase}{24}{subsection.2.8.5}%
+\contentsline {subsection}{\numberline {2.8.5}Solvabilidade Estrutural de uma Fase}{25}{subsection.2.8.5}%
 \contentsline {subsection}{\numberline {2.8.6}Síntese Conceitual e Perspectiva Metodológica}{25}{subsection.2.8.6}%
 \contentsline {chapter}{\chapternumberline {3}Trabalhos Relacionados}{27}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Geração Procedural Baseada em Grafos, Restrições e Iniciativa Mista}{28}{section.3.1}%
@@ -66,28 +66,28 @@
 \contentsline {chapter}{\chapternumberline {4}Metodologia}{45}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Caracterização e Etapas do Método de Pesquisa}{45}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Visão Geral da Arquitetura Híbrida Proposta}{47}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Etapa A: Geração Semântica do Grafo de Progressão via LLM}{48}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Estrutura em Camadas do \textit {Prompt}}{48}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.3}Etapa A: Geração Semântica do Grafo de Progressão via LLM}{50}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Estrutura em Camadas do \textit {Prompt}}{50}{subsection.4.3.1}%
 \contentsline {subsection}{\numberline {4.3.2}Especificação Formal do Esquema JSON do Grafo de Progressão}{51}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Configuração dos Parâmetros de Inferência e Política de Transporte da API}{52}{subsection.4.3.3}%
-\contentsline {section}{\numberline {4.4}Etapa B: Validação Determinística e \textit {Loop} de Retroalimentação}{53}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Camada B1: Validação Sintática e de Integridade Referencial}{53}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Camada B2: Validação Semântica, Topológica e de Progressão Lógica}{54}{subsection.4.4.2}%
-\contentsline {subsection}{\numberline {4.4.3}Mecanismo de Retroalimentação (\textit {Feedback Loop}) e Critério de Parada}{56}{subsection.4.4.3}%
-\contentsline {section}{\numberline {4.5}Etapa C: Construção Espacial Modular 3D, Navegabilidade e Verificação}{58}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Catálogo de Módulos 3D (\textit {Prefabs}), Grade Quantizada e Escopo de Transições}{59}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.3.3}Configuração dos Parâmetros de Inferência e Política de Transporte da API}{53}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Etapa B: Validação Determinística e \textit {Loop} de Retroalimentação}{54}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Camada B1: Validação Sintática e de Integridade Referencial}{54}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Camada B2: Validação Semântica, Topológica e de Progressão Lógica}{55}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Mecanismo de Retroalimentação (\textit {Feedback Loop}) e Critério de Parada}{57}{subsection.4.4.3}%
+\contentsline {section}{\numberline {4.5}Etapa C: Construção Espacial Modular 3D, Navegabilidade e Verificação}{59}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Catálogo de Módulos 3D (\textit {Prefabs}), Grade Quantizada e Escopo de Transições}{60}{subsection.4.5.1}%
 \contentsline {subsection}{\numberline {4.5.2}Camada C1: Instanciação Espacial Modular, AABBs e \textit {Backtracking} Posicional}{61}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Camada C2: Geração da Malha de Navegação (\textit {NavMesh}) e Validação por Busca $A^*$}{63}{subsection.4.5.3}%
-\contentsline {subsection}{\numberline {4.5.4}Integração Minimalista como \textit {Addon} na Godot Engine}{66}{subsection.4.5.4}%
-\contentsline {subsection}{\numberline {4.5.5}Verificação Determinística dos Algoritmos Implementados (Etapa 2 do Método)}{67}{subsection.4.5.5}%
-\contentsline {section}{\numberline {4.6}Protocolo Experimental, Variáveis e Critérios de Avaliação}{68}{section.4.6}%
-\contentsline {subsection}{\numberline {4.6.1}Delineamento Comparativo, Paridade de Chamadas e Justificativa da Linha de Base}{68}{subsection.4.6.1}%
-\contentsline {subsection}{\numberline {4.6.2}Variáveis do Experimento e Definições Operacionais}{70}{subsection.4.6.2}%
-\contentsline {subsection}{\numberline {4.6.3}Ambiente Experimental e Parâmetros de Controle}{71}{subsection.4.6.3}%
-\contentsline {subsection}{\numberline {4.6.4}Conjunto de Cenários e \textit {Prompts} de Teste}{71}{subsection.4.6.4}%
-\contentsline {subsection}{\numberline {4.6.5}Experimento Piloto e Calibração (Etapa 4 do Método)}{73}{subsection.4.6.5}%
-\contentsline {subsection}{\numberline {4.6.6}Métricas Hierárquicas, Protocolo Estatístico e Inspeção Qualitativa}{74}{subsection.4.6.6}%
-\contentsline {section}{\numberline {4.7}Delimitação do Escopo e Trabalhos Futuros}{77}{section.4.7}%
-\contentsline {section}{\numberline {4.8}Fundamentação das Decisões Metodológicas}{77}{section.4.8}%
-\contentsline {chapter}{\chapternumberline {5}Cronograma de Execução}{81}{chapter.5}%
-\contentsline {chapter}{Refer\^encias Bibliogr\'aficas}{83}{chapter*.10}%
+\contentsline {subsection}{\numberline {4.5.3}Camada C2: Geração da Malha de Navegação (\textit {NavMesh}) e Validação por Busca $A^*$}{64}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Integração Minimalista como \textit {Addon} na Godot Engine}{69}{subsection.4.5.4}%
+\contentsline {subsection}{\numberline {4.5.5}Verificação Determinística dos Algoritmos Implementados (Etapa 2 do Método)}{70}{subsection.4.5.5}%
+\contentsline {section}{\numberline {4.6}Protocolo Experimental, Variáveis e Critérios de Avaliação}{71}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Delineamento Comparativo, Paridade de Chamadas e Justificativa da Linha de Base}{71}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Variáveis do Experimento}{73}{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {4.6.3}Ambiente Experimental e Parâmetros de Controle}{73}{subsection.4.6.3}%
+\contentsline {subsection}{\numberline {4.6.4}Conjunto de Cenários e \textit {Prompts} de Teste}{75}{subsection.4.6.4}%
+\contentsline {subsection}{\numberline {4.6.5}Experimento Piloto e Calibração (Etapa 4 do Método)}{75}{subsection.4.6.5}%
+\contentsline {subsection}{\numberline {4.6.6}Métricas de Avaliação, Análise Comparativa e Inspeção Qualitativa}{76}{subsection.4.6.6}%
+\contentsline {section}{\numberline {4.7}Delimitação do Escopo e Trabalhos Futuros}{79}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Fundamentação das Decisões Metodológicas}{80}{section.4.8}%
+\contentsline {chapter}{\chapternumberline {5}Cronograma de Execução}{83}{chapter.5}%
+\contentsline {chapter}{Refer\^encias Bibliogr\'aficas}{85}{chapter*.10}%

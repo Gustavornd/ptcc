@@ -8,9 +8,8 @@
 \addvspace {10pt}
 \contentsline {table}{\numberline {3.1}{\ignorespaces Comparação metodológica entre os principais trabalhos relacionados e a proposta deste TCC.}}{41}{table.3.1}%
 \addvspace {10pt}
-\contentsline {table}{\numberline {4.1}{\ignorespaces Especificação formal, valores-alvo planejados e protocolo de fixação do ambiente experimental, catálogo modular compacto e hiperparâmetros de controle.}}{72}{table.4.1}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Exemplos ilustrativos de requisições estruturais (\textit {prompts}) do banco de testes estratificado por nível de complexidade em árvores ramificadas.}}{74}{table.4.2}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Métricas quantitativas automatizadas para avaliação comparativa entre o Grupo Controle e o Grupo Experimental.}}{76}{table.4.3}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Síntese de rastreabilidade entre as decisões metodológicas, a Fundamentação Teórica e as lacunas dos Trabalhos Relacionados.}}{79}{table.4.4}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Parâmetros de controle e valores planejados para o ambiente experimental e o catálogo modular.}}{74}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Exemplos ilustrativos de requisições estruturais (\textit {prompts}) do banco de testes estratificado e alvos exatos de auditoria.}}{76}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Métricas quantitativas para avaliação comparativa entre o Grupo Controle e o Grupo Experimental.}}{78}{table.4.3}%
 \addvspace {10pt}
-\contentsline {table}{\numberline {5.1}{\ignorespaces Cronograma de execução das atividades previstas para o desenvolvimento do TCC~2 ao longo de seis meses (M1 a M6).}}{82}{table.5.1}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Cronograma de execução das atividades previstas para o desenvolvimento do TCC~2 ao longo de seis meses (M1 a M6).}}{84}{table.5.1}%
