@@ -1,0 +1,200 @@
+<?xml version="1.0" standalone="no"?>
+<svg id="taxonomia-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280" width="1280" height="1280" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+    <defs>
+      <style>
+        svg {
+          font-family: 'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif;
+        }
+        text {
+          font-family: 'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif;
+        }
+        text.mono, tspan.mono {
+          font-family: 'Consolas', 'JetBrains Mono', 'Courier New', monospace;
+          font-weight: 700;
+        }
+        .panel-title {
+          font-family: 'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif;
+          font-size: 42px;
+          font-weight: 800;
+          fill: #1A1A1A;
+        }
+        .subtitle {
+          font-family: 'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif;
+          font-size: 30px;
+          font-weight: 800;
+        }
+        .label-sans {
+          font-family: 'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif;
+          font-size: 22px;
+          font-weight: 700;
+        }
+        .math-node {
+          font-family: 'Georgia', 'Times New Roman', serif;
+          font-style: italic;
+          font-weight: 700;
+          font-size: 34px;
+        }
+      </style>
+      <filter id="panel-shadow" x="-3%" y="-3%" width="106%" height="108%">
+        <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.06" />
+      </filter>
+      <marker id="arrow-blue-end" viewBox="0 0 18 14" refX="5.5" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 0,1 L 17,7 L 0,13 L 4.5,7 Z" fill="#0000BF" />
+      </marker>
+      <marker id="arrow-blue-start" viewBox="0 0 18 14" refX="11.5" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 17,1 L 0,7 L 17,13 L 12.5,7 Z" fill="#0000BF" />
+      </marker>
+      <marker id="arrow-red-end" viewBox="0 0 18 14" refX="5.5" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 0,1 L 17,7 L 0,13 L 4.5,7 Z" fill="#BF0000" />
+      </marker>
+      <marker id="arrow-red-start" viewBox="0 0 18 14" refX="11.5" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 17,1 L 0,7 L 17,13 L 12.5,7 Z" fill="#BF0000" />
+      </marker>
+      <marker id="arrow-green-end" viewBox="0 0 18 14" refX="5.5" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 0,1 L 17,7 L 0,13 L 4.5,7 Z" fill="#006837" />
+      </marker>
+      <marker id="arrow-green-start" viewBox="0 0 18 14" refX="11.5" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 17,1 L 0,7 L 17,13 L 12.5,7 Z" fill="#006837" />
+      </marker>
+      <marker id="arrow-orange-end" viewBox="0 0 18 14" refX="5.5" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 0,1 L 17,7 L 0,13 L 4.5,7 Z" fill="#CC6600" />
+      </marker>
+      <marker id="arrow-orange-start" viewBox="0 0 18 14" refX="11.5" refY="7" markerWidth="18" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 17,1 L 0,7 L 17,13 L 12.5,7 Z" fill="#CC6600" />
+      </marker>
+    </defs>
+
+    <!-- Fundo Geral Branco -->
+    <rect x="0" y="0" width="1280" height="1280" fill="#FFFFFF" />
+
+    <!-- =================================================================== -->
+    <!-- PAINEL (a): Grafo Cíclico vs. Grafo Acíclico                        -->
+    <!-- =================================================================== -->
+    <g id="panel-a">
+      <rect x="24" y="24" width="604" height="604" rx="14" fill="#F8F9FA" stroke="#9E9E9F" stroke-width="2" filter="url(#panel-shadow)" />
+      <text x="46" y="72" class="panel-title">(a) Grafo Cíclico vs.</text>
+      <text x="46" y="118" class="panel-title">Grafo Acíclico</text>
+
+      <!-- Metade Esquerda: Inválido -->
+      <text x="175" y="184" text-anchor="middle" class="subtitle" fill="#BF0000">Inválido</text>
+      <path d="M 106.0,460.5 Q 112.0,296.0 178.0,296.0" fill="none" stroke="#BF0000" stroke-width="4.2" marker-end="url(#arrow-red-end)" />
+      <path d="M 244.0,331.5 Q 238.0,496.0 172.0,496.0" fill="none" stroke="#BF0000" stroke-width="4.2" marker-end="url(#arrow-red-end)" />
+      <g id="a-ca-err">
+        <rect x="54.0" y="463.0" width="104.0" height="66.0" rx="20.0" fill="#FDE4E4" stroke="#BF0000" stroke-width="3.0" />
+        <text x="106.0" y="496.0" dy="0.28em" text-anchor="middle" class="math-node" fill="#8C0000">c<tspan baseline-shift="sub" font-size="72%">a</tspan></text>
+      </g>
+      <g id="a-cb-err">
+        <rect x="192.0" y="263.0" width="104.0" height="66.0" rx="20.0" fill="#FDE4E4" stroke="#BF0000" stroke-width="3.0" />
+        <text x="244.0" y="296.0" dy="0.28em" text-anchor="middle" class="math-node" fill="#8C0000">c<tspan baseline-shift="sub" font-size="72%">b</tspan></text>
+      </g>
+
+      <!-- Divisória Central -->
+      <line x1="326" y1="148" x2="326" y2="604" stroke="#B8BDC2" stroke-width="2.2" stroke-dasharray="8,7" />
+
+      <!-- Metade Direita: Válido -->
+      <text x="477" y="184" text-anchor="middle" class="subtitle" fill="#006837">Válido</text>
+      <line x1="432.2" y1="460.9" x2="515.3" y2="340.5" stroke="#006837" stroke-width="4.4" marker-end="url(#arrow-green-end)" />
+      <g id="a-ca-ok">
+        <rect x="356.0" y="463.0" width="104.0" height="66.0" rx="20.0" fill="#D9ECE3" stroke="#006837" stroke-width="3.0" />
+        <text x="408.0" y="496.0" dy="0.28em" text-anchor="middle" class="math-node" fill="#004D29">c<tspan baseline-shift="sub" font-size="72%">a</tspan></text>
+      </g>
+      <g id="a-cb-ok">
+        <rect x="494.0" y="263.0" width="104.0" height="66.0" rx="20.0" fill="#D9ECE3" stroke="#006837" stroke-width="3.0" />
+        <text x="546.0" y="296.0" dy="0.28em" text-anchor="middle" class="math-node" fill="#004D29">c<tspan baseline-shift="sub" font-size="72%">b</tspan></text>
+      </g>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- PAINEL (b): Bloqueio Lógico                                         -->
+    <!-- =================================================================== -->
+    <g id="panel-b">
+      <rect x="652" y="24" width="604" height="604" rx="14" fill="#F8F9FA" stroke="#9E9E9F" stroke-width="2" filter="url(#panel-shadow)" />
+      <text x="674" y="78" class="panel-title">(b) Bloqueio Lógico</text>
+
+      <line x1="822.0" y1="282.0" x2="856.0" y2="282.0" stroke="#0000BF" stroke-width="3.8" marker-start="url(#arrow-blue-start)" marker-end="url(#arrow-blue-end)" />
+      <line x1="1000.0" y1="282.0" x2="1096.0" y2="282.0" stroke="#BF0000" stroke-width="4.6" marker-start="url(#arrow-red-start)" marker-end="url(#arrow-red-end)" />
+      <line x1="928.0" y1="329.0" x2="928.0" y2="449.0" stroke="#CC6600" stroke-width="3.6" stroke-dasharray="9,6" marker-start="url(#arrow-orange-start)" marker-end="url(#arrow-orange-end)" />
+      <text x="1050" y="228" text-anchor="middle" class="label-sans" font-size="21" fill="#BF0000">req. <tspan class="mono">cond_a</tspan> (&#215;)</text>
+      <g id="b-r_start">
+        <rect x="676.0" y="249.0" width="132.0" height="66.0" rx="20.0" fill="#D9ECE3" stroke="#006837" stroke-width="3.0" />
+        <text x="742.0" y="282.0" dy="0.34em" text-anchor="middle" class="mono" font-size="22" fill="#004D29">r_start</text>
+      </g>
+      <g id="b-r_hub">
+        <rect x="870.0" y="249.0" width="116.0" height="66.0" rx="20.0" fill="#E6ECFF" stroke="#0000BF" stroke-width="3.0" />
+        <text x="928.0" y="282.0" dy="0.34em" text-anchor="middle" class="mono" font-size="22" fill="#111111">r_hub</text>
+      </g>
+      <g id="b-r_goal">
+        <rect x="1110.0" y="249.0" width="124.0" height="66.0" rx="20.0" fill="#FDE4E4" stroke="#BF0000" stroke-width="3.0" />
+        <text x="1172.0" y="282.0" dy="0.34em" text-anchor="middle" class="mono" font-size="22" fill="#111111">r_goal</text>
+      </g>
+      <g id="b-r_alcove">
+        <rect x="850.0" y="463.0" width="156.0" height="66.0" rx="20.0" fill="#FFF0E0" stroke="#CC6600" stroke-width="3.0" stroke-dasharray="8,6" />
+        <text x="928.0" y="496.0" dy="0.34em" text-anchor="middle" class="mono" font-size="22" fill="#111111">r_alcove</text>
+      </g>
+      <text x="1026" y="487" text-anchor="start" class="mono" font-size="22" fill="#CC6600">optional</text>
+      <text x="1026" y="518" text-anchor="start" class="label-sans" fill="#CC6600">provê <tspan class="mono">cond_a</tspan></text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- PAINEL (c): Desconexão de Nós                                       -->
+    <!-- =================================================================== -->
+    <g id="panel-c">
+      <rect x="24" y="652" width="604" height="604" rx="14" fill="#F8F9FA" stroke="#9E9E9F" stroke-width="2" filter="url(#panel-shadow)" />
+      <text x="46" y="706" class="panel-title">(c) Desconexão de Nós</text>
+
+      <line x1="280.0" y1="855.0" x2="378.0" y2="855.0" stroke="#0000BF" stroke-width="4.2" marker-start="url(#arrow-blue-start)" marker-end="url(#arrow-blue-end)" />
+      <g id="c-r_start">
+        <rect x="106.0" y="819.0" width="160.0" height="72.0" rx="22.0" fill="#D9ECE3" stroke="#006837" stroke-width="3.0" />
+        <text x="186.0" y="855.0" dy="0.34em" text-anchor="middle" class="mono" font-size="25" fill="#004D29">r_start</text>
+      </g>
+      <g id="c-r_hub">
+        <rect x="392.0" y="819.0" width="148.0" height="72.0" rx="22.0" fill="#E6ECFF" stroke="#0000BF" stroke-width="3.0" />
+        <text x="466.0" y="855.0" dy="0.34em" text-anchor="middle" class="mono" font-size="25" fill="#111111">r_hub</text>
+      </g>
+      <g id="c-r_alcove">
+        <rect x="238.0" y="1028.0" width="176.0" height="72.0" rx="22.0" fill="#FDE4E4" stroke="#BF0000" stroke-width="3.0" />
+        <text x="326.0" y="1064.0" dy="0.34em" text-anchor="middle" class="mono" font-size="25" fill="#8C0000">r_alcove</text>
+      </g>
+      <text x="326" y="1156" text-anchor="middle" class="label-sans" font-size="25" fill="#BF0000"><tspan class="mono">r_alcove</tspan> isolado</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- PAINEL (d): Excesso de grau por papel funcional                     -->
+    <!-- =================================================================== -->
+    <g id="panel-d">
+      <rect x="652" y="652" width="604" height="604" rx="14" fill="#F8F9FA" stroke="#9E9E9F" stroke-width="2" filter="url(#panel-shadow)" />
+      <text x="674" y="700" class="panel-title">(d) Excesso de grau</text>
+      <text x="674" y="746" class="panel-title">por papel funcional</text>
+
+      <line x1="820.0" y1="984.0" x2="873.0" y2="984.0" stroke="#0000BF" stroke-width="3.6" marker-start="url(#arrow-blue-start)" marker-end="url(#arrow-blue-end)" />
+      <line x1="861.9" y1="861.5" x2="916.1" y2="940.5" stroke="#0000BF" stroke-width="3.6" marker-start="url(#arrow-blue-start)" marker-end="url(#arrow-blue-end)" />
+      <line x1="1030.1" y1="861.5" x2="975.9" y2="940.5" stroke="#0000BF" stroke-width="3.6" marker-start="url(#arrow-blue-start)" marker-end="url(#arrow-blue-end)" />
+      <line x1="1072.0" y1="984.0" x2="1019.0" y2="984.0" stroke="#CC6600" stroke-width="3.6" marker-start="url(#arrow-orange-start)" marker-end="url(#arrow-orange-end)" />
+      <line x1="946.0" y1="1120.0" x2="946.0" y2="1030.0" stroke="#BF0000" stroke-width="4.6" marker-start="url(#arrow-red-start)" marker-end="url(#arrow-red-end)" />
+      <text x="968" y="1082" text-anchor="start" class="label-sans" fill="#BF0000">5&#170; conexão (&#215;)</text>
+      <g id="d-r_hub">
+        <rect x="887.0" y="952.0" width="118.0" height="64.0" rx="19.0" fill="#FDE4E4" stroke="#BF0000" stroke-width="3.0" />
+        <text x="946.0" y="984.0" dy="0.34em" text-anchor="middle" class="mono" font-size="22" fill="#8C0000">r_hub</text>
+      </g>
+      <g id="d-r_start">
+        <rect x="674.0" y="952.0" width="132.0" height="64.0" rx="19.0" fill="#D9ECE3" stroke="#006837" stroke-width="3.0" />
+        <text x="740.0" y="984.0" dy="0.34em" text-anchor="middle" class="mono" font-size="22" fill="#004D29">r_start</text>
+      </g>
+      <g id="d-r_trial">
+        <rect x="766.0" y="786.0" width="132.0" height="64.0" rx="19.0" fill="#E6ECFF" stroke="#0000BF" stroke-width="3.0" />
+        <text x="832.0" y="818.0" dy="0.34em" text-anchor="middle" class="mono" font-size="22" fill="#111111">r_trial</text>
+      </g>
+      <g id="d-r_goal">
+        <rect x="998.0" y="786.0" width="124.0" height="64.0" rx="19.0" fill="#FDE4E4" stroke="#BF0000" stroke-width="3.0" />
+        <text x="1060.0" y="818.0" dy="0.34em" text-anchor="middle" class="mono" font-size="22" fill="#111111">r_goal</text>
+      </g>
+      <g id="d-r_alcove">
+        <rect x="1086.0" y="952.0" width="148.0" height="64.0" rx="19.0" fill="#FFF0E0" stroke="#CC6600" stroke-width="3.0" stroke-dasharray="8,6" />
+        <text x="1160.0" y="984.0" dy="0.34em" text-anchor="middle" class="mono" font-size="22" fill="#111111">r_alcove</text>
+      </g>
+      <g id="d-r_extra">
+        <rect x="878.0" y="1134.0" width="136.0" height="64.0" rx="19.0" fill="#FDE4E4" stroke="#BF0000" stroke-width="3.0" />
+        <text x="946.0" y="1166.0" dy="0.34em" text-anchor="middle" class="mono" font-size="22" fill="#8C0000">r_extra</text>
+      </g>
+    </g>
+  </svg>

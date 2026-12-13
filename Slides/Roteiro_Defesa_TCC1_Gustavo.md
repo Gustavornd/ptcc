@@ -2,510 +2,461 @@
 
 **Título:** Geração de Layouts de Fases 3D Assistida por Modelos de Linguagem de Grande Porte  
 **Autor:** Gustavo Rafael Nunes Durães  
-**Orientador:** Prof. Wagner Ferreira de Barros  
+**Orientador:** Prof. Dr. Wagner Ferreira de Barros  
 **Instituição:** Instituto Federal do Norte de Minas Gerais (IFNMG) – Campus Montes Claros  
 **Curso:** Bacharelado em Ciência da Computação · **Data:** Dezembro de 2026  
-**Duração Alvo:** **40 minutos** (25 slides) · **Apresentação de apoio:** `Defesa_TCC1_Gustavo.pptx`  
+**Apresentação de apoio:** `Defesa_TCC1_Gustavo.pptx` (**21 slides principais + 6 Apêndices**)  
+**Duração Planejada:** **26,0 minutos** em ritmo calmo e pausado *(referência de **30 min** — 4 min de folga segura)*
 
 ---
 
-## Painel de Gestão do Tempo (Checkpoints)
+## Painel de Gestão do Tempo (Checkpoints — Alinhado à Ficha de Avaliação)
 
-| Bloco | Faixa de Slides | Foco Principal | Duração | Checkpoint (Cronômetro) |
-| :--- | :--- | :--- | :---: | :---: |
-| **Bloco 1** | Slides 1 a 5 | Introdução, Problema, Hipótese (`H₁`) e Objetivos | 6,0 min | **06:00** |
-| **Bloco 2** | Slides 6 a 9 | Fundamentação Teórica e Trabalhos Relacionados | 6,0 min | **12:00** |
-| **Bloco 3** | Slides 10 a 22 | Metodologia, Arquitetura (A, B, C) e Protocolo *(Foco)* | 22,0 min | **34:00** *(23:00 após B · 30:00 após Addon)* |
-| **Bloco 4** | Slides 23 a 25 | Cronograma (Tabela 5.1), Contribuições e Encerramento | 6,0 min | **40:00** |
-| **Total** | **25 slides** | **Defesa Completa de Projeto (TCC 1)** | **40,0 min** | **40:00** |
+| Bloco | Faixa | Foco da Etapa | Planejado | Checkpoint | Guia da Ficha (30 min) |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **Bloco 1** | Slides 1–2 | Abertura e Contextualização | 2,50 min | **02:30** | 03:36 |
+| **Bloco 2** | Slides 3–4 | Problema, Lacuna e Ideia da Solução | 3,00 min | **05:30** | 03:36 |
+| **Bloco 3** | Slides 5–6 | Questão, Hipóteses (`H₁`, `H₂`) e Objetivos | 2,50 min | **08:00** | 02:24 |
+| **Bloco 4** | Slides 7–9 | Fundamentação Teórica *(Missão×Espaço, AABB/NavMesh/A*, Solvabilidade)* | 3,50 min | **11:30** | 03:36 |
+| **Bloco 5** | Slide 10 | Trabalhos Relacionados e Lacuna Científica | 2,50 min | **14:00** | 03:36 |
+| **Bloco 6** | Slides 11–18 | Metodologia, Efeito Lupa (`A → B → C1 → C2`), Verificação e Protocolo | 9,50 min | **23:30** | 10:48 |
+| **Bloco 7** | Slides 19–21 | Cronograma (`Tabela 5.1`), Contribuições e Encerramento | 2,50 min | **26:00** | 02:24 |
+| **Total** | **21 slides** | **Apresentação Principal (+ Apêndices A–F para Arguição)** | **26,0 min** | **26:00** | **30:00** |
 
-### Orientações Práticas de Condução Oral
+### Regras de Ouro de Condução Oral (Devolutiva da Prévia)
 
-- **Os slides são apoio visual, não teleprompter:** cada slide está enxuto em tópicos curtos, figuras e tabelas. Use este roteiro nos ensaios para internalizar o raciocínio e as ligações entre os slides, sem ler a tela linha por linha.
-- **Aponte sempre para a figura antes de detalhá-la:** guie o olhar da banca pelos painéis `(a)`, `(b)`, `(c)` ou pelos quadros numerados (`1 → 6`), destacando o que cada diagrama prova.
-- **Reforce o caráter de Projeto de TCC 1:** sempre fale dos experimentos (150 rodadas, testes estatísticos, cenas `.tscn` finais) como **execução planejada para o TCC 2**. No Slide 13, deixe explícito que o layout 3D no quadro 6 da Figura 4.3 é **ilustrativo**.
-- **Regra de ajuste de ritmo nos checkpoints:** se chegar ao Slide 9 além de `13:00`, enxugue brevemente exemplos verbais no Slide 11 ou 17 sem cortar as fórmulas e garantias dos Slides 15, 18, 19, 21, 22 e 23; se estiver adiantado, respire antes do Slide 12 e percorra com calma o exemplo `dungeon_sample_01` no Slide 13.
+1. **Ritmo calmo e pausas reais (`[PAUSA 2s]`):** você fechou a prévia em `28:54`, mas falando rápido demais. Agora os slides têm ~70% menos texto e o roteiro soma **26 minutos** — use os **4 minutos de folga** para respirar, falar devagar e marcar pausas claras antes de conceitos-chave.
+2. **Dê ênfase vocal nos termos centrais:** desacelere e projete a voz nas palavras em **negrito** deste roteiro (especialmente nos **Objetivos**, em **`H₁` e `H₂`**, em **AABB / *NavMesh* / `A*`** e em **`T_sucesso`**).
+3. **Costura contínua do conhecimento:** nunca "pule" de slide sem explicitar o porquê. Leia/use as frases de **Transição** para conectar: *Problema → Solução → Hipóteses/Objetivos → Fundamentação → Trabalhos Relacionados → Metodologia*.
+4. **Conduza o "Efeito Lupa" nos Slides 12 a 16:** no Slide 12, apresente o mapa completo em visão macro; nos Slides 13 a 16, aponte rapidamente para o **minimapa no topo** mostrando onde a lupa deu *zoom* antes de explicar a etapa.
+5. **Deixe detalhes numéricos finos para os Apêndices (`A`–`F`):** não recite equações de rotação ou toda a Listagem JSON na exposição principal; diga *"os detalhes formais estão disponíveis no Apêndice"*.
+6. **Reforce o caráter de Projeto de TCC 1:** experimentos (`150` execuções + `12` piloto) e cenas `.tscn` finais são etapas planejadas para o **TCC 2**.
 
 ---
 
-## Bloco 1 — Introdução, Problema, Hipótese e Objetivos (6,0 min)
+## Bloco 1 — Abertura e Contextualização (`02:30`)
 
-### Slide 1 — Capa | Tempo: 1,0 min (Acumulado: 1,0 / 40,0 min)
+### Slide 1 — Capa | Tempo: `0:30` *(Acumulado: 00:30)*
 
-- **Na tela / O que apontar:** Título completo do projeto, identificação de autor, orientador (`Prof. Wagner Ferreira de Barros`), curso e instituição (`IFNMG – Campus Montes Claros`).
+- **Na tela / O que apontar:** Título do projeto, seu nome e a identificação do orientador (`Prof. Dr. Wagner Ferreira de Barros`).
 - **Fala sugerida:**
 
-> Bom dia [ou boa tarde / boa noite] aos membros da banca examinadora e ao meu orientador, professor Wagner Ferreira de Barros. Meu nome é Gustavo Rafael Nunes Durães, sou discente do Bacharelado em Ciência da Computação aqui no IFNMG – Campus Montes Claros, e hoje apresento meu Projeto de Monografia de TCC 1, intitulado *Geração de Layouts de Fases 3D Assistida por Modelos de Linguagem de Grande Porte*.
+> Bom dia [boa tarde / boa noite] aos membros da banca examinadora e ao meu orientador, **professor doutor Wagner Ferreira de Barros**. Meu nome é Gustavo Rafael Nunes Durães, sou discente de Ciência da Computação aqui no IFNMG, campus Montes Claros.
 >
-> De forma resumida, este trabalho investiga como combinar a capacidade de Modelos de Linguagem de Grande Porte em interpretar requisições em texto livre com garantias matemáticas e geométricas implementadas na engine Godot 4.x. Ao longo dos próximos quarenta minutos, vou apresentar a motivação e o problema de pesquisa, a hipótese central, o embasamento teórico e os trabalhos relacionados, concentrando a maior parte do tempo na metodologia proposta — tanto na arquitetura neuro-simbólica quanto no protocolo experimental e no cronograma para execução no TCC 2.
+> `[PAUSA 2s]`
+>
+> Apresento hoje o meu projeto de TCC 1, intitulado ***Geração de Layouts de Fases 3D Assistida por Modelos de Linguagem de Grande Porte***. De forma direta, este trabalho investiga como unir a **interpretação em linguagem natural** de um modelo de linguagem com **garantias geométricas e lógicas determinísticas** dentro da engine Godot para geração de masmorras (dungeons).
 
-- **Pontos-chave para não esquecer:**
-  - Cumprimentar formalmente a banca e o orientador.
-  - Situar em uma frase a ideia central: arquitetura híbrida neuro-simbólica na Godot 4.x para gerar layouts de fases 3D estruturalmente válidos.
-- **Transição:** Vamos começar contextualizando por que gerar fases 3D válidas a partir de texto livre é um problema tecnicamente desafiador.
+- **Transição:** Para entender por que essa combinação é necessária, começo contextualizando o desafio de construir fases 3D.
 
 ---
 
-### Slide 2 — Contextualização e Motivação | Tempo: 1,0 min (Acumulado: 2,0 / 40,0 min)
+### Slide 2 — O Desafio do *Level Design* 3D | Tempo: `2:00` *(Acumulado: 02:30)*
 
-- **Na tela / O que apontar:** Figura 1.1: painel `(a)` mostrando o ambiente multi-salas no editor Hammer/L4D2 (Xu & Verbrugge, 2025b) e painel `(b)` mostrando a partição espacial binária clássica BSP (Shaker et al., 2016), além dos três blocos conceituais abaixo.
+- **Na tela / O que apontar:** Figura 1.1 à esquerda — primeiro o painel `(a)` (fase multi-salas real no editor Hammer/L4D2), depois o painel `(b)` (partição BSP procedural) — e os três cards à direita.
 - **Fala sugerida:**
 
-> Na concepção de jogos digitais, projetar uma fase 3D exige articular duas dimensões muito distintas, como apontado por Dormans: de um lado, a **missão**, isto é, a organização lógica de progressão, chaves e desafios; de outro, o **espaço**, que é a materialização física dessas áreas em coordenadas tridimensionais. Fazer esse posicionamento e validá-lo manualmente em ℝ³ consome muito tempo de equipe.
+> Projetar uma fase tridimensional vai muito além da aparência visual. Como vemos aqui no painel **(a)** da Figura 1.1, uma fase 3D real precisa coordenar duas dimensões ao mesmo tempo: a **missão** — que é a lógica de progressão, chaves e objetivos — e o **espaço físico**, que são as salas e corredores encaixados sem colisões em três dimensões. Fazer tudo isso manualmente tem um custo alto.
 >
-> A Geração Procedural de Conteúdo clássica — como a partição espacial binária ilustrada aqui na Figura 1.1, painel `(b)`, ou gramáticas formais — resolve bem a geometria conectada, mas depende de regras codificadas de forma rígida e não aceita intenções descritas em linguagem natural. Em contraste, o painel `(a)` ilustra o tipo de estrutura multi-salas com fluxo de travessia que queremos controlar de maneira intuitiva via LLMs. Só que uma fase de jogo não é um ativo meramente estético: ela é um **artefato estritamente funcional**. Se houver colisão bloqueando uma passagem ou uma dependência impossível, a fase simplesmente quebra e exige reparo manual custoso.
+> `[PAUSA 2s]`
+>
+> Para reduzir esse esforço, a **PCG clássica** — ilustrada no painel **(b)** pela partição BSP — garante estrutura geométrica válida, mas exige **regras formais rígidas**, codificadas manualmente, e não responde a descrições intuitivas em texto.
+>
+> Por outro lado, os **LLMs** oferecem controle imediato por **linguagem natural**. Porém, uma fase de jogo não é uma imagem decorativa: ela é um **artefato estritamente funcional**. Se o modelo gerar objeto plausível, mas sem garantia estrutural, a fase simplesmente não funciona.
 
-- **Pontos-chave para não esquecer:**
-  - Diferenciar **missão** (lógica) vs. **espaço** (físico) segundo Dormans (2010).
-  - Apontar o painel `(a)` (multi-salas real, Hammer/L4D2) e o painel `(b)` (BSP clássica geométrica sem noção de missão).
-  - Destacar que fases são **artefatos estritamente funcionais**, não apenas visuais.
-- **Transição:** Mas por que exatamente pedir diretamente ao LLM que gere uma fase 3D falha com tanta frequência? É isso que delimita o nosso problema de pesquisa.
+- **Transição:** Mas o que acontece na prática quando pedimos diretamente a um LLM que construa uma fase 3D completa? É exatamente esse o nosso problema de pesquisa.
 
 ---
 
-### Slide 3 — Problema de Pesquisa: Falta de *Spatial Grounding* em 3D | Tempo: 1,5 min (Acumulado: 3,5 / 40,0 min)
+## Bloco 2 — Problema, Lacuna e Ideia da Solução (`03:00` | Acumulado: `05:30`)
 
-- **Na tela / O que apontar:** Figura 1.2 na direita, percorrendo de `(a)` até `(c)`: colisão com `V_overlap > 0` em `(a)`, corte na *NavMesh* mesmo com `V_overlap = 0` em `(b)`, e dependência circular da chave atrás da porta em `(c)`; em seguida, apontar o card azul inferior com a Questão Central de Pesquisa.
+### Slide 3 — O Problema: Falta de Ancoragem Espacial em ℝ³ | Tempo: `1:30` *(Acumulado: 04:00)*
+
+- **Na tela / O que apontar:** Percorra os 3 cards visuais da esquerda para a direita (`1. Colisão 3D`, `2. NavMesh Obstruída`, `3. Deadlock Lógico`) e finalize apontando a faixa vermelha da **Causa raiz** na base.
 - **Fala sugerida:**
 
-> O cerne do problema está na falta de *spatial grounding* nos LLMs atuais. Como operam por predição autorregressiva de tokens, não possuem motor geométrico nativo em ℝ³ nem garantem invariantes métricos, como aponta Feng e colaboradores. Ao pedir progressão lógica e coordenadas tridimensionais ao mesmo tempo, ocorrem três classes de falha mostradas na Figura 1.2: em `(a)`, *clipping* com sobreposição geométrica positiva; em `(b)`, mesmo com `V_overlap = 0`, obstrução rompendo a *NavMesh*; e em `(c)`, exemplo inspirado em Dormans, a falha lógica da chave `c₁` atrás da própria porta que exige `c₁`, gerando *deadlock*.
+> Quando o LLM tenta gerar a lógica e as coordenadas tridimensionais ao mesmo tempo, surgem **três classes distintas de falha**, mostradas nestes três quadros.
 >
-> Além disso, métodos 3D recentes restringem-se a cômodos únicos *offline*, arenas abertas ou bancos estáticos. Formulamos, assim, nossa questão central: **em que medida uma arquitetura híbrida — LLM gerando apenas o grafo lógico e algoritmos determinísticos validando lógica, instanciando módulos e auditando navegabilidade — aumenta a proporção de layouts 3D válidos nas três classes e aderentes ao pedido, frente à geração direta?**
+> Primeiro, à esquerda: **colisão 3D, ou *clipping*** — duas salas se sobrepõem no espaço ou ficam com conectores desalinhados.
+>
+> Segundo, ao centro: mesmo sem colisão entre paredes, pode haver **obstrução do caminho** — a passagem existe na planta, mas algum bloqueio impede que um agente atravesse fisicamente.
+>
+> E terceiro, à direita: o ***deadlock* lógico** — por exemplo, a chave `c₁` é colocada dentro da sala objetivo, atrás da própria porta que exige `c₁` para abrir.
+>
+> `[PAUSA 2s]`
+>
+> E qual é a **causa raiz** disso? LLMs operam prevendo sequências de tokens textuais: eles **não possuem um motor geométrico nativo em ℝ³** capaz de enxergar volumes ou calcular rotas físicas.
 
-- **Pontos-chave para não esquecer:**
-  - Apontar cada painel da Figura 1.2: `(a)` *clipping*, `(b)` corte na *NavMesh* mesmo com `V_overlap = 0`, `(c)` chave `c₁` atrás da porta `req. c₁`.
-  - Citar déficit de *spatial grounding* (predição autorregressiva sem motor geométrico; Feng et al., 2026).
-  - Ler/formular fielmente a Questão Central de Pesquisa (Seção 1.2).
-- **Transição:** Para responder objetivamente a essa pergunta, definimos nossa hipótese de pesquisa e a arquitetura de solução que veremos no próximo slide.
+- **Transição:** Se o modelo de linguagem não enxerga geometria tridimensional, qual é o caminho para resolver esse problema? Separar responsabilidades.
 
 ---
 
-### Slide 4 — Hipótese de Pesquisa (`H₁`) e Ideia da Solução | Tempo: 1,5 min (Acumulado: 5,0 / 40,0 min)
+### Slide 4 — A Solução: Geração Direta × Arquitetura Híbrida | Tempo: `1:30` *(Acumulado: 05:30)*
 
-- **Na tela / O que apontar:** Figura 1.3 no topo (contraste entre a faixa vermelha superior — Geração Direta — e a faixa verde/azul inferior — Arquitetura Híbrida Proposta sobre `dungeon_sample_01`), e os dois cards inferiores (`H₁` e *Feedback Loop*).
+- **Na tela / O que apontar:** Primeiro a trilha vermelha superior (**Geração Direta**); depois a trilha verde inferior (**Arquitetura Híbrida Proposta**), destacando o retorno lógico abaixo do bloco `LLM ↔ Godot`; por fim, a faixa azul na base respondendo *por que delegar coordenadas*.
 - **Fala sugerida:**
 
-> Nossa hipótese de pesquisa `H₁` estabelece que confinar o LLM estritamente ao planejamento conceitual de um grafo de progressão em JSON — proibindo a geração de coordenadas 3D — e delegar a validação lógica, o encaixe modular com detecção de colisões e a auditoria de *NavMesh* com busca A* a algoritmos determinísticos na Godot eleva significativamente tanto a validade estrutural simultânea quanto o sucesso efetivo aderente ao pedido já em chamada única (`k = 1`), quando comparada à geração direta. Além disso, prevemos que o laço determinístico de retroalimentação até `N_max` reduz ainda mais as falhas lógicas residuais.
+> Este contraste resume a nossa proposta. Na trilha superior, temos a **Geração Direta**, que será a nossa **linha de base**: o LLM recebe o pedido em texto e tenta gerar tudo de uma vez — grafo lógico **mais coordenadas 3D** — ficando sujeito a *clipping*, bloqueios e *deadlocks*.
 >
-> A Figura 1.3 contrasta exatamente os dois caminhos sobre o mesmo exemplo, `dungeon_sample_01`. Na faixa superior, que será o nosso Grupo Controle, o LLM recebe o texto e tenta emitir grafo e poses `(x, y, z, θ)` em uma tacada, ficando vulnerável a sobreposições e bloqueios. Na faixa inferior, o LLM planeja apenas o grafo JSON abstrato; os validadores checam árvore, DAG de dependências e alcance, devolvendo diagnósticos ao LLM se houver erro lógico; aprovado o grafo, o construtor instancia módulos em AABBs disjuntas e audita a *NavMesh* com A*, sem nunca recorrer à remoção destrutiva de salas ou objetos. Essa expectativa se ancora em números reais da literatura: Xu e Verbrugge registraram em 2025a apenas 25,38% de correspondência em restrições espaciais relacionais e 9,5% de chaves inalcançáveis com Têmpera Simulada, e em 2025b ainda observaram 3,47% de fases irreparáveis mesmo após remoção destrutiva na Unity.
+> Na trilha inferior, temos a **Arquitetura Híbrida Proposta**. Aqui, o LLM atua exclusivamente como **planejador semântico**: ele gera **apenas a missão, o objetivo**, sem nenhuma coordenada espacial.
+>
+> `[PAUSA 2s]`
+>
+> Em seguida, todo o trabalho exato passa para a **Godot**: ela valida a missão — devolvendo diagnósticos ao LLM se houver erro —, instancia os módulos 3D sem colisão e audita a navegabilidade antes de entregar uma **Cena `.tscn` válida**.
+>
+> E por que delegar as coordenadas ao algoritmo em vez de tentar forçar o LLM a acertá-las? Porque restrições geométricas exatas são **decidíveis deterministicamente por código**, e não por probabilidade sobre texto.
 
-- **Pontos-chave para não esquecer:**
-  - Enfatizar comparação justa inicial em `k = 1` antes de medir o ganho do *feedback loop* (`k ≤ N_max`).
-  - Destacar **zero remoção destrutiva** de ativos (diferencial contra pós-processamento destrutivo).
-  - Citar corretamente os números de sustentação: Xu & Verbrugge (2025a: **25,38% de correspondência relacional**, **9,5% chaves inalcançáveis**; 2025b: **3,47% irreparáveis**).
-- **Transição:** A partir dessa hipótese, desdobramos o objetivo geral e os quatro objetivos específicos que guiam o estudo.
+- **Transição:** *[Checkpoint 05:30]* Com o problema e a ideia da solução bem definidos, apresento agora a questão científica, as hipóteses e os objetivos que orientam este trabalho.
 
 ---
 
-### Slide 5 — Objetivos (Geral e Específicos) | Tempo: 1,0 min (Acumulado: 6,0 / 40,0 min)
+## Bloco 3 — Questão, Hipóteses e Objetivos (`02:30` | Acumulado: `08:00`)
 
-- **Na tela / O que apontar:** Card superior com o Objetivo Geral e a grade 2×2 com os 4 Objetivos Específicos enumerados de 1 a 4.
+### Slide 5 — Questão de Pesquisa e Hipóteses (`H₁` e `H₂`) | Tempo: `1:15` *(Acumulado: 06:45)*
+
+- **Na tela / O que apontar:** Leia com calma a faixa azul-marinho no topo (**Questão Central**); depois aponte sucessivamente os dois cards abaixo (`H₁` à esquerda e `H₂` à direita).
 - **Fala sugerida:**
 
-> Nosso Objetivo Geral sintetiza a questão de pesquisa: investigar se essa arquitetura híbrida — LLM restrito ao grafo JSON mais validação, construção modular e *NavMesh*/A* determinísticos na Godot — amplia a taxa de layouts 3D simultaneamente válidos e aderentes ao pedido em comparação à geração direta.
+> Nossa questão central investiga exatamente o ganho dessa separação: **uma arquitetura híbrida — com o LLM no âmbito lógico e a Godot validando e construindo em 3D — eleva a validade simultânea e a aderência ao pedido frente à geração direta?**
 >
-> Seguindo a orientação metodológica de Wazlawick, separamos as tarefas operacionais de engenharia, que integram a Metodologia, dos quatro Objetivos Específicos propriamente científicos: primeiro, comparar as taxas de validade lógica, geométrica, navegacional e composta sob orçamento rigorosamente idêntico de `k = 1`; segundo, realizar um estudo ablativo comparando `k = 1` contra `k ≤ N_max` para isolar quanto o *feedback loop* contribui na correção de falhas lógicas; terceiro, investigar como o aumento da complexidade estrutural em três estratos impacta a confiabilidade de ambas as abordagens; e quarto, medir o sucesso efetivo com aderência ao pedido, as latências por etapa e o consumo de tokens, complementados por inspeção visual descritiva dentro do editor da Godot.
+> `[PAUSA 2s]`
+>
+> Para responder a essa pergunta, formulamos duas hipóteses explícitas:
+>
+> Na hipótese **`H₁`**, prevemos que confinar o LLM à **missão** e delegar validação e *montagem 3D* à Godot **aumenta a validade estrutural e a aderência já sob o mesmo orçamento de uma única entrada (`k = 1`)**.
+>
+> E na hipótese **`H₂`**, prevemos que o mecanismo de **retroalimentação iterativa**, devolvendo diagnósticos determinísticos ao modelo até um teto `N_max`, **reduz ainda mais as falhas sintáticas, topológicas e lógicas nos grafos**.
 
-- **Pontos-chave para não esquecer:**
-  - Reforçar a distinção de Wazlawick (2014): implementar o addon não é o fim científico; é o instrumento para responder aos 4 objetivos específicos.
-  - Destacar o equilíbrio entre validade técnica, ablação (`k = 1` vs. `k ≤ N_max`), escalonamento em 3 níveis e custo computacional/visual.
-- **Transição:** *[Checkpoint 06:00]* Com o problema, a hipótese e os objetivos bem delimitados, passo agora ao Bloco 2, com os fundamentos teóricos e o mapeamento dos trabalhos relacionados.
+- **Transição:** A partir dessas duas hipóteses, estruturamos o objetivo geral e os quatro objetivos específicos científicos.
 
 ---
 
-## Bloco 2 — Fundamentação Teórica e Trabalhos Relacionados (6,0 min)
+### Slide 6 — Objetivos do Trabalho | Tempo: `1:15` *(Acumulado: 08:00)*
 
-### Slide 6 — Dissociação Missão vs. Espaço em Três Níveis | Tempo: 1,5 min (Acumulado: 7,5 / 40,0 min)
-
-- **Na tela / O que apontar:** Figura 2.1 na direita, mostrando de `(a)` para `(c)` a mesma fase `dungeon_sample_01`: `(a)` grafo lógico `G`, `(b)` planta 2D no plano `XZ` sobre a grade `u_grid = 4 m`, e `(c)` vista isométrica 3D ilustrativa no pavimento `y = 0`; depois apontar os 3 cards da esquerda.
+- **Na tela / O que apontar:** Faixa superior com o **Objetivo Geral** e, em seguida, cada um dos quatro pilares numerados (`01` a `04`), fazendo uma micropausa em cada um para dar ênfase.
 - **Fala sugerida:**
 
-> A base conceitual que sustenta o confinamento do LLM vem dos trabalhos clássicos de Dormans e de van der Linden, Lopes e Bidarra sobre geração procedural de masmorras: a **dissociação entre missão e espaço**. A ideia central é impedir que escolhas narrativas ou causais fiquem presas prematuramente a coordenadas espaciais fixas.
+> O nosso **Objetivo Geral** é claro: investigar se a **arquitetura híbrida** entre LLM e Godot aumenta de fato a **validade estrutural simultânea** — lógica, geométrica e de navegabilidade — e a **aderência ao pedido**, em comparação à geração direta.
 >
-> Na Figura 2.1, ilustramos essa separação em três níveis de abstração sobre o mesmo exemplo `dungeon_sample_01`. No painel `(a)`, temos apenas o grafo de progressão `G`, com sala inicial, um *hub* central, uma sala de desafio que provê uma condição, uma ala opcional e o objetivo trancado por essa condição. Veja que, nesse nível, não existe norte, sul ou metros — existem apenas relações causais e adjacências. Já no painel `(b)`, esse grafo abstrato é projetado em planta ortogonal no plano `XZ` sobre uma grade modular de passo `u_grid = 4 m`, mostrando que o **mesmo** grafo `G` admite múltiplas realizações geométricas igualmente válidas, desde que respeitem conectividade e ausência de colisões. Por fim, o painel `(c)` ilustra a realização volumétrica correspondente no pavimento `y = 0`. Na nossa arquitetura, o LLM trabalha exclusivamente no nível `(a)`, enquanto os níveis `(b)` e `(c)` ficam inteiramente a cargo de algoritmos determinísticos na Godot.
+> `[PAUSA 2s]`
+>
+> Para cumprir esse objetivo de forma científica, sem confundi-lo com tarefas de implementação, definimos **quatro objetivos específicos**:
+>
+> **01 · Comparar em paridade:** confrontar as taxas de validade lógica, geométrica, navegacional e composta sob orçamento idêntico de uma única chamada;
+>
+> **02 · Isolar a retroalimentação:** verificar quanto o laço iterativo recupera falhas no grafo lógico;
+>
+> **03 · Variar a complexidade:** avaliar como as duas abordagens se comportam diante de **três níveis crescentes de complexidade estrutural**;
+>
+> **04 · Avaliar sucesso efetivo e custo:** medir aderência exata ao pedido, tempo de execução e *tokens*, complementados por inspeção visual.
 
-- **Pontos-chave para não esquecer:**
-  - Citar Dormans (2010) e van der Linden et al. (2013, 2014).
-  - Ressaltar a relação um-para-muitos entre o grafo `G` e múltiplas plantas válidas no pavimento `y = 0` (`u_grid = 4 m`).
-  - Fixar a divisão: LLM = nível `(a)`; Godot = níveis `(b)` e `(c)`.
-- **Transição:** Mas garantir cada uma dessas dimensões isoladamente ainda não basta para ter uma fase estruturalmente utilizável; precisamos entender por que validá-las em conjunto é indispensável.
+- **Transição:** *[Checkpoint 08:00]* Mas para que essa separação entre LLM e Godot funcione com rigor técnico, quais conceitos teóricos precisamos amarrar? Nos próximos três slides, mostro exatamente os **três pilares conceituais** que resolvem os desafios que acabamos de levantar.
 
 ---
 
-### Slide 7 — Tríplice Dissociação da Solvabilidade Estrutural | Tempo: 1,5 min (Acumulado: 9,0 / 40,0 min)
+## Bloco 4 — Fundamentação Teórica Conectada ao Problema (`03:30` | Acumulado: `11:30`)
 
-- **Na tela / O que apontar:** Figura 2.3 à esquerda (Casos A, B e C, e o diagrama de interseção da Solvabilidade Estrutural no rodapé da imagem); à direita, os dois cards de síntese formal.
+### Slide 7 — Pilar 1: Dissociação Missão × Espaço | Tempo: `1:00` *(Acumulado: 09:00)*
+
+- **Na tela / O que apontar:** Faixa no topo conectando ao problema (*"Como tirar o LLM do ℝ³?"*); depois percorra os painéis `(a)`, `(b)` e `(c)` da Figura 2.1; feche nos dois cards da base (`Missão → LLM` e `Espaço → Godot`).
 - **Fala sugerida:**
 
-> Um ponto teórico importante da Seção 2.6.5 que guia toda a nossa auditoria é que nenhuma das três classes de validade implica automaticamente as outras. A Figura 2.3 demonstra essa **tríplice dissociação** com três contraexemplos simples.
+> Como tiramos o LLM do espaço tridimensional sem perder o controle da fase? Apoiando-nos no princípio clássico de **Dormans (2010)**: a **dissociação entre missão e espaço**.
 >
-> No **Caso A**, as salas não se sobrepõem (`V_overlap = 0`), portanto o layout é geometricamente válido; porém, um estreitamento ou desnível na soleira rompe a malha de navegação durante a voxelização, tornando a passagem não navegável. No **Caso B**, ocorre o oposto: a geometria está limpa e o algoritmo A* encontra caminho físico na *NavMesh* entre início e fim, mas a progressão falha logicamente porque a chave continua presa após a porta trancada, gerando um *softlock*. Já no **Caso C**, o grafo lógico é perfeito como DAG, mas ao instanciar no espaço o corredor acaba colidindo ou bloqueando outra sala em ℝ³.
->
-> Por isso, definimos formalmente a **Solvabilidade Estrutural** como a conjunção simultânea das três propriedades: Validade Lógica — com o grafo de dependências `G_dep` acíclico e alcance verificado —, Validade Geométrica com sobreposição nula, e Navegabilidade garantida por A* sobre a *NavMesh*. Fazemos ainda um alerta conceitual importante: solvabilidade estrutural é **pré-requisito necessário** à jogabilidade, mas não se confunde com jogabilidade plena, que envolveria balanceamento de combate, ritmo e testes com jogadores humanos.
+> A Figura 2.1 mostra essa separação no exemplo `dungeon_sample_01`:
+> - No painel **(a)** temos a **missão**: um grafo puramente lógico de cinco salas, um *hub*, uma ala opcional e uma dependência causal. Aqui **não existe coordenada nem metro** — esse é o **papel do LLM**.
+> - Nos painéis **(b)** e **(c)**, esse mesmo grafo é materializado como **espaço** em uma grade modular de **4 metros** no pavimento `y = 0`, onde um único grafo admite várias plantas válidas sem colisão — esse passa a ser o **papel da Godot**.
 
-- **Pontos-chave para não esquecer:**
-  - Percorrer os três casos da Figura 2.3: Caso A (`V_overlap = 0` sem *NavMesh*), Caso B (`A*` passa, mas *softlock* lógico), Caso C (grafo bom, bloqueio geométrico em ℝ³).
-  - Fórmula conceitual: `Solvabilidade Estrutural = Validade Lógica ∧ Validade Geométrica ∧ Navegabilidade`.
-  - Distinguir claramente pré-requisito estrutural de jogabilidade plena.
-- **Transição:** Com esse referencial formal estabelecido, podemos analisar com rigor onde estão os trabalhos relacionados e qual lacuna este TCC pretende cobrir.
+- **Transição:** Bem, uma vez que a Godot assume o espaço no painel `(b)` e `(c)`, quais técnicas garantem que esse espaço seja livre de colisões e realmente atravessável? É o segundo pilar.
 
 ---
 
-### Slide 8 — Trabalhos Relacionados: Estado da Arte e Limitações em 3D | Tempo: 1,5 min (Acumulado: 10,5 / 40,0 min)
+### Slide 8 — Pilar 2: AABBs, *NavMesh* e Algoritmo `A*` | Tempo: `1:30` *(Acumulado: 10:30)*
 
-- **Na tela / O que apontar:** Os três cards da esquerda agrupando a evolução da literatura (Clássicos, LLMs em 2D, LLMs em 3D) e, à direita, a Figura 3.4 painel `(a)` (Feng et al., 2026) no topo e a Figura 3.6 (Xu & Verbrugge, 2025b) na base.
+- **Na tela / O que apontar:** Percorra as 3 colunas visuais da esquerda para a direita apontando o mini-diagrama de cada uma (`AABB`, `NavMesh`, `Algoritmo A*`), depois aponte a faixa inferior respondendo *"Por que essa escolha?"*.
 - **Fala sugerida:**
 
-> Revisamos três vertentes no Capítulo 3. Métodos **clássicos** em grafos e restrições — como van der Linden e *Tanagra* — trazem garantias formais, mas dependem de regras manuais rígidas ou domínio 2D. Já **LLMs em grades 2D**, como *Word2World* e *Narrative-to-Scene*, acoplam reparo algorítmico e busca A*, porém em matrizes planas.
+> Para auditar o espaço gerado na Godot, combinamos três técnicas clássicas com papéis muito bem definidos.
 >
-> No **espaço 3D contínuo**, vemos o dilema ilustrado à direita. Sistemas de interiores como *RoomPlanner* resolvem colisões e A* por nuvem de pontos, mas em cômodo único *offline* (~20 min), enquanto Feng e colaboradores, na Figura 3.4(a), mostram geradores textuais falhando por colisões e objetos flutuantes. *UnrealLLM* foca em terrenos abertos na UE5 sem grafo de missão. Já Xu e Verbrugge, na Unity, ou mantêm o prompt em arena única via Têmpera Simulada com apenas 25,38% de aderência relacional e 9,5% de chaves inalcançáveis (2025a), ou suportam múltiplos andares, na Figura 3.6 (2025b), movendo o LLM para bancos *offline* e usando remoção destrutiva — ainda com 3,47% irreparáveis.
+> `[PAUSA 2s]`
+>
+> Primeiro, à esquerda, a **AABB** — *Axis-Aligned Bounding Box* — é simplesmente uma caixa retangular envoltória alinhada aos eixos da grade. Como suas faces acompanham os eixos, o teste de interseção entre duas salas é **exato e imediato**: ele garante que não haverá **nenhum *clipping* geométrico**.
+>
+> Segundo, no centro, está a ***NavMesh*** — a malha de navegação. Diferente da geometria visual bruta, a *NavMesh* calcula a superfície poligonal **realmente caminhável** descontando uma margem equivalente ao **raio físico do agente**. É isso que revela portas estreitas demais ou obstáculos no corredor que passariam despercebidos por uma simples checagem de AABBs.
+>
+> Terceiro, à direita, entra o **Algoritmo `A*`**: uma busca heurística determinística de **caminho mínimo** executada diretamente sobre os polígonos da *NavMesh*. Ele **prova** que existe uma trajetória contínua ligando o início, todas as salas e o objetivo.
+>
+> `[PAUSA 2s]`
+>
+> **E por que escolhemos esse trio?** Porque ele é **100% determinístico**, **nativo na Godot** via *Recast*, rápido e reprodutível — dispensando simular *bots* estocásticos para testar cada fase.
 
-- **Pontos-chave para não esquecer:**
-  - Apontar as duas figuras à direita: Fig. 3.4(a) (colisões/objetos flutuantes em LayoutGPT/LayoutVLM, Feng et al., 2026) e Fig. 3.6 (pipeline multiandar *offline* + remoção destrutiva na Unity, Xu & Verbrugge, 2025b).
-  - Deixar nítido o dilema no estado da arte 3D: arena única sob demanda vs. multi-salas com LLM apenas *offline* e reparo destrutivo.
-- **Transição:** A tabela do próximo slide organiza essa comparação lado a lado e posiciona exatamente a proposta deste TCC.
+- **Transição:** Agora juntamos a parte lógica com a física no terceiro pilar: como essas três validações independentes se combinam?
 
 ---
 
-### Slide 9 — Síntese Comparativa e Posicionamento deste TCC | Tempo: 1,5 min (Acumulado: 12,0 / 40,0 min)
+### Slide 9 — Pilar 3: Solvabilidade Estrutural | Tempo: `1:00` *(Acumulado: 11:30)*
 
-- **Na tela / O que apontar:** Tabela comparativa no topo (baseada na Tabela 3.1 do TCC), destacando principalmente a linha final em azul claro (**Proposta deste TCC**), seguida pelos 4 cards de posicionamento na base.
+- **Na tela / O que apontar:** Os 3 blocos superiores ligados pelo sinal **`∧`** apontando para **`= SOLVABILIDADE ESTRUTURAL`**, e por fim a faixa âmbar de escopo na base.
 - **Fala sugerida:**
 
-> Esta tabela sintetiza o cruzamento da Tabela 3.1 do texto considerando representação, geração espacial, tratamento de colisões, *NavMesh*/lógica e controle autoral. Observe que, enquanto métodos clássicos não oferecem controle por linguagem natural e geradores 2D ficam limitados a matrizes planas, as abordagens 3D existentes ou se concentram em cômodo único *offline*, ou em terrenos sem missão, ou dependem de penalidades flexíveis em Têmpera Simulada seguidas de remoção destrutiva de objetos quando algo obstrui a passagem.
+> O terceiro conceito que amarra nossa auditoria é que **nenhuma das três dimensões implica as outras**. Uma fase sem colisões (`V_overlap = 0`) pode ter uma porta bloqueada para a *NavMesh*. E uma fase com caminho livre no `A*` ainda pode estar logicamente travada por um *deadlock* no grafo.
 >
-> É exatamente nessa interseção que este trabalho se posiciona em quatro diferenciais objetivos, destacados nos cards abaixo. Primeiro, preservamos geração **sob demanda em linguagem natural para masmorras 3D multi-salas**, dispensando bancos estáticos pré-computados. Segundo, substituímos penalidades estocásticas por **encaixe modular rígido com AABBs disjuntas** e *backtracking*, sem nenhuma remoção destrutiva de ativos. Terceiro, unificamos na mesma execução verificação causal em DAG (`G_dep`), conectividade da rota principal (`G_req`) e auditoria síncrona de ***NavMesh* com busca A*** dentro da Godot. Quarto, priorizamos a iniciativa mista do desenvolvedor entregando **cenas `.tscn` nativas e editáveis** com herança preservada dos *prefabs*.
+> Por isso definimos a **Solvabilidade Estrutural** como a **conjunção obrigatória** das três propriedades: **Validade Lógica ∧ Validade Geométrica ∧ Navegabilidade**.
+>
+> `[PAUSA 2s]`
+>
+> E faço aqui uma fronteira conceitual honesta: a solvabilidade estrutural é um **pré-requisito necessário** para que a fase seja jogável, mas ela **não mede diversão, ritmo ou balanceamento de combate** — o foco deste TCC é garantir primeiro a integridade estrutural.
 
-- **Pontos-chave para não esquecer:**
-  - Destacar os 4 pilares na base: (1) 3D multi-salas sob demanda; (2) garantias rígidas AABB sem remoção destrutiva; (3) DAG + *NavMesh*/A* na Godot; (4) cenas `.tscn` editáveis preservando herança.
-- **Transição:** *[Checkpoint 12:00]* Fechado o referencial teórico e o posicionamento da pesquisa, entro agora no foco principal desta apresentação: a Metodologia, onde detalho o método científico, as etapas técnicas da arquitetura e o protocolo experimental.
+- **Transição:** *[Checkpoint 11:30]* Com esses três pilares claros, podemos olhar para a literatura e ver exatamente o que falta nos trabalhos existentes.
 
 ---
 
-## Bloco 3 — Metodologia [Foco Principal] (22,0 min)
+## Bloco 5 — Trabalhos Relacionados e Lacuna Científica (`02:30` | Acumulado: `14:00`)
 
-### Slide 10 — Divisor: Metodologia de Pesquisa e Arquitetura Híbrida | Tempo: 0,5 min (Acumulado: 12,5 / 40,0 min)
+### Slide 10 — Diferenças entre Abordagens e a Lacuna | Tempo: `2:30` *(Acumulado: 14:00)*
 
-- **Na tela / O que apontar:** Os três cards de navegação do Bloco 3: `1. Método em 6 Etapas`, `2. Etapas A, B e C` e `3. Protocolo Experimental`.
+- **Na tela / O que apontar:** Matriz visual (`✓ / ~ / ✗`) linha por linha — foque nas diferenças e deficiências principais sem recitar métricas numéricas de cabeça (números exatos estão no Apêndice E) — destacando a última linha azul (**Este TCC**) e a faixa da **Lacuna** na base.
 - **Fala sugerida:**
 
-> Entro agora no bloco principal da defesa — slides 10 a 22 — dividido em três eixos: primeiro, o método científico em seis etapas segundo Wazlawick; segundo, o pipeline técnico das Etapas A, B e C dentro da Godot 4.x; e terceiro, a verificação algorítmica, o protocolo experimental controlado e os limites de escopo para o TCC 2.
+> Em vez de listar dezenas de parâmetros, esta matriz sintetiza as **principais diferenças** entre as vertentes da literatura e o que este trabalho propõe — os números detalhados dos estudos estão no Apêndice E.
+>
+> `[PAUSA 2s]`
+>
+> Na primeira linha, a **PCG clássica** baseada em grafos, como *van der Linden e colaboradores*, oferece garantias formais, mas depende de **gramáticas manuais rígidas** e não gera a partir de linguagem natural nem audita *NavMesh* 3D.
+>
+> Na segunda linha, trabalhos recentes com **LLMs em 2D**, como o *Word2World*, trazem geração por texto e reparo com busca `A*`, mas ficam **restritos a grades planas 2D**.
+>
+> Já quando olhamos para **LLMs em 3D**, vemos duas limitações claras: abordagens de interiores como o *RoomPlanner* resolvem **um único cômodo** em processo *offline* lento e sem grafo de missão; e trabalhos voltados a jogos 3D, como os de **Xu e Verbrugge**, ou se restringem a uma arena com otimização estocástica, ou movem o LLM para bancos *offline* usando **remoção destrutiva de objetos** — o que ainda deixa falhas residuais quando o corte remove algo importante.
+>
+> `[PAUSA 2s]`
+>
+> É exatamente aí que surge a nossa **lacuna científica**, destacada na última linha e na faixa inferior: ainda falta uma abordagem de geração **3D multi-salas sob demanda** que consiga unir **missão causal em DAG**, **encaixe modular rígido sem remoção destrutiva** e **auditoria conjunta de *NavMesh* e `A*`** dentro de uma cena `.tscn` editável na Godot.
 
-- **Pontos-chave para não esquecer:**
-  - Slide de transição rápida (30 segundos) para situar a banca nos 3 eixos dos próximos 12 slides.
-- **Transição:** Começando pelo eixo científico, vamos entender como o método de pesquisa estrutura todo o desenvolvimento até a análise estatística.
+- **Transição:** *[Checkpoint 14:00]* Tendo demonstrado essa lacuna e os conceitos que a resolvem, entro agora no Bloco 6 — o coração operacional do projeto — para mostrar **como** vamos construir e testar essa arquitetura na Metodologia.
 
 ---
 
-### Slide 11 — Caracterização e Método de Pesquisa em 6 Etapas | Tempo: 1,5 min (Acumulado: 14,0 / 40,0 min)
+## Bloco 6 — Metodologia com Efeito Lupa (`09:30` | Acumulado: `23:30`)
 
-- **Na tela / O que apontar:** Fluxograma da Figura 4.1 na parte superior (etapas 1 a 6 em sequência) e os dois cards inferiores destacando a taxonomia de Wazlawick (2014) e os dois portões de rigor pré-coleta (Etapa 2 e Etapa 4).
+### Slide 11 — Método de Pesquisa em 6 Etapas | Tempo: `0:45` *(Acumulado: 14:45)*
+
+- **Na tela / O que apontar:** Figura 4.1 percorrendo rapidamente as caixas `1` a `6` e os 3 badges inferiores (`Experimental controlada`, `Verificação antes do LLM`, `Piloto fixa configuração`).
 - **Fala sugerida:**
 
-> Seguindo a taxonomia de Wazlawick para a Ciência da Computação, esta é uma **pesquisa aplicada**, de objetivo **descritivo-explicativo**, conduzida por meio de procedimento **experimental controlado**, com abordagem predominantemente **quantitativa** complementada por inspeção visual descritiva. Aqui vale uma distinção metodológica importante: a Figura 4.1 mostra o **método científico da pesquisa**, e não o fluxograma de execução em tempo de uso do *addon*.
+> Antes de abrir a arquitetura do software, esta é a **visão científica do método de pesquisa**, estruturado em seis etapas segundo Wazlawick.
 >
-> O método organiza a execução do TCC 2 em seis etapas encadeadas. Na Etapa 1, implementamos o catálogo modular, os validadores, a linha de base e o *batch runner*. Na Etapa 2, antes de gastar qualquer chamada à API do LLM, submetemos todas as camadas determinísticas B1, B2, C1 e C2 a uma suíte sintética *ground-truth* exigindo **100% de concordância** entre o gabarito esperado e os diagnósticos do código. Só então passamos à Etapa 3, congelando os 15 cenários e os contratos de prompt, e à Etapa 4, em que rodamos um **piloto de 12 execuções** acompanhado de auditoria visual manual no editor da Godot para calibrar limites operacionais antes de congelar o manifesto definitivo. As Etapas 5 e 6 concluem a coleta automatizada em lote e a análise estatística e visual.
+> Trata-se de uma pesquisa **experimental controlada**. Destaco aqui duas salvaguardas essenciais antes da coleta em massa: na **Etapa 2**, verificamos todos os algoritmos determinísticos *antes* de gastar chamadas ao LLM; e na **Etapa 4**, executamos um experimento piloto para calibrar e **fixar a configuração** antes dos 150 testes definitivos da Etapa 5.
 
-- **Pontos-chave para não esquecer:**
-  - Distinguir explicitamente o método de pesquisa (6 etapas, Fig. 4.1) da arquitetura de geração (Etapas A/B/C, Fig. 4.2).
-  - Enfatizar os dois travamentos de qualidade: **Etapa 2** (`100%` *ground-truth* antes do LLM) e **Etapa 4** (piloto de 12 rodadas + inspeção visual antes do congelamento do manifesto).
-- **Transição:** Visto o método científico, passo agora à visão macro da arquitetura híbrida que será implementada na Etapa 1.
+- **Transição:** Agora vamos olhar para o produto da Etapa 1: a arquitetura híbrida em funcionamento.
 
 ---
 
-### Slide 12 — Visão Geral da Arquitetura Híbrida Proposta | Tempo: 2,0 min (Acumulado: 16,0 / 40,0 min)
+### Slide 12 — Arquitetura Híbrida: Visão do Todo (Mapa da Lupa) | Tempo: `0:45` *(Acumulado: 15:30)*
 
-- **Na tela / O que apontar:** Figura 4.2 à esquerda, seguindo o fluxo vertical de cima para baixo (Prompt → Etapa A → Etapa B com arco de retorno → Etapa C dividida em C1 e C2 → Saída `.tscn` ou códigos `STATUS_*`); depois os 3 cards na direita.
+- **Na tela / O que apontar:** Percorra os 6 blocos horizontais da esquerda para a direita (`Pedido → Etapa A → Etapa B → Etapa C1 → Etapa C2 → Cena .tscn`), aponte a linha vermelha de retorno (`B → A`), a divisão *Neural × Simbólico*, e avise que os próximos 4 slides darão "lupa" em cada etapa.
 - **Fala sugerida:**
 
-> A Figura 4.2 apresenta o fluxo operacional completo do pipeline neuro-simbólico proposto dentro da Godot Engine, estruturado em três grandes etapas com estados terminais formais e auditáveis.
+> Aqui temos o **fluxo completo da arquitetura híbrida** em uma visão limpa de ponta a ponta. O usuário envia um **pedido em texto livre**. A **Etapa A** é o único componente neural: o LLM gera apenas o grafo JSON, sem coordenadas 3D.
 >
-> Na **Etapa A**, o usuário fornece uma requisição em texto livre e um construtor programático monta um *prompt* em quatro camadas que proíbe explicitamente qualquer coordenada tridimensional. O LLM atua exclusivamente como planejador semântico e devolve a definição de um grafo `G = (V, E, C, λ_V, λ_E)` serializado em JSON.
+> A partir da **Etapa B**, tudo é **simbólico e determinístico na Godot**. A Etapa B valida a lógica com laço de retorno ao LLM se houver erro. Aprovado o grafo, a **Etapa C1** faz a construção modular 3D sem colisões e a **Etapa C2** audita a navegabilidade com *NavMesh* e `A*`, entregando a **Cena `.tscn` editável**. Caso C1 ou C2 falhem, encerram formalmente em falha, sem apagar ativos.
 >
-> Esse JSON entra na **Etapa B**, puramente determinística e executada ainda sem nenhum cálculo geométrico. A Camada B1 verifica sintaxe, esquema e integridade referencial, enquanto a Camada B2 verifica seis invariantes topológicas e causais em tempo polinomial. Se qualquer erro for encontrado e o contador `k` ainda for menor que `N_max`, o pipeline devolve os diagnósticos estruturados ao LLM por meio de *state-replacement*; se o orçamento `N_max` esgotar, o processo encerra formalmente em `STATUS_LOGICAL_FAILURE` sem desperdiçar processamento 3D.
+> `[PAUSA 2s]`
 >
-> Apenas os grafos integralmente aprovados em B1 e B2 avançam para a **Etapa C**. Nela, a Camada C1 posiciona salas modulares e corredores na grade 3D com verificação rígida de AABBs e *backtracking*, encerrando em `STATUS_GEOMETRIC_FAILURE` se não houver solução dentro do orçamento. Superada a geometria, a Camada C2 gera a *NavMesh* de forma síncrona e roda buscas bilaterais A*, entregando a cena `.tscn` editável somente se todas as passagens forem transitáveis, ou reportando `STATUS_NAV_FAILURE` em caso contrário.
+> Nos próximos quatro slides, vamos usar um **efeito lupa** — destacado sempre nesse minimapa no topo — para ampliar **cada etapa individualmente**, começando pela Etapa A.
 
-- **Pontos-chave para não esquecer:**
-  - Destacar os quatro códigos de saída bem definidos: `STATUS_API_ERROR` (transporte), `STATUS_LOGICAL_FAILURE` (B), `STATUS_GEOMETRIC_FAILURE` (C1), `STATUS_NAV_FAILURE` (C2) e saída validada `.tscn`.
-  - Reforçar o princípio *fail-fast*: nada vai para a Etapa C sem passar em B1 e B2; nada vai para C2 sem passar em C1.
-- **Transição:** Para concretizar esse fluxo de ponta a ponta antes de abrir cada algoritmo, vamos acompanhar o percurso do exemplo `dungeon_sample_01`.
+- **Transição:** Dando zoom primeiro na Etapa A.
 
 ---
 
-### Slide 13 — Fluxo Ponta a Ponta em `dungeon_sample_01` | Tempo: 1,5 min (Acumulado: 17,5 / 40,0 min)
+### Slide 13 — Lupa na Etapa A: Planejamento Lógico via LLM | Tempo: `1:15` *(Acumulado: 16:45)*
 
-- **Na tela / O que apontar:** Figura 4.3 no centro, percorrendo sequencialmente os quadros numerados de `1` a `6` da esquerda para a direita / de cima para baixo, com atenção especial ao aviso de **ilustrativo** no quadro `6`.
+- **Na tela / O que apontar:** Aponte rapidamente para `A · LLM` aceso no **minimapa no topo**, depois para a pilha de 4 camadas à esquerda, e finalmente para o trecho JSON e o selo verde **`ZERO coordenadas`** à direita.
 - **Fala sugerida:**
 
-> A Figura 4.3 permite rastrear a transformação exata dos dados do mesmo cenário `dungeon_sample_01` através dos seis quadros do nosso *pipeline*.
+> Ampliando a **Etapa A**: para evitar respostas ambíguas ou coordenadas indesejadas, montamos o *prompt* em **quatro camadas fixas**: a primeira define o sistema e **proíbe expressamente coordenadas 3D**; a segunda traz as regras de domínio; a terceira injeta o esquema JSON estrito; e a quarta recebe o pedido do cenário.
 >
-> Tudo começa no **quadro 1**, com uma requisição simples pedindo uma masmorra de cinco salas com *hub* central, ala opcional e uma dependência de mecanismo. No **quadro 2**, a Etapa A devolve apenas o grafo JSON abstrato com cinco nós e quatro arestas, sem nenhuma coordenada espacial. No **quadro 3**, a Etapa B valida que existe um início e um objetivo únicos, que as quatro arestas formam uma árvore conectada sem bloquear a rota obrigatória, que o DAG de dependências é acíclico e que o grau do *hub* não excede o catálogo.
+> Um cuidado experimental importante está embaixo: falhas transitórias de rede acionam retentativas HTTP separadas e **não consomem** o orçamento lógico do experimento.
 >
-> A partir do **quadro 4**, a Camada C1 assume o controle espacial: percorrendo a árvore em busca em largura, posiciona os módulos na grade de 4 metros respeitando AABBs e inserindo um corredor reto e uma curva em L sem qualquer sobreposição. No **quadro 5**, a Camada C2 assa a *NavMesh* e confirma por busca A* bilateral que é possível caminhar fisicamente da entrada até todas as salas e até o objetivo. Por fim, o **quadro 6** ilustra a cena `.tscn` final no editor da Godot — frisando novamente à banca que este quadro 6 é uma representação **ilustrativa** do artefato esperado ao executarmos o projeto no TCC 2.
+> À direita, este recorte mínimo do exemplo `dungeon_sample_01` mostra exatamente o que o LLM devolve: apenas nós com seus papéis e condições, e arestas com pré-requisitos — **zero coordenadas `(x, y, z, θ)` no JSON**. *(A listagem completa está no Apêndice B.)*
 
-- **Pontos-chave para não esquecer:**
-  - Percorrer claramente a sequência `1 → 2 → 3 → 4 → 5 → 6`.
-  - Deixar explícito à banca que o quadro `6` (layout 3D) é **ilustrativo**, pois estamos em defesa de Projeto (TCC 1).
-- **Transição:** Agora que temos a visão completa da jornada do dado, vamos detalhar cada etapa começando pela Etapa A.
+- **Transição:** Assim que esse JSON chega, a lupa avança para a Etapa B para auditá-lo.
 
 ---
 
-### Slide 14 — Etapa A: Geração Semântica via LLM e Esquema JSON | Tempo: 2,0 min (Acumulado: 19,5 / 40,0 min)
+### Slide 14 — Lupa na Etapa B: Validação (B1/B2) e *Feedback Loop* | Tempo: `1:30` *(Acumulado: 18:15)*
 
-- **Na tela / O que apontar:** Card superior esquerdo (`Prompt Programático em 4 Camadas`), card inferior esquerdo (`Transporte HTTP e Inferência`) e, à direita, a Listagem 4.1 completa com o JSON de `dungeon_sample_01`.
+- **Na tela / O que apontar:** Aponte `B · Validação` no minimapa; percorra o fluxo vertical à esquerda (`B1 → B2 → Válido? → State-replacement`); depois aponte rapidamente os 4 quadros `(a)–(d)` da Figura 4.4 à direita.
 - **Fala sugerida:**
 
-> Na **Etapa A**, construímos o *prompt* de forma programática em quatro camadas para reduzir ambiguidade e impor o contrato estrutural ao LLM. A primeira camada define o papel do modelo como planejador lógico e proíbe explicitamente a emissão de coordenadas `(x, y, z)`, rotações ou texto fora do JSON. A segunda enumera as regras do domínio: âncoras únicas, topologia em árvore com `|E| = |V| − 1`, teto de grau `k_max`, DAG de dependências `G_dep` e integridade da rota principal `G_req`. A terceira injeta o *JSON Schema* com o vocabulário fechado de `role` (`start`, `junction`, `progression`, `optional`, `goal`), listas de condições e arestas; e a quarta recebe o pedido específico do cenário.
+> Dando zoom na **Etapa B**, validamos o grafo em **duas camadas acumulativas** antes de tocar em qualquer objeto 3D:
+> - A **Camada B1** verifica sintaxe JSON, conformidade ao esquema — rejeitando campos espaciais se o modelo desobedecer — e teto de até 10 condições ativas.
+> - A **Camada B2** executa **seis invariantes polinomiais**, barrando exatamente os quatro erros ilustrados na Figura 4.4 à direita: **(a)** ciclos de dependência no DAG causal, **(b)** salas opcionais bloqueando a rota obrigatória, **(c)** desconexões ou ciclos espaciais — já que impomos topologia em árvore — e **(d)** excesso de conexões acima do catálogo.
 >
-> Do ponto de vista de engenharia experimental, congelamos `temperature` em faixa baixa entre `0,1` e `0,3` e *timeout* `T_api = 60 s`. Um cuidado metodológico importante está na política HTTP: falhas transitórias de rede, *rate limit* 429 ou erros 5xx acionam até `R_api = 3` novas tentativas com *backoff* exponencial **sem consumir o orçamento `k`** da Etapa B. Caso persistam, registramos `STATUS_API_ERROR` isolado em `T_api-err`, evitando contaminar a avaliação estrutural com instabilidade de servidor.
+> `[PAUSA 2s]`
 >
-> Olhando à direita na Listagem 4.1, observem que `dungeon_sample_01` declara apenas cinco nós, suas condições providas — como `cond_mechanism_a` na sala `r_trial` — e quatro arestas bidirecionais, com `r_goal` exigindo essa condição. Não há uma única coordenada métrica no arquivo inteiro.
+> Se tudo passar, segue para a Etapa C. Se houver erro e ainda houver tentativas dentro de `N_max` entre 3 e 5, devolvemos diagnósticos objetivos por ***state-replacement***: em vez de inflar um histórico de chat, reenviamos **apenas** o contrato fixo, o pedido original, a última saída e a lista de erros.
 
-- **Pontos-chave para não esquecer:**
-  - Citar as 4 camadas do prompt e a Listagem 4.1 sem coordenadas 3D.
-  - Enfatizar a separação entre retentativa de rede (`R_api = 3`, sem consumir `k`) e retentativa lógica (`k ≤ N_max`), com isolamento de `STATUS_API_ERROR` em `T_api-err`.
-- **Transição:** Assim que esse JSON retorna pela API, ele é entregue imediatamente ao núcleo lógico determinístico na Etapa B.
+- **Transição:** Aprovado o grafo lógico na Etapa B, a lupa entra agora na Etapa C — primeiro na construção geométrica 3D, Camada C1.
 
 ---
 
-### Slide 15 — Etapa B: Validação Determinística (Camadas B1 e B2) | Tempo: 2,0 min (Acumulado: 21,5 / 40,0 min)
+### Slide 15 — Lupa na Etapa C1: Construção Modular 3D | Tempo: `1:15` *(Acumulado: 19:30)*
 
-- **Na tela / O que apontar:** Dois cards no topo (`Camada B1 · Sintaxe e Referência` e `Camada B2 · 6 Invariantes Polinomiais`) e, na base, a Figura 4.4 apontando os quatro modos de falha B2 de `(a)` a `(d)`.
+- **Na tela / O que apontar:** Aponte `C1 · 3D Modular` no minimapa; percorra os 3 cards à esquerda (`Catálogo greybox`, `Encaixe rígido + AABBs`, `Sem remoção destrutiva`) relacionando com os quadros `1`, `2` e `3` da Figura 4.6 à direita.
 - **Fala sugerida:**
 
-> A **Etapa B** audita o JSON antes que qualquer objeto 3D seja instanciado na cena, operando em duas camadas acumulativas — ou seja, coletamos todas as violações de uma vez em vez de abortar no primeiro erro, para gerar diagnósticos ricos ao LLM.
+> Na lupa da **Etapa C1**, construímos a fase em três dimensões usando um **catálogo *greybox*** compacto em grade de **4 metros** — de 4 a 6 salas, corredor reto, corredor em L e *wall caps* internos para vedar portas não usadas.
 >
-> Na **Camada B1**, verificamos o *parsing* estrito do JSON, conformidade com o esquema, unicidade de identificadores em `V`, ausência de autolaços ou arestas duplicadas e coerência entre `role` e `is_optional`. Além disso, impomos o limite de complexidade `|C_active| ≤ C_max = 10` condições ativas para manter o espaço de busca de alcance tratável.
+> Como o grafo aprovado é uma árvore, percorremos as salas em ordem **BFS** e calculamos o **encaixe rígido** de forma determinística, testando colisões com **AABBs disjuntas** e usando *backtracking* quando um ramo bloqueia o outro — como vemos nos quadros `1` e `2` da Figura 4.6.
 >
-> Na **Camada B2**, executamos seis invariantes em tempo estritamente polinomial. Primeiro, existência de exatamente uma âncora `start` distinta de uma única âncora `goal`. Segundo, verificação por BFS e pela igualdade `|E| = |V| − 1` de que o grafo forma uma árvore conexa — o que, por teorema clássico, garante planaridade automática no plano sem precisar testar cruzamentos por Boyer–Myrvold nesta etapa. Terceiro, o subgrafo obrigatório `G_req` precisa ligar `start` a `goal` sem atravessar nós opcionais. Quarto, construímos o grafo causal `G_dep` e aplicamos o algoritmo de Kahn para garantir um DAG sem ciclos de dependência (`τ(c_a) < τ(c_b)`). Quinto, verificamos o alcance efetivo com uma BFS de ponto fixo no espaço `O((|V| + |E|) · (|C_active| + 1))`. E sexto, conferimos se o grau de cada nó cabe no teto `k_max` disponível no catálogo modular — por exemplo, até 4 conexões em junções. Na Figura 4.4 abaixo, visualizamos exatamente as quatro falhas típicas detectadas pela Camada B2: ciclo causal em `(a)`, sala opcional bloqueando a rota principal em `(b)`, desconexão ou ciclo espacial em `(c)` e excesso de conectores em `(d)`.
+> `[PAUSA 2s]`
+>
+> E um ponto crucial: **zero remoção destrutiva**. Se nenhuma configuração livre de colisões couber no orçamento de busca, o sistema encerra em **falha geométrica formal**, em vez de apagar salas para "forçar" um resultado. *(As equações fechadas de encaixe estão no Apêndice C.)*
 
-- **Pontos-chave para não esquecer:**
-  - Enfatizar que a validação é **acumulativa** (coleta `E^(k)` completo) e **estritamente polinomial** (`|C_active| ≤ C_max = 10`, Kahn em `G_dep`, BFS de ponto fixo).
-  - Citar que topologia em árvore (`|E| = |V| − 1`) assegura planaridade por teorema.
-  - Apontar cada painel `(a)–(d)` da Figura 4.4.
-- **Transição:** Quando qualquer um desses erros aparece na lista `E^(k)`, entra em ação o protocolo de retroalimentação descrito no Algoritmo 4.1.
+- **Transição:** Com as salas encaixadas sem colisão, falta o último passo da lupa: provar que um agente realmente atravessa essa fase na Camada C2.
 
 ---
 
-### Slide 16 — Etapa B: *Feedback Loop* e *State-Replacement* (Algoritmo 4.1) | Tempo: 1,5 min (Acumulado: 23,0 / 40,0 min)
+### Slide 16 — Lupa na Etapa C2: Auditoria *NavMesh* + `A*` na Godot | Tempo: `1:15` *(Acumulado: 20:45)*
 
-- **Na tela / O que apontar:** Fluxograma horizontal de 4 passos do Algoritmo 4.1 no topo, a faixa azul de *state-replacement* abaixo dele e os três cards na base (`Diagnóstico em 4 Campos`, `State-Replacement` e `Parada Binária Estrita`).
+- **Na tela / O que apontar:** Aponte `C2 · NavMesh + A*` no minimapa, siga os 3 círculos grandes (`1. Bake síncrono → 2. Buscas A* bilaterais → 3. Proteções de borda`) e finalize na faixa verde de saída **`Cena .tscn editável`**.
 - **Fala sugerida:**
 
-> O Algoritmo 4.1 governa o laço de retroalimentação na Etapa B quando detectamos falhas em B1 ou B2 e o orçamento `k` ainda é menor que `N_max`. Cada diagnóstico de erro gerado em `E^(k)` segue um formato determinístico em quatro campos: código formal do erro, camada de origem (`B1` ou `B2`), lista das entidades afetadas e uma mensagem acionável explicando o ajuste necessário.
+> Fechando a lupa na **Etapa C2**, aplicamos na prática os conceitos de *NavMesh* e `A*` que vimos na Fundamentação, em três passos determinísticos na Godot:
 >
-> Em vez de acumular um histórico longo de conversação — o que inflaria os *tokens* linearmente e faria o modelo perder foco nas regras originais — adotamos a estratégia de ***state-replacement***. A cada nova iteração `k + 1`, montamos uma requisição enxuta contendo exclusivamente quatro elementos: o contrato fixo do sistema e esquema, o pedido original do cenário, a última resposta JSON `R^(k)` gerada pelo modelo e a lista precisa de diagnósticos `E^(k)`.
+> Primeiro, executamos o ***bake* síncrono** da *NavMesh* via `NavigationRegion3D`, garantindo ausência de condições de corrida no lote experimental.
 >
-> O critério de parada no passo 4 é estritamente binário: se `E^(k)` for vazio, o grafo é aprovado (`LOGICAL_OK`) e segue para o espaço 3D; se atingir o teto `N_max ∈ [3, 5]` com erros remanescentes, encerramos em `STATUS_LOGICAL_FAILURE`, sem qualquer tentativa de aproveitamento parcial ou *best effort*.
+> Segundo, disparamos **buscas `A*` bilaterais** entre a sala inicial, o objetivo e todas as demais salas da fase.
+>
+> Terceiro, aplicamos **proteções de borda** rigorosas — exigindo passagem livre mínima de **0,90 m** e impedindo que o *snap* de navegação "pule" através de paredes finas para gerar falsos positivos.
+>
+> Aprovado em C2, entregamos a **Cena `.tscn` editável na Godot**. *(O percurso completo em `dungeon_sample_01` está no Apêndice A e os parâmetros numéricos da C2 no Apêndice D.)*
 
-- **Pontos-chave para não esquecer:**
-  - Destacar os 4 campos do diagnóstico e a vantagem dupla do *state-replacement* (evita crescimento linear de tokens e degradação de contexto).
-  - Enfatizar parada **binária** em `N_max ∈ [3, 5]` (sem *best effort*).
-- **Transição:** *[Checkpoint 23:00 — Fim da Etapa B]* Aprovado o grafo lógico, chegamos enfim à Etapa C, onde o motor Godot assume por completo a geometria tridimensional, a partir de um catálogo modular controlado.
+- **Transição:** Visto todo o *pipeline* arquitetural, como garantimos que o nosso próprio código de validação B1–C2 não tem defeitos antes de testar o LLM, e como ele se integra à Godot?
 
 ---
 
-### Slide 17 — Etapa C: Catálogo Modular 3D (*Greybox*) e Invariantes de Grade | Tempo: 1,5 min (Acumulado: 24,5 / 40,0 min)
+### Slide 17 — Verificação Algorítmica e Addon na Godot | Tempo: `1:15` *(Acumulado: 22:00)*
 
-- **Na tela / O que apontar:** Figura 4.5 no topo — painel `(a)` mostrando a anatomia 3D de um *prefab* de sala e da curva em L em bloco cinza, e painel `(b)` mostrando a planta `XZ` sobre a grade `u_grid = 4 m` — e os 4 cards na base.
+- **Na tela / O que apontar:** Percorra o fluxograma no topo da esquerda para a direita (`Suíte sintética → Validadores → 100% igual ao gabarito?`), apontando a seta de retorno vermelha (`Não → corrige e reexecuta`) e a saída verde (`Sim`); depois aponte os dois cards inferiores (`Dock interativo` e `Batch runner`).
 - **Fala sugerida:**
 
-> Antes de encaixar salas no espaço, precisamos de um catálogo físico bem especificado. Trabalharemos com um conjunto compacto em formato *greybox* contendo cerca de quatro a seis cenas `PackedScene` de salas com diferentes contagens de conectores, um corredor reto `1×1`, uma curva em L `1×1` e peças de fechamento (*wall caps*), vistos na Figura 4.5.
+> Como vimos na Etapa 2 do método, este **fluxograma iterativo** garante a confiabilidade dos nossos validadores *antes* da coleta com o modelo de linguagem. Construímos uma **suíte sintética** com casos positivos e casos intencionalmente corrompidos para cada regra de B1, B2, C1 e C2, executamos os validadores e conferimos se há **100% de concordância com o gabarito**. Enquanto houver divergência, corrigimos o algoritmo e reexecutamos; apenas após atingir 100% liberamos os experimentos com o LLM — deixando claro que isso valida os casos previstos, sem pretender provar ausência geral de bugs.
 >
-> A confiabilidade determinística da Etapa C depende diretamente de quatro invariantes de modelagem adotadas nos *prefabs*. Primeiro, todo módulo respeita uma grade discreta de `u_grid = 4 m`, ocupando número inteiro de células `n_w × n_l`, com conectores `Marker3D` centrados exatamente aos `2 m` de suas faces e normais unitárias externas. Segundo, inclusive a curva em L adota planta retangular cheia na definição de volume, garantindo uma **AABB exata** sob rotações múltiplas de 90°. Terceiro, todas as aberturas e espessuras obedecem previamente ao padrão de voxelização do *Recast*: passagens com largura útil `w_pass ≥ 2,0 m` e altura `h_pass ≥ 2,4 m`, paredes com espessura `t_wall ≥ 0,40 m` e `cell_size ≤ 0,15 m`. Quarto, os *wall caps* que vedam portas não utilizadas encaixam internamente à AABB nominal da sala, evitando novas colisões ou *z-fighting*.
+> `[PAUSA 2s]`
+>
+> Na base do slide, todo o código é empacotado como um **Addon (`EditorPlugin`) na Godot 4.x** em duas interfaces: um **Dock interativo**, que preserva a herança de `PackedScene` para o designer editar a `.tscn` manualmente, e um **Batch runner**, que automatiza as execuções experimentais gravando *logs* em JSON e CSV.
 
-- **Pontos-chave para não esquecer:**
-  - Enumerar claramente os itens do catálogo (~4–6 salas, corredor reto, curva L, *wall caps*) e os valores-chave: `u_grid = 4 m`, conector aos `2 m`, `w_pass ≥ 2,0 m`, `h_pass ≥ 2,4 m`, `t_wall ≥ 0,40 m`.
-  - Explicar o motivo da planta retangular cheia na curva em L: manter AABB exata sob rotações de 90°.
-- **Transição:** Com essas peças modulares e invariantes de grade, a Camada C1 consegue formular o posicionamento 3D como um problema exato de satisfação de restrições.
+- **Transição:** Com a arquitetura e a ferramenta especificadas, apresento o protocolo experimental para testar nossas hipóteses com imparcialidade.
 
 ---
 
-### Slide 18 — Etapa C (Camada C1): Encaixe Rígido, AABBs e *Backtracking* | Tempo: 2,0 min (Acumulado: 26,5 / 40,0 min)
+### Slide 18 — Protocolo Experimental, Métricas e Escopo | Tempo: `1:30` *(Acumulado: 23:30)*
 
-- **Na tela / O que apontar:** À esquerda, o fluxograma da Figura 4.6 mostrando `(1)` detecção de colisão/poda levando a *backtrack*, `(2)` encaixe rígido com corredor em L nas duas quiralidades, e `(3)` árvore consolidada com *wall caps*; à direita, os cards de equações (`Algoritmo 4.2`) e poda.
+- **Na tela / O que apontar:** Os dois cards superiores (**Comparação justa** e **Amostra estratificada**) e os três cards inferiores (**Métrica principal `T_sucesso`**, **Análise comparativa** e **Recorte do TCC 2**).
 - **Fala sugerida:**
 
-> A **Camada C1**, implementada no Algoritmo 4.2, resolve o posicionamento espacial sem nenhuma heurística estocástica: tratamos o encaixe como um Problema de Satisfação de Restrições — CSP — percorrido em ordem de busca em largura (BFS) a partir de `r_start`. Como `G` já foi validado em B2 como uma árvore, cada sala nova `v` possui um único predecessor `u`, o que simplifica drasticamente o encaixe.
+> Para que a comparação entre a linha de base e a arquitetura híbrida seja rigorosamente justa, mantemos **exatamente o mesmo modelo de linguagem (`M = 1`) e o mesmo catálogo modular** nos dois grupos, realizando dois contrastes:
+> - Primeiro, **paridade em chamada única (`k = 1`)**: Direto contra Híbrido;
+> - Segundo, **ablativo de retroalimentação**: Híbrido em `k = 1` contra Híbrido em `k ≤ N_max`.
 >
-> O alinhamento de um conector de entrada com a saída do pai é resolvido em **forma fechada**: entre as quatro rotações discretas `θ_v ∈ {0°, 90°, 180°, 270°}`, escolhemos aquela cuja matriz `R_Y(θ_v)` alinha a normal local em direção exatamente oposta à normal mundial da saída, e calculamos diretamente a posição do pivô `p_v` por translação vetorial. Quando o acoplamento direto colide, o algoritmo tenta extensões por corredores retos e por curvas em L em ambas as quiralidades até o limite de `L_corr^max = 4` segmentos.
+> Avaliaremos **15 cenários** distribuídos em **3 níveis de complexidade** — de 4 a 15 salas — com 5 repetições em cada grupo, somando **150 execuções experimentais** após as 12 rodadas do piloto.
 >
-> A cada tentativa, exigimos disjunção estrita entre os interiores das AABBs contraídas por uma folga numérica `ε = 10⁻³ m`, impedindo qualquer *clipping* ao mesmo tempo que permite encoste perfeito nas faces. Para acelerar a busca, aplicamos ***forward checking***: um conector livre só aceita receber uma sala se sua contagem de conectores restantes `f_livre` ainda comportar as ramificações pendentes `d_pend` do grafo. Se o orçamento de retrocessos atingir `B_max = 1.000`, o algoritmo encerra em `STATUS_GEOMETRIC_FAILURE` — novamente, **sem nunca apagar salas nem relaxar colisões**. Por fim, todos os conectores não usados recebem *wall caps* antes da auditoria de navegação.
+> `[PAUSA 2s]`
+>
+> Na análise, nossa **métrica principal é o Sucesso Efetivo (`T_sucesso`)**: não basta passar tecnicamente em todas as camadas (`T_val`), a fase precisa também **atender exatamente ao pedido estrutural** do cenário. Os dados serão analisados de forma **comparativa descritiva** — por cenário e por nível, com médias, medianas e dispersão — somados a tempo, *tokens* e **inspeção visual na Godot**.
+>
+> Por fim, mantemos o **recorte realista** no TCC 2 em pavimento único (`y = 0`), árvores e *NavMesh* estática — registrando extensões para trabalhos futuros no Apêndice E.
 
-- **Pontos-chave para não esquecer:**
-  - Apontar as equações da forma fechada (`R_Y(θ_v)·n_cv^loc = −n_exit^w` e `p_v = q_exit^w − R_Y(θ_v)·q_cv^loc`) e o papel da folga `ε = 10⁻³ m` (evita falso conflito por face tangente).
-  - Explicar o *forward checking* (`f_livre(w) ≥ d_pend(w)`) e o limite `B_max = 1.000` → `STATUS_GEOMETRIC_FAILURE` sem remoção destrutiva.
-- **Transição:** Garantido que nada se sobrepõe e que todas as passagens abertas estão geometricamente ligadas e as demais vedadas, avançamos para a Camada C2 para provar que um agente consegue realmente caminhar pela fase.
+- **Transição:** *[Checkpoint 23:30]* Fechada toda a metodologia, concluo no Bloco 7 apresentando o cronograma de execução para o TCC 2 e as contribuições esperadas.
 
 ---
 
-### Slide 19 — Etapa C (Camada C2): Auditoria Síncrona de *NavMesh* e Busca A* | Tempo: 2,0 min (Acumulado: 28,5 / 40,0 min)
+## Bloco 7 — Cronograma, Contribuições e Encerramento (`02:30` | Acumulado: `26:00`)
 
-- **Na tela / O que apontar:** Figura 4.7 na direita — painel `(a)` ilustrando a erosão Recast na soleira, e painel `(b)` mostrando parede entre duas salas, bloqueio de *snap* horizontal e tolerância vertical — e os dois cards na esquerda (`Algoritmo 4.3` e proteções).
+### Slide 19 — Cronograma de Execução do TCC 2 (M1 a M6) | Tempo: `1:15` *(Acumulado: 24:45)*
+
+- **Na tela / O que apontar:** Tabela 5.1 destacando o agrupamento natural nos dois trimestres e os dois **Marcos de Controle** abaixo (**Marco 1 · Fim de M3** e **Marco 2 · Fim de M4**). *(Evite ler cada linha palavra por palavra para não correr.)*
 - **Fala sugerida:**
 
-> Mesmo com `V_overlap = 0` garantido por C1, o Caso A da nossa fundamentação nos lembra que colisores internos ou soleiras estreitas podem interromper a malha caminhável. Por isso, a **Camada C2**, descrita no Algoritmo 4.3, audita a navegabilidade física real dentro da Godot Engine.
+> O Capítulo 5 organiza a execução do TCC 2 ao longo de **seis meses (`M1` a `M6`)**, em nove atividades alinhadas às seis etapas do método, com **dois marcos claros de controle de risco**:
 >
-> Primeiro, agrupamos os colisores estáticos dentro de um nó `NavigationRegion3D` e executamos `bake_navigation_mesh(false)` seguido de `NavigationServer3D.map_force_update()`. Essa combinação garante *bake* e sincronização **estritamente síncronos**, eliminando condições de corrida durante as 150 execuções automatizadas em lote. Em seguida, disparamos buscas A* bilaterais ligando `r_start` até `r_goal` e até todas as demais salas da fase.
+> No primeiro trimestre (**`M1` a `M3`**), executamos toda a implementação (`A1` a `A3`) e concluímos a verificação algorítmica com a suíte sintética (`A4`). Esse é o nosso **Marco 1 no fim de `M3`**: nenhum experimento com LLM em lote começa antes da aprovação total em `A4`.
 >
-> O grande cuidado algorítmico da Figura 4.7 está em evitar falsos positivos e falsos negativos na *NavMesh*. No painel `(a)`, parametrizamos o agente com raio `r_a = 0,40 m` e `cell_size ≤ 0,15 m` para assegurar uma faixa útil caminhável mínima de `0,90 m` nas passagens. No painel `(b)`, utilizamos exclusivamente as âncoras nominais **não projetadas** (`a_v^geom` em `y = 0`): isso é essencial porque, se usássemos pontos já projetados pelo servidor de navegação, o *snap* poderia "pular" uma parede caso houvesse erro. Garantimos que isso não ocorra fixando o deslocamento horizontal máximo `δ_nav^xz = 0,25 m`, estritamente menor que a espessura mínima da parede `t_wall = 0,40 m`, somado à verificação de que os pontos finais da rota pertencem à AABB esperada e respeitam a tolerância vertical `|Δy| ≤ cell_height + ε_y = 0,15 m`. Qualquer falha encerra formalmente em `STATUS_NAV_FAILURE`.
+> Entre **`M3` e `M4`**, preparamos os *prompts*, rodamos o piloto e fixamos a configuração (`A5`). Em **`M4`**, o *batch runner* executa integralmente as **150 rodadas experimentais** (`A6`). Esse é o nosso **Marco 2 no fim de `M4`**: garantir que todos os dados brutos estejam coletados para preservar **`M5` e `M6`** inteiros para a análise descritiva e visual (`A7`), redação dos capítulos finais (`A8`) e revisão e defesa pública (`A9`).
 
-- **Pontos-chave para não esquecer:**
-  - Explicar o porquê de `bake_navigation_mesh(false)` + `map_force_update()` (síncrono, sem *race condition* no *batch*).
-  - Destacar os três números-chave das proteções: faixa útil ≥ `0,90 m` (`r_a = 0,40 m`), `δ_nav^xz = 0,25 m < t_wall = 0,40 m` com âncoras não projetadas e pertinência à AABB, e vertical `0,15 m`.
-- **Transição:** Agora vamos ver como todo esse *pipeline* ganha vida prática como ferramenta dentro do editor da Godot e como garantimos que nosso código não tenha bugs antes de chamar o LLM.
+- **Transição:** Cumprindo esse cronograma, sintetizo agora as três contribuições esperadas do trabalho.
 
 ---
 
-### Slide 20 — Addon Minimalista na Godot 4.x e Verificação Algorítmica | Tempo: 1,5 min (Acumulado: 30,0 / 40,0 min)
+### Slide 20 — Contribuições Esperadas | Tempo: `0:45` *(Acumulado: 25:30)*
 
-- **Na tela / O que apontar:** Card esquerdo (`Addon Minimalista na Godot 4.x`, Seção 4.5.4) e card direito verde-petróleo (`Verificação Determinística · Etapa 2`, Seção 4.5.5).
+- **Na tela / O que apontar:** Os três cards grandes `01`, `02` e `03` da esquerda para a direita.
 - **Fala sugerida:**
 
-> Para operacionalizar o protótipo sem desviar esforço para interface cosmética, desenvolvemos um `EditorPlugin` minimalista em GDScript composto por um *dock* enxuto — com caixa de texto para o *prompt*, botão de disparo e painel de log JSON/erros — acoplado a um *batch runner* capaz de executar toda a bateria experimental automaticamente exportando telemetria em JSON, CSV e as cenas `.tscn`.
+> Ao término do TCC 2, esperamos entregar **três contribuições concretas**:
+> - **01 · Evidência empírica em 3D** sobre o ganho real da separação neuro-simbólica missão–espaço;
+> - **02 · Um protocolo reproduzível** com paridade em chamada única e prioridade transparente ao **sucesso efetivo (`T_sucesso`)**;
+> - **03 · Um addon determinístico na Godot 4.x**, demonstrando construção modular 3D sem remoção destrutiva de ativos.
 >
-> Há aqui um detalhe técnico muito importante na Godot para preservar a proposta de iniciativa mista: ao instanciar os módulos, atribuímos `owner = edited_scene_root` **apenas** ao nó contêiner e à raiz de cada `PackedScene`, nunca sobrescrevendo os subnós internos de parede, piso e colisor. Com isso, a cena salva em `.tscn` permanece leve, limpa e com a herança dos *prefabs* 100% preservada para edição manual posterior pelo *level designer*.
->
-> No lado direito, reforço a **Etapa 2** do nosso método de pesquisa: antes de enviar qualquer requisição real a um LLM, todas as camadas B1, B2, C1 e C2 serão submetidas a uma suíte sintética *ground-truth* com casos positivos e casos corrompidos desenhados especificamente para cada regra — cobrindo ciclos em `G_dep`, ruptura de `G_req`, excesso de grau, as duas quiralidades em L, folga `ε`, estouro de `B_max`, erosão do *Recast* e teste de *snap* através de parede fina. O critério de aprovação é rígido: **100% de concordância**, zero falsos positivos e zero falsos negativos.
+> *(As principais referências bibliográficas encontram-se organizadas no Apêndice F.)*
 
-- **Pontos-chave para não esquecer:**
-  - Explicar o cuidado de Godot (`owner = edited_scene_root` somente na raiz e nos `PackedScene`) preservando herança em `.tscn`.
-  - Reforçar a barreira de qualidade da Etapa 2: **100% de concordância** na suíte sintética *ground-truth* antes de iniciar os experimentos com LLM.
-- **Transição:** *[Checkpoint 30:00]* Com o instrumento verificado em 100%, passo agora ao desenho experimental controlado, às métricas e ao recorte de escopo para o TCC 2.
+- **Transição:** Com isso, encerro a apresentação e passo à banca.
 
 ---
 
-### Slide 21 — Protocolo Experimental, Paridade de Orçamento e Cenários | Tempo: 2,0 min (Acumulado: 32,0 / 40,0 min)
+### Slide 21 — Encerramento e Perguntas | Tempo: `0:30` *(Acumulado: 26:00)*
 
-- **Na tela / O que apontar:** Os dois cards superiores contrastando o experimento primário (`k = 1`) e o estudo ablativo (`k ≤ N_max`), a barra de dimensionamento amostral (`150 rodadas + 12 piloto`) e a tabela estratificada em 3 níveis (Tabelas 4.1 e 4.2).
+- **Na tela / O que apontar:** Slide final de agradecimento.
 - **Fala sugerida:**
 
-> Nosso protocolo experimental foi desenhado para responder com transparência às duas metades da hipótese `H₁`. Primeiro, no **Contraste Primário**, comparamos o Grupo Controle — que realiza geração direta de grafo e poses na Godot — contra o Grupo Experimental sob **orçamento rigorosamente igual de uma única chamada** ao modelo (`k = 1`), usando exatamente o mesmo LLM congelado (`M = 1`), mesma faixa de temperatura (`0,1` a `0,3`), mesmos cenários de entrada e o mesmo catálogo modular. Isso garante que eventuais diferenças venham exclusivamente da arquitetura, e não de gastar mais chamadas na IA.
->
-> Segundo, conduzimos um **Estudo Ablativo pareado** dentro das 75 execuções do Grupo Experimental, comparando o desempenho já observado em `k = 1` contra o resultado final após o laço até `k ≤ N_max`, isolando exatamente quanto o *feedback loop* contribui na recuperação sintática e lógica.
->
-> Como mostra a tabela abaixo, o banco experimental conta com **15 cenários estratificados** — cinco por nível de complexidade — repetidos cinco vezes em cada grupo, totalizando **150 rodadas definitivas** (`75` no Controle e `75` no Experimental), precedidas pelas **12 rodadas do piloto**. No Nível 1 testamos topologias simples de 4 a 6 salas; no Nível 2 escalamos para 7 a 10 salas com 1 a 2 dependências e ao menos uma ala opcional; e no Nível 3 estressamos o sistema com 11 a 15 salas, 2 a 3 dependências em DAG e múltiplas alas opcionais, desafiando o *forward checking*, o limite `B_max` e a *NavMesh*.
-
-- **Pontos-chave para não esquecer:**
-  - Deixar claro que a **paridade `k = 1`** evita viés a favor da arquitetura híbrida no contraste principal; a ablação mede `k ≤ N_max` separadamente.
-  - Lembrar dos números da amostra: **15 cenários × 5 repetições × 2 grupos = 150 rodadas** (+ 12 de piloto), estratificados em Níveis 1, 2 e 3.
-  - Explicar brevemente que no Controle, saídas válidas em B1 são instanciadas fielmente na Godot pelas poses emitidas pelo LLM e auditadas independentemente por B2, C1 e C2.
-- **Transição:** Sobre essas 150 execuções, definimos uma hierarquia de métricas e testes estatísticos desenhados para evitar qualquer viés de avaliação.
+> Agradeço aos membros da banca pela atenção e avaliação cuidadosa, e ao meu orientador, **professor Wagner**, por toda a orientação e pelas devolutivas que estruturaram este projeto. Fico à disposição para as perguntas, considerações e sugestões da banca para a execução no TCC 2. Muito obrigado!
 
 ---
 
-### Slide 22 — Métricas Hierárquicas, Protocolo Estatístico e Recorte de Escopo | Tempo: 2,0 min (Acumulado: 34,0 / 40,0 min)
+## Guia de Arguição da Banca (Q&A + Mapa de Apêndices `A`–`F`)
 
-- **Na tela / O que apontar:** Os três cards em coluna da esquerda para a direita: `1. Métricas sobre N_exec`, `2. Estatística e Análise Visual` e `3. Escopo TCC 2 vs. Futuros`.
-- **Fala sugerida:**
+### Mapa Rápido de Apêndices (para projetar na hora das perguntas)
 
-> Na coluna 1 apresento um cuidado metodológico essencial: todas as taxas primárias serão calculadas sobre o denominador incondicional **`N_exec`**, evitando viés de sobrevivência — ou seja, falhas iniciais em B1 contam como falhas na taxa global. Além disso, separamos duas métricas complementares: **`T_val`**, que mede a validade estrutural composta (`B1 ∧ B2 ∧ C1 ∧ C2`), e **`T_sucesso`**, que exige conjunção de validade estrutural **com** aderência objetiva ao pedido (contagem de salas, alas opcionais e dependências). A diferença `T_val − T_sucesso` será reportada à parte justamente para impedir que uma geração ignore o pedido e entregue um mapa trivial apenas para passar nas validações. Registramos ainda taxas por camada (`T_sint`, `T_log`, `T_geom`, `T_nav`), iterações `k`, consumo de *tokens*, latências por etapa (`t_A`..`t_total`, `t_bake`) e `T_api-err`.
->
-> Na coluna 2, como lidaremos com proporções e contagens pequenas por estrato sem assumir normalidade, empregaremos estatística exata e não paramétrica: intervalos de confiança de Wilson a 95%, teste exato de Fisher entre os grupos em `k = 1`, teste exato de McNemar na ablação pareada — observando que `n_10 ≡ 0`, pois grafos já válidos em `k = 1` não regridem — e Mann–Whitney U para latência e *tokens*, além de inspeção visual descritiva na Godot.
->
-> Na coluna 3 consolidamos o recorte realista para execução no TCC 2: mantemos o núcleo em pavimento único (`y = 0`), árvores com passagens bidirecionais (`|E| = |V| − 1`), *NavMesh* estática e `M = 1` LLM congelado. Fechamento de ciclos espaciais com teste de Boyer–Myrvold, múltiplos andares, mecânicas dinâmicas em tempo real, múltiplos LLMs e avaliação empírica com jogadores humanos ficam claramente delimitados como trabalhos futuros.
-
-- **Pontos-chave para não esquecer:**
-  - Enfatizar denominador incondicional `N_exec` (zero viés de sobrevivência) e separação `T_val` vs. `T_sucesso` (`T_val − T_sucesso` à parte).
-  - Citar os quatro métodos estatísticos exatos/não paramétricos (Wilson 95%, Fisher exato, McNemar exato com `n_10 ≡ 0`, Mann–Whitney U).
-  - Explicitar a fronteira honesta entre núcleo do TCC 2 e trabalhos futuros.
-- **Transição:** *[Checkpoint 34:00]* Fechada toda a Metodologia, entro agora no Bloco 4 com o cronograma obrigatório de execução do TCC 2, as contribuições esperadas e o fechamento.
+| Se a banca perguntar sobre… | Abrir Slide | Conteúdo pronto na tela |
+| :--- | :---: | :--- |
+| Exemplo completo passo a passo (`dungeon_sample_01`) | **Apêndice A** *(Slide 22)* | Figura 4.3 (4 quadros) |
+| Contrato JSON completo ou erros/timeout HTTP | **Apêndice B** *(Slide 23)* | Listagem 4.1 integral + `R_api = 3`, `60 s` |
+| Geometria do catálogo *greybox* ou equações de rotação/colisão | **Apêndice C** *(Slide 24)* | Fig. 4.5 + equações C1 + `2ε = 2 mm`, `B_max = 1000` |
+| Parâmetros do *Recast*, *wall-snap* e tolerância vertical | **Apêndice D** *(Slide 25)* | Fig. 4.7 + `r_a = 0,40 m`, `δ_nav^xz = 0,25 m`, `0,15 m` |
+| Números exatos de Xu & Verbrugge / RoomPlanner ou trabalhos futuros | **Apêndice E** *(Slide 26)* | Figs. 3.4(a) e 3.6 + métricas da literatura + futuros |
+| Referências bibliográficas completas | **Apêndice F** *(Slide 27)* | Lista dos 12 trabalhos-chave |
 
 ---
 
-## Bloco 4 — Cronograma, Contribuições e Encerramento (6,0 min)
+### Respostas Estruturadas para as Perguntas da Ficha (Prioridade Máxima)
 
-### Slide 23 — Cronograma de Execução do TCC 2 (M1 a M6) | Tempo: 2,5 min (Acumulado: 36,5 / 40,0 min)
+#### 1. Qual a lacuna científica, considerando que já existem geradores procedurais e métodos híbridos?
+*(Base: Slide 10 + Apêndice E)*
+> "Existem geradores clássicos com garantias formais — como *van der Linden* —, mas eles dependem de gramáticas manuais e não atendem pedidos em linguagem natural. Existem métodos híbridos com LLMs em 2D — como *Word2World* — que não enfrentam o espaço 3D contínuo. E nos métodos 3D recentes com LLMs, há uma lacuna clara: sistemas como *RoomPlanner* resolvem apenas um cômodo interno *offline* (~20 min) sem progressão lógica; *UnrealLLM* gera terrenos abertos sem grafo de missão; e *Xu & Verbrugge* ou restringem o pedido sob demanda a uma arena única usando Têmpera Simulada com falhas relacionais (25,38% de aderência em 2025a), ou deslocam o LLM para bancos *offline* usando **remoção destrutiva de objetos** na Unity (2025b, ainda com 3,47% irreparáveis). O que ainda não foi investigado de forma controlada é a geração **3D multi-salas sob demanda** que una **missão causal em DAG**, **encaixe rígido não destrutivo** e **auditoria conjunta *NavMesh*/`A*`** dentro de cenas `.tscn` editáveis."
 
-- **Na tela / O que apontar:** Tabela 5.1 em formato Gantt nativo no topo, percorrendo sequencialmente as atividades `A1` a `A9` ao longo dos meses `M1` a `M6`; em seguida, apontar os dois cards inferiores com os **Marcos de Controle 1 e 2**.
-- **Fala sugerida:**
+#### 2. Por que delegar coordenadas ao algoritmo em vez de ao LLM?
+*(Base: Slides 3, 4, 7 + Apêndices B e C)*
+> "Porque um LLM é um modelo estatístico autorregressivo de linguagem: ele é excelente para interpretar a intenção criativa do usuário e organizar conceitos causais (como 'uma sala opcional antes do chefe'), mas não possui representação geométrica interna em ℝ³ nem verifica desigualdades métricas contínuas. Delegar poses `(x, y, z, θ)` ao LLM cria deriva numérica e violações de *spatial grounding*. Em contraste, dado o grafo abstrato validado, calcular rotações discretas de 90°, testar interseção de AABBs e verificar caminhos `A*` sobre uma *NavMesh* são problemas **exatos e decidíveis em tempo polinomial** por código determinístico na engine. Mantemos cada tecnologia no que ela faz melhor."
 
-> Para assegurar a exequibilidade do projeto ao longo dos seis meses do TCC 2, o Capítulo 5 organiza o trabalho em nove atividades sequenciadas na Tabela 5.1, de `M1` a `M6`.
->
-> No primeiro trimestre construtivo, concentramos a engenharia de base e a verificação antes de qualquer experimento amplo. No mês **`M1`**, construímos o catálogo *greybox*, o contrato JSON e o cliente HTTP na atividade **`A1`**, enquanto iniciamos os validadores B1/B2 e o *state-replacement* em **`A2`**. Em **`M2`**, concluímos **`A2`** e iniciamos **`A3`**, implementando as camadas geométrica C1 e de navegação C2, o *dock* minimalista, o *batch runner* e a linha de base de geração direta (`k = 1`).
->
-> No mês **`M3`**, finalizamos **`A3`** e executamos integralmente a atividade **`A4`**, que é a verificação com a suíte *ground-truth*. É aqui que posicionamos o nosso **Marco de Controle 1** no fim de `M3`: somente após `A1` a `A3` atingirem **100% de concordância** em `A4` liberamos o início da atividade **`A5`** (confecção dos 15 cenários, piloto de 12 rodadas e congelamento do manifesto).
->
-> No segundo trimestre, **`A5`** é concluída no mês **`M4`** após os ajustes do piloto, e realizamos integralmente em **`M4`** a coleta automatizada em lote das 150 rodadas experimentais na atividade **`A6`**, iniciando logo em seguida a análise estatística e qualitativa **`A7`**. Isso fecha o **Marco de Controle 2** no fim de `M4`: com todos os dados brutos e cenas `.tscn` já coletados, reservamos os meses **`M5`** e **`M6`** inteiros para concluir **`A7`**, conduzir a redação e revisão do texto final na atividade **`A8`** (`M5–M6`) e realizar a submissão e defesa pública em **`A9`** no mês **`M6`**.
+#### 3. Como garantir uma comparação justa entre geração direta e arquitetura híbrida?
+*(Base: Slides 5 e 18)*
+> "Garantimos a imparcialidade por cinco controles explícitos no protocolo experimental:
+> 1. **Mesmo orçamento no contraste primário (`k = 1`):** comparamos Direto (`k = 1`) vs. Híbrido (`k = 1`) com exatamente uma chamada lógica ao modelo (isolando o *feedback loop* em um contraste ablativo separado);
+> 2. **Variáveis fixas:** mesmo modelo de linguagem (`M = 1`), mesma faixa de temperatura (`[0,1; 0,3]`) e exatamente o mesmo catálogo modular *greybox*;
+> 3. **Mesmos validadores e políticas:** erros de rede (`R_api = 3`) são isolados fora das métricas lógicas, e ambos os grupos passam exatamente pelas mesmas regras de auditoria B2, C1 e C2 na Godot;
+> 4. **Sem viés de sobrevivência:** todas as taxas usam o denominador incondicional `N_exec` (erros de sintaxe em B1 contam como falha global);
+> 5. **Anti-trapaça (`T_val` vs. `T_sucesso`):** se uma geração simplificar o mapa ignorando o pedido para passar na validação, ela pontua em `T_val`, mas falha na métrica principal `T_sucesso`, com a diferença reportada à parte."
 
-- **Pontos-chave para não esquecer:**
-  - Conferir oralmente a distribuição exata da Tabela 5.1:
-    - `A1`: `M1` | `A2`: `M1–M2` | `A3`: `M2–M3` | `A4`: `M3` | `A5`: `M3–M4` | `A6`: `M4` | `A7`: `M4–M5` | `A8`: `M5–M6` | `A9`: `M6`.
-  - Enfatizar os dois **Marcos de Controle** como mitigação de risco: Marco 1 (fim de M3: 100% em A4 antes de rodar LLM em massa) e Marco 2 (fim de M4: 150 execuções finalizadas, deixando M5–M6 livres para estatística, redação e defesa).
-- **Transição:** Cumprido esse cronograma no TCC 2, consolidamos no próximo slide as contribuições científicas e tecnológicas esperadas e os referenciais principais.
-
----
-
-### Slide 24 — Contribuições Esperadas e Referências Principais | Tempo: 2,0 min (Acumulado: 38,5 / 40,0 min)
-
-- **Na tela / O que apontar:** Os três cards superiores numerados (`1. Evidência Empírica em 3D`, `2. Protocolo Reproduzível`, `3. Addon Determinístico Godot`) e o bloco inferior com as principais referências bibliográficas.
-- **Fala sugerida:**
-
-> Ao término da execução prevista para o TCC 2, esperamos entregar três contribuições bem demarcadas. Em primeiro lugar, **evidência empírica controlada em ambiente 3D multi-salas** sobre o efeito real da dissociação neuro-simbólica entre missão e espaço, confrontada de maneira justa contra a geração direta em ℝ³ pelo mesmo modelo de linguagem. Em segundo lugar, um **protocolo experimental reproduzível**, que combina paridade estrita de orçamento em chamada única (`k = 1`), ablação pareada do laço de retroalimentação (`k ≤ N_max`) e separação transparente entre validade estrutural (`T_val`) e sucesso efetivo aderente ao pedido (`T_sucesso`). Em terceiro lugar, um **addon determinístico minimalista para a Godot 4.x**, demonstrando como garantias construtivas por AABBs e auditoria síncrona de *NavMesh*/A* entregam cenas `.tscn` editáveis sem recorrer à remoção destrutiva de ativos.
->
-> Na base deste slide estão reunidos os principais pilares bibliográficos que fundamentaram cada decisão do projeto: da teoria clássica de *level design* e grafos de ação em Dormans e van der Linden, passando pelos algoritmos de colisão por AABBs em Ericson, *NavMesh* e busca A* em Snook e Hart, CSP em Russell e Norvig, e metodologia científica em Wazlawick, até as investigações recentes de PCG com LLMs em 2D e 3D — como Nasir, Sun, Xu e Verbrugge, Tang, Feng e Bandeali.
-
-- **Pontos-chave para não esquecer:**
-  - Conectar as 3 contribuições diretamente ao problema inicial (empírica em ℝ³, metodológica/protocolo e artefato aberto/addon Godot `.tscn`).
-  - Citar os grupos teóricos (Dormans, van der Linden, Ericson, Snook/Hart, Russell & Norvig, Wazlawick) e os estudos recentes com LLMs (Nasir 2024, Sun 2025, Xu & Verbrugge 2025a/b, Tang 2025, Feng 2026, Bandeali 2026).
-- **Transição:** Com isso, concluo a apresentação do meu Projeto de Monografia e abro espaço para as considerações da banca.
+#### 4. Um layout navegável é necessariamente jogável ou divertido?
+*(Base: Slides 9 e 18)*
+> "Não — e fazemos questão de demarcar essa diferença no trabalho. A **Solvabilidade Estrutural** (validade lógica em DAG + ausência de colisões + rota física na *NavMesh* via `A*`) é uma **condição estrutural necessária**, porém não suficiente para diversão, ritmo estético ou balanceamento lúdico. Sem solvabilidade estrutural, o nível é objetivamente quebrado e qualquer avaliação lúdica fica inviabilizada. O escopo deste TCC garante de forma automatizada e auditável essa fundação estrutural — complementada por inspeção visual descritiva no editor —, deixando o balanceamento de gameplay e os testes com jogadores humanos mapeados como trabalhos futuros."
 
 ---
 
-### Slide 25 — Encerramento e Perguntas | Tempo: 1,5 min (Acumulado: 40,0 / 40,0 min)
+### Perguntas Técnicas Extras (Reserva Rápida)
 
-- **Na tela / O que apontar:** Slide final limpo com agradecimento, título do trabalho e dados de identificação.
-- **Fala sugerida:**
-
-> Gostaria de agradecer muito aos membros da banca examinadora pela leitura atenta e pela disponibilidade em avaliar este projeto, bem como ao meu orientador, professor Wagner, por todo o acompanhamento na estruturação da arquitetura e do protocolo experimental.
->
-> Como mensagem final, o princípio central deste trabalho pode ser resumido em uma divisão clara de papéis: **deixar o modelo de linguagem planejar criativamente a progressão em linguagem natural e grafo lógico, enquanto a engine Godot garante determinística e construtivamente a integridade lógica, geométrica e de navegação da fase 3D**. Fico agora inteiramente à disposição da banca para dúvidas, sugestões metodológicas, recomendações de calibração para o piloto e considerações sobre o cronograma do TCC 2. Muito obrigado!
-
-- **Pontos-chave para não esquecer:**
-  - Agradecer banca e orientador com postura receptiva a sugestões de melhoria antes da execução no TCC 2.
-  - Ter papel e caneta à mão para anotar todas as recomendações da banca (especialmente para a etapa de piloto `A5`).
-- **Transição:** *(Encerrar e aguardar a palavra da presidência da banca.)*
-
----
-
-## Preparação para Arguição da Banca (Perguntas Prováveis e Respostas-Chave)
-
-Use esta seção como cola rápida para responder com segurança e fidelidade técnica durante a arguição:
-
-### 1. Por que usar apenas `M = 1` modelo de LLM congelado em vez de comparar vários modelos (ex.: GPT, Claude, Gemini)?
-- **Resposta-chave:** O objetivo central da hipótese `H₁` é **isolar o efeito causal da arquitetura híbrida frente à geração direta**, e não ranquear provedores comerciais de IA. Manter `M = 1` modelo congelado, com temperatura fixa em `[0,1; 0,3]` e catálogo idêntico nos dois grupos, evita multiplicar o desenho fatorial além da capacidade do cronograma semestral (`150` execuções já cobrem `15` cenários × `5` repetições × `2` grupos + `12` de piloto) e elimina variáveis de confusão entre modelos. A comparação entre diferentes famílias e tamanhos de LLMs está explicitamente prevista como **trabalho futuro** na Seção 4.7.
-
-### 2. Por que restringir a topologia a árvores (`|E| = |V| − 1`) e pavimento único (`y = 0`) no TCC 2?
-- **Resposta-chave:** Essa restrição garante **viabilidade experimental e isolamento limpo de `H₁`** no prazo de 6 meses. Topologias em árvore asseguram planaridade automática no plano `XZ` por teorema (dispensando o algoritmo de Boyer–Myrvold nesta etapa) e dão a cada sala um predecessor único na ordem BFS da Camada C1, mantendo o CSP com *backtracking* tratável sem abrir ciclos geométricos arbitrários. Ao mesmo tempo, o núcleo preserva integralmente **ramificações**, **alas opcionais** (`G_req`) e **dependências causais em DAG** (`G_dep`), que é onde ocorrem os *softlocks* clássicos. Fechamento de ciclos espaciais e múltiplos pavimentos ficam mapeados para trabalhos futuros.
-
-### 3. Por que comparar com uma linha de base de geração direta (`k = 1`) em vez de reimplementar o sistema de Xu & Verbrugge (2025b)?
-- **Resposta-chave:** Por três razões metodológicas documentadas na Seção 4.6:
-  1. **Isolamento causal:** usando o mesmo LLM, catálogo e métricas de auditoria, qualquer diferença decorre unicamente da separação neuro-simbólica.
-  2. **Incompatibilidade estrutural:** os sistemas 3D existentes pertencem a outros paradigmas (arena única em GLDL+SA em Xu & Verbrugge 2025a; bancos estáticos *offline* com LLM fora da execução em 2025b; cômodos únicos em `~20 min` no *RoomPlanner*; terreno aberto no *UnrealLLM*).
-  3. **Viés de reimplementação:** portar arquiteturas inteiras originalmente escritas para Unity/UE5/Blender para a Godot 4.x dentro do TCC 2 introduziria bugs e vieses próprios de código que contaminariam a comparação científica.
-
-### 4. Por que não haverá avaliação com jogadores humanos (*playtesting*) ou métricas estéticas?
-- **Resposta-chave:** Porque o TCC 1/TCC 2 foca no **pré-requisito estrutural necessário** à jogabilidade — a **Solvabilidade Estrutural** (validade lógica + ausência de colisões + conectividade física na *NavMesh* via A*). Sem isso garantido, qualquer teste com humanos ou avaliação lúdica fica comprometido por *clipping* e bloqueios. Como forma de complementar as métricas automáticas sem introduzir escores subjetivos autoaplicados, conduziremos **inspeção visual descritiva** estruturada no editor da Godot sobre casos representativos de sucesso e falha dos dois grupos. Avaliação com jogadores humanos e balanceamento lúdico permanecem como trabalhos futuros (Seção 4.7).
-
-### 5. Como evitar que o LLM "trapaceie" gerando sempre mapas mínimos e triviais para passar nas validações?
-- **Resposta-chave:** Justamente pela separação estrita entre **`T_val`** (validade estrutural composta: `B1 ∧ B2 ∧ C1 ∧ C2`) e **`T_sucesso`** (`T_val ∧ Aderência estrutural ao pedido`). Para pontuar em `T_sucesso`, o grafo precisa atender à faixa de salas solicitada `[n_min, n_max]`, à presença de alas opcionais e à estrutura de dependências pedida no cenário. Casos que passarem nas checagens técnicas mas ignorarem o pedido ficam expostos explicitamente na diferença **`T_val − T_sucesso`**, sem mascarar o resultado.
-
-### 6. Por que não remover salas conflitantes ou relaxar colisões caso `B_max = 1.000` estoure em C1?
-- **Resposta-chave:** Porque remoção pós-hoc ou *soft constraints* quebram o contrato semântico com o usuário e introduzem anomalias silenciosas — como visto em Xu & Verbrugge (2025b), que ainda tiveram `3,47%` de fases irreparáveis e `1,07%` anômalas mesmo removendo objetos na Unity. Na nossa arquitetura, ou o layout atende integralmente às restrições rígidas do grafo aprovado em B e das AABBs disjuntas em C1, ou falha de forma **transparente e auditável** em `STATUS_GEOMETRIC_FAILURE` com `T_geom` contabilizado no denominador `N_exec`.
-
-### 7. Como vocês impedem falsos positivos na *NavMesh* (caminho atravessando parede) e garantem editabilidade na Godot?
-- **Resposta-chave:** São duas garantias complementares na Etapa C:
-  - **Na Camada C2 (*NavMesh*):** usamos âncoras nominais **não projetadas** (`a_v^geom` em `y = 0`) e restringimos o raio de *snap* horizontal a `δ_nav^xz = 0,25 m`, estritamente menor que a espessura mínima da parede (`t_wall = 0,40 m`), somado à checagem de pertinência às AABBs das salas e tolerância vertical `0,15 m`. Além disso, executamos `bake_navigation_mesh(false)` + `NavigationServer3D.map_force_update()` de modo síncrono para evitar *race conditions*.
-  - **Na Cena `.tscn`:** atribuímos `owner = edited_scene_root` apenas ao contêiner da fase e ao nó raiz de cada instância `PackedScene`, preservando integralmente a herança e a hierarquia interna dos *prefabs* para edição manual do designer.
-
-### 8. Se a etapa de implementação ou a coleta na API atrasarem, o cronograma de 6 meses (M1–M6) aguenta?
-- **Resposta-chave:** Sim, por conta dos dois **Marcos de Controle** desenhados na Tabela 5.1. O **Marco 1 (fim de M3)** trava a passagem para a API e coleta: todas as ferramentas determinísticas (`A1`–`A3`) precisam atingir **100% na suíte sintética `A4`** antes do piloto (`A5`), evitando desperdiçar tempo de M4 depurando validadores junto com chamadas ao LLM. Já o **Marco 2 (fim de M4)** conclui as 150 rodadas automatizadas via *batch runner* (`A6`), deixando **dois meses inteiros (`M5–M6`)** dedicados exclusivamente à estatística (`A7`), redação final (`A8`) e revisão/defesa (`A9`), absorvendo eventuais reexecuções pontuais se o piloto exigir recalibração.
-
----
-
-## Checklist Rápido Pré-Defesa
-
-- [ ] Conferir se o arquivo `Defesa_TCC1_Gustavo.pptx` importou corretamente no Google Slides (fontes `Arial`/`Courier New`, tabelas e imagens nítidas) — e ter cópia local em PowerPoint/PDF como plano B.
-- [ ] Deixar cronômetro visível com os 6 marcos de ritmo: **`06:00` (Slide 5)** · **`12:00` (Slide 9)** · **`23:00` (Slide 16)** · **`30:00` (Slide 20)** · **`34:00` (Slide 22)** · **`40:00` (Slide 25)**.
-- [ ] Lembrar nos Slides 4, 8, 13, 22 e 23: **este é um projeto de TCC 1** — nenhuma métrica de execução real existe ainda; `dungeon_sample_01` no quadro 6 da Fig. 4.3 é ilustrativo.
+- **Por que árvores (`|E| = |V| − 1`) e pavimento único (`y = 0`)?** → Assegura planaridade automática no plano `XZ`, predecessor único na ordem BFS da Camada C1 e viabilidade empírica de `150` execuções no prazo de 6 meses do TCC 2, preservando ramificações, alas opcionais (`G_req`) e DAGs causais (`G_dep`). Ciclos espaciais (Boyer–Myrvold) e múltiplos pavimentos ficam para trabalhos futuros *(Apêndice E)*.
+- **Por que não reimplementar Xu & Verbrugge (2025b)?** → Paradigmas diferentes (banco estático *offline* na Unity vs. geração sob demanda na Godot) e alto risco de introduzir vieses de reimplementação em 6 meses; além disso, nossa linha de base (`k = 1` direto) isola com exatidão causal o efeito da arquitetura híbrida.
+- **Como evitam falsos positivos na *NavMesh* (atravessar parede) e preservam herança na `.tscn`?** → Em C2 *(Apêndice D)*, usamos âncoras nominais **não projetadas** (`a_v^geom`), deslocamento máximo `δ_nav^xz = 0,25 m < t_wall = 0,40 m`, pertinência à AABB e *bake* síncrono (`bake_navigation_mesh(false)` + `map_force_update()`). Na cena `.tscn`, atribuímos `owner = edited_scene_root` apenas ao contêiner e à raiz de cada `PackedScene`.
+- **Por que apenas `M = 1` modelo de linguagem e sem testes estatísticos inferenciais?** → Para isolar o contraste arquitetural dentro do cronograma semestral sem explodir o desenho fatorial (`150` execuções já cobrem `15` cenários × `5` repetições × `2` grupos), adotando **análise comparativa descritiva** detalhada por cenário e por estrato de complexidade somada à inspeção visual na Godot.

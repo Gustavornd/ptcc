@@ -1,0 +1,188 @@
+<?xml version="1.0" standalone="no"?>
+<svg id="passo-c1-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+    <defs>
+      <style>
+        svg {
+          font-family: 'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif;
+        }
+        text {
+          font-family: 'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif;
+        }
+        text.mono, tspan.mono {
+          font-family: 'Consolas', 'JetBrains Mono', 'Courier New', monospace;
+          font-weight: 700;
+        }
+        .panel-title {
+          font-family: 'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif;
+          font-size: 38px;
+          font-weight: 800;
+          fill: #1A1A1A;
+        }
+        .italic {
+          font-style: italic;
+        }
+        .label-sans {
+          font-family: 'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif;
+          font-weight: 700;
+        }
+      </style>
+      <filter id="panel-shadow" x="-3%" y="-3%" width="106%" height="108%">
+        <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.06" />
+      </filter>
+      <marker id="arrow-orange-end" viewBox="0 0 14 12" refX="4.2" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 0,1 L 13,6 L 0,11 L 3.8,6 Z" fill="#E67300" />
+      </marker>
+      <marker id="arrow-blue-end" viewBox="0 0 14 12" refX="4.2" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 0,1 L 13,6 L 0,11 L 3.8,6 Z" fill="#0000CC" />
+      </marker>
+      <marker id="arrow-green-end" viewBox="0 0 10 8" refX="2.8" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 0,0.8 L 9.5,4 L 0,7.2 L 2.4,4 Z" fill="#006837" />
+      </marker>
+      <marker id="arrow-gray-end" viewBox="0 0 10 8" refX="2.8" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M 0,0.8 L 9.5,4 L 0,7.2 L 2.4,4 Z" fill="#58585A" />
+      </marker>
+    </defs>
+
+    <!-- Fundo Geral Branco -->
+    <rect x="0" y="0" width="1200" height="1200" fill="#FFFFFF" />
+
+    <!-- =================================================================== -->
+    <!-- PAINEL 1: Poda / Colisão -> Backtrack                               -->
+    <!-- =================================================================== -->
+    <g id="panel-1">
+      <rect x="24" y="24" width="564" height="528" rx="14" fill="#F8F9FA" stroke="#9E9E9F" stroke-width="2" filter="url(#panel-shadow)" />
+      <text x="46" y="70" class="panel-title">1. Poda / Colisão</text>
+      <text x="46" y="112" class="panel-title">&#8594; <tspan class="italic">Backtrack</tspan></text>
+
+      <!-- Grade 3x3 -->
+      <line x1="138" y1="144" x2="138" y2="480" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="250" y1="144" x2="250" y2="480" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="362" y1="144" x2="362" y2="480" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="474" y1="144" x2="474" y2="480" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="138" y1="144" x2="474" y2="144" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="138" y1="256" x2="474" y2="256" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="138" y1="368" x2="474" y2="368" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="138" y1="480" x2="474" y2="480" stroke="#D0D0D0" stroke-width="1.2" />
+
+      <!-- (0,1) r_start -->
+      <rect x="138" y="256" width="112" height="112" fill="#D9ECE3" stroke="#006837" stroke-width="3.0" />
+      <text x="194" y="312" dy="0.35em" text-anchor="middle" class="mono" font-size="20.5" fill="#006837">r_start</text>
+
+      <!-- (1,1) r_hub -->
+      <rect x="250" y="256" width="112" height="112" fill="#E5E5FF" stroke="#0000CC" stroke-width="3.0" />
+      <text x="306" y="312" dy="0.35em" text-anchor="middle" class="mono" font-size="20.5" fill="#0000CC">r_hub</text>
+
+      <!-- (1..2, 2) Candidato colidente Cand. r_trial -->
+      <rect x="250" y="144" width="224" height="112" fill="#FDE4E4" fill-opacity="0.85" stroke="#BF0000" stroke-width="3.2" stroke-dasharray="9,6" />
+      <text x="362" y="194" dy="0.35em" text-anchor="middle" class="label-sans" font-size="20.5" fill="#BF0000">&#215;&#160;&#160;Cand. <tspan class="mono">r_trial</tspan></text>
+
+      <!-- Conector laranja + seta apontando para cima -->
+      <line x1="306" y1="256" x2="306" y2="226.8" stroke="#E67300" stroke-width="3.2" marker-end="url(#arrow-orange-end)" />
+      <circle cx="306" cy="256" r="6.5" fill="#E67300" />
+
+      <!-- Legenda enxuta sem equações -->
+      <text x="306" y="524" text-anchor="middle" class="label-sans" font-size="21" fill="#BF0000">Bloqueia célula frontal de <tspan class="mono">r_hub</tspan></text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- PAINEL 2: Encaixe Rígido (Corredor em L)                            -->
+    <!-- =================================================================== -->
+    <g id="panel-2">
+      <rect x="612" y="24" width="564" height="528" rx="14" fill="#F8F9FA" stroke="#9E9E9F" stroke-width="2" filter="url(#panel-shadow)" />
+      <text x="634" y="70" class="panel-title">2. Encaixe Rígido</text>
+      <text x="634" y="112" class="panel-title">(Corredor em L)</text>
+
+      <!-- Grade 3x3 -->
+      <line x1="714" y1="154" x2="714" y2="514" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="834" y1="154" x2="834" y2="514" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="954" y1="154" x2="954" y2="514" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="1074" y1="154" x2="1074" y2="514" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="714" y1="154" x2="1074" y2="154" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="714" y1="274" x2="1074" y2="274" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="714" y1="394" x2="1074" y2="394" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="714" y1="514" x2="1074" y2="514" stroke="#D0D0D0" stroke-width="1.2" />
+
+      <!-- (0,0) r_hub -->
+      <rect x="714" y="394" width="120" height="120" fill="#E5E5FF" stroke="#0000CC" stroke-width="3.0" />
+      <text x="774" y="454" dy="0.35em" text-anchor="middle" class="mono" font-size="21" fill="#0000CC">r_hub</text>
+
+      <!-- (1,0) Corredor em L (corr) -->
+      <rect x="834" y="394" width="120" height="120" fill="#E0F2F1" />
+      <polygon points="834,476 916,476 916,394 872,394 872,432 834,432" fill="#B2DFDB" />
+      <rect x="834" y="394" width="120" height="120" fill="none" stroke="#006666" stroke-width="2.4" stroke-dasharray="8,6" />
+      <text x="894" y="498" text-anchor="middle" class="mono" font-size="18" fill="#006666">corr</text>
+
+      <!-- (1..2, 1) r_alcove -->
+      <rect x="834" y="274" width="240" height="120" fill="#FFF0E0" stroke="#CC6600" stroke-width="3.2" stroke-dasharray="9,6" />
+      <text x="1061" y="306" text-anchor="end" class="mono" font-size="20" fill="#CC6600">r_alcove</text>
+
+      <!-- Indicadores visuais de encaixe (sem equações) -->
+      <line x1="894" y1="394" x2="894" y2="342.8" stroke="#E67300" stroke-width="3.4" marker-end="url(#arrow-orange-end)" />
+      <line x1="954" y1="334" x2="906.9" y2="381.1" stroke="#0000CC" stroke-width="3.0" marker-end="url(#arrow-blue-end)" />
+      <circle cx="894" cy="394" r="6.5" fill="#E67300" />
+      <circle cx="954" cy="334" r="6.5" fill="#006837" />
+
+      <!-- Rótulo superior claro e linha-guia verde para o centro -->
+      <text x="894" y="208" text-anchor="middle" class="label-sans" font-size="20.5" fill="#0000CC">Posição definida por encaixe</text>
+      <line x1="954" y1="222" x2="954" y2="318.3" stroke="#006837" stroke-width="2.0" marker-end="url(#arrow-green-end)" />
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- PAINEL 3: Árvore Montada e Wall Caps                                -->
+    <!-- =================================================================== -->
+    <g id="panel-3">
+      <rect x="24" y="576" width="1152" height="600" rx="14" fill="#F8F9FA" stroke="#9E9E9F" stroke-width="2" filter="url(#panel-shadow)" />
+      <text x="46" y="628" class="panel-title">3. Árvore Montada e <tspan class="italic">Wall Caps</tspan></text>
+
+      <!-- Grade 4x4 centralizada (480x480) -->
+      <line x1="360" y1="668" x2="360" y2="1148" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="480" y1="668" x2="480" y2="1148" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="600" y1="668" x2="600" y2="1148" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="720" y1="668" x2="720" y2="1148" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="840" y1="668" x2="840" y2="1148" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="360" y1="668" x2="840" y2="668" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="360" y1="788" x2="840" y2="788" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="360" y1="908" x2="840" y2="908" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="360" y1="1028" x2="840" y2="1028" stroke="#D0D0D0" stroke-width="1.2" />
+      <line x1="360" y1="1148" x2="840" y2="1148" stroke="#D0D0D0" stroke-width="1.2" />
+
+      <!-- Corredores (Teal) -->
+      <rect x="480" y="908" width="120" height="120" fill="#E0F2F1" />
+      <rect x="480" y="946" width="120" height="44" fill="#B2DFDB" />
+      <rect x="480" y="908" width="120" height="120" fill="none" stroke="#006666" stroke-width="2.4" stroke-dasharray="8,6" />
+
+      <rect x="720" y="908" width="120" height="120" fill="#E0F2F1" />
+      <polygon points="720,990 802,990 802,908 758,908 758,946 720,946" fill="#B2DFDB" />
+      <rect x="720" y="908" width="120" height="120" fill="none" stroke="#006666" stroke-width="2.4" stroke-dasharray="8,6" />
+
+      <rect x="600" y="788" width="120" height="120" fill="#E0F2F1" />
+      <rect x="638" y="788" width="44" height="120" fill="#B2DFDB" />
+      <rect x="600" y="788" width="120" height="120" fill="none" stroke="#006666" stroke-width="2.4" stroke-dasharray="8,6" />
+
+      <!-- 5 Salas -->
+      <rect x="600" y="1028" width="120" height="120" fill="#D9ECE3" stroke="#006837" stroke-width="3.2" />
+      <text x="660" y="1088" dy="0.35em" text-anchor="middle" class="mono" font-size="21" fill="#006837">r_start</text>
+
+      <rect x="600" y="908" width="120" height="120" fill="#E5E5FF" stroke="#0000CC" stroke-width="3.2" />
+      <text x="660" y="968" dy="0.35em" text-anchor="middle" class="mono" font-size="21" fill="#0000CC">r_hub</text>
+
+      <rect x="360" y="908" width="120" height="120" fill="#E0F4F8" stroke="#007A99" stroke-width="3.2" />
+      <text x="424" y="968" dy="0.35em" text-anchor="middle" class="mono" font-size="20" fill="#007A99">r_trial</text>
+
+      <rect x="720" y="788" width="120" height="120" fill="#FFF0E0" stroke="#CC6600" stroke-width="3.2" stroke-dasharray="9,6" />
+      <text x="773" y="848" dy="0.35em" text-anchor="middle" class="mono" font-size="18.5" fill="#CC6600">r_alcove</text>
+
+      <rect x="600" y="668" width="120" height="120" fill="#FDE4E4" stroke="#BF0000" stroke-width="3.2" />
+      <text x="660" y="728" dy="0.35em" text-anchor="middle" class="mono" font-size="21" fill="#BF0000">r_goal</text>
+
+      <!-- 4 Wall Caps internos recuados nos conectores ociosos -->
+      <rect x="634" y="1134.5" width="52" height="10" rx="2" fill="#58585A" />
+      <rect x="363.5" y="942" width="10" height="52" rx="2" fill="#58585A" />
+      <rect x="634" y="671.5" width="52" height="10" rx="2" fill="#58585A" />
+      <rect x="826.5" y="822" width="10" height="52" rx="2" fill="#58585A" />
+
+      <!-- Identificação visual direta do Wall Cap -->
+      <line x1="946" y1="848" x2="848.7" y2="848" stroke="#58585A" stroke-width="2.2" marker-end="url(#arrow-gray-end)" />
+      <text x="956" y="855" text-anchor="start" class="label-sans italic" font-size="22" fill="#58585A">Wall cap</text>
+    </g>
+  </svg>
